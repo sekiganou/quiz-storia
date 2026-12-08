@@ -1,254 +1,737 @@
-Q: Che differenze ha Aloha puro (non slottizzato) rispetto alla versione slottizzata di Aloha?
-M: true
-N: Link Layer
-T: E’ più semplice
-F: Genera meno collisioni
-F: Ha una capacità massima teorica superiore
+Q: La Intel fu fondata alla fine degli anni '60 con l'obiettivo di progettare e produrre:
+N: Storia dei sistemi di calcolo
+F: personal computer
+T: memorie a semiconduttore
+F: Digital Equipment Corporation
 
-Q: Si consideri un client HTTP che vuole ottenere un documento Web con un dato URL. L'indirizzo IP del server HTTP è inizialmente sconosciuto. Quali protocolli di trasporto e applicativo oltre a HTTP sono necessari in questo scenario? Scegli una o più alternative:
-N: Application Layer
-M: true
-F: DHCP
-F: SMTP
-T: UDP
-F: IMAP
-F: RDT3.0
-F: FTP
-T: TCP
-T: DNS
+Q: La decisione di sviluppare __________ avvenne solo a causa della richiesta proveniente da compagnie esterne.
+N: Storia dei sistemi di calcolo
+T: microprocessori
+F: 8008
+F: 8088
 
-Q: Quali di queste affermazioni che riguardano il canale wireless sono vere? Scegli una o più alternative:
-N: Wireless Networks
-M: true
-F: Al diminuire del rapporto segnale-rumore, conviene usare modulazioni con bit rate più elevati
-T: Il rapporto segnale-rumore (SNR) è un rapporto di potenze, e si misura in dB
-T: Nello spazio libero l’esponente di path loss (attenuazione del segnale) è pari a 2
-F: La propagazione su più cammini causa sempre un degrado della qualità del canale
-F: Un canale WiFi a 2,4GHz è affetto da interferenza anche da parte di trasmettitori WiFi a 5Ghz
+Q: Le compagnie esterne erano:
+N: Storia dei sistemi di calcolo
+F: Texas instruments e IBM
+T: Busicom e Datacom
+F: Digital Equipment Corporation
 
-Q: Quali di queste affermazioni sono vere?  Scegli una o più alternative:
-N: Wireless Networks
-M: true
-F: L’uso di RTS/CTS risolve il problema del terminale nascosto, eliminando le collisioni
-F: Tipicamente si imposta una soglia di lunghezza del frame dati, così che la sequenza RTS/CTS è utilizzata solo per frame di dati più piccoli di questa soglia
-T: In 802.11, l’uso dei pacchetti RTS/CTS è opzionale
-T: Il pacchetto CTS è inviato in broadcast
-T: Il pacchetto RTS è inviato in broadcast
+Q: Federico Faggin venne assunto per guidare lo sviluppo del:
+N: Storia dei sistemi di calcolo
+F: 8008
+T: 4004
+F: 8088
 
-Q: Rispetto ai protocolli a divisione del canale (es. TDM), quali sono i vantaggi di un protocollo ad accesso casuale (es. Ethernet)? Scegli una o più alternative:
-N: Link Layer
-M: true
-T: Maggiori prestazioni a basso carico
-F: Maggiore semplicità
-F: Maggiore efficienza ad alto carico
-T: Prestazioni garantite a basso carico
+Q: La multiprogrammazione:
+N: Storia dei sistemi operativi
+F: fu la più importante innovazione introdotta dai sistemi operativi OS/360 della IBM
+T: fu concepita alla fine degli anni ’50 per evitare le attese dovute alle periferiche di input/output
+F: poté finalmente essere implementata quando le CPU furono dotate di un timer hardware
+F: permetteva finalmente di usare i nastri magnetici come dispositivi di I/O ad accesso diretto
 
-Q: Quale tra i seguenti è un indirizzo IP valido?
-N: Network Layer
-T: 206.57.58.142
-F: 142.257.57.58
-F: 206.58.370.142
-F: 206.57.58.256
+Q: L’ENIAC:
+N: Storia dei sistemi di calcolo
+F: usava programmi scritti su schede perforate
+F: fu progettato da John von Neumann
+F: era facile da programmare, ma molto lento ad eseguire i programmi.
+T: veniva “programmato” riconfigurando switch e cavi elettrici in base alla funzione da calcolare.
 
-Q: Quale tra i seguenti è un indirizzo IP NON valido?
-N: Network Layer
-F: 179.179.179.36
-F: 179.6.143.36
-F: 179.6.143.254
-F: 6.6.36.36
-T: 36.257.6.143
+Q: Negli anni ’50, l’invenzione del transistor:
+N: Storia dei sistemi di calcolo
+F: Permise di implementare le prime memorie a nucleo magnetico.
+F: Permise di costruire i primi processori sviluppati su un’unica fettina di selenio
+F: Permise di costruire computer più veloci, al costo di un maggior consumo di energia elettrica.
+T: Permise di costruire computer più veloci e affidabili di quelli che usavano valvole termoioniche
 
-Q: Il protocollo che governa la comunicazione tra browser e server web si chiama:
-N: Application Layer
-F: UDP
-F: DNS
-F: DHCP
-F: FTP
-F: AJAX
-T: HTTP
-F: HTML
+Q: Tra gli eventi importanti per la storia dell'informatica nel XIX secolo troviamo:
+N: Storia dei sistemi di calcolo
+F: l'idea dell'Analytical Engine, i calcolatori analogici, il sistema elettrico di tabulazione di Hollerith
+F: l'invenzione delle schede perforate, l'idea dell'Analytical Engine, la macchina calcolatrice nota come "Pascalina"
+T: l'idea dell'Analytical Engine, la formulazione dell'algebra di Boole, il sistema elettrico di tabulazione di Hollerith
+F: la formulazione dell'algebra di Boole, il sistema elettrico di tabulazione di Hollerith, le valvole termoioniche
 
-Q: Quali delle seguenti affermazioni sono vere riguardo allo streaming di Netflix o ai servizi di streaming video in generale. Scegli una o più alternative:
-N: Application Layer
-M: true
-F: Una volta che un video inizia lo streaming da un server di Netflix, la qualità del video rimane costante per tutta la riproduzione del video.
-T: In Netflix, il client richiede chunk di video, e ciascun chunk può avere una diversa velocità di codifica (qualità del video) e può essere recuperato da un diverso server.
-F: Una volta che un video inizia lo streaming da un determinato server di Netflix, quel server sarà l’unico server assegnato a trasmettere quel video a quel client per l’intera sessione di visualizzazione di questo video.
+Q: Il sistema MULTICS:
+N: Storia dei sistemi operativi
+T: Ebbe il merito di ispirare lo sviluppo del concetto di File System gerarchico
+F: Grazie alla sua eleganza e semplicità, ha ispirato lo sviluppo del suo diretto successore, lo Unix.
+F: insieme all’OS/360 furono i sistemi operativi time sharing più diffusi degli anni ‘60
+F: Fu il primo sistema operativo Time Sharing
 
-Q: Quali delle seguenti sono differenze tra HTTP 1.1 e HTTP/2? Scegli una o più alternative:
-N: Application Layer
-M: true
-F: HTTP/2 fornisce una maggiore sicurezza utilizzando TLS.
-T: HTTP/2 consente a un grande oggetto di essere suddiviso in pezzi più piccoli e la trasmissione di questi pezzi di essere intercalata con la trasmissione di altri oggetti più piccoli, evitando così il “HOL (head-of-line) blocking”.
-F: HTTP/2 ha nuovi metodi HTTP e codici di stato.
-T: HTTP/2 consente agli oggetti in una connessione persistente di essere inviati in un ordine di priorità specificato dal client.
+Q: Il nome di Robert Fano è legato al __________. Questo sistema non fu certo un successo, ma è grazie ad esso che sono nati il concetto moderno di __________, e poco dopo anche il sistema __________, per merito di __________.
+N: Storia dei sistemi operativi
+T: Multics, file system, unix, Ritchie e Thompson
+F: OS/360, sistema time sharing, Linux, Kemighan e Torvald
+F: CTSS, file system, unix, Ritchie e Thompson
+F: OS/360, unix, file system, Ritchie e Thompson
 
-Q: Quali d queste affermazioni che riguardano switch e router sono vere? Scegli una o più alternative:
-M: true
-N: Link Layer
-F: Entrambi sono in grado di autoconfigurarsi in modalità ”plug-and-play”
-T: Realizzano entrambi la funzione di inoltro (forwarding) dei pacchetti
-F: Gli switch hanno indirizzi di livello 2 ma non hanno indirizzi di livello 3
-F: I router hanno indirizzi di livello 3 ma non hanno indirizzi di livello 2
-T: Gli switch commutano pacchetti più velocemente dei router
-T: I router isolano i domini di broadcast a livello 2, gli switch no
-T: Gli switch possono realizzare solo topologie ad albero
-F: Eseguono entrambi protocolli di instradamento (routing) dei pacchetti
+Q: Le interfacce grafiche:
+N: Storia dei sistemi operativi
+F: furono una delle tante innovazioni concepite da Gary Kildall
+F: furono introdotte per la prima volta a livello commerciale nel sistema operativo Windows 95
+T: sono state implementate per la prima volta nel computer "Alto" della Xerox
+F: furono usate nel primo computer della Apple, il Macintosh 128k
 
-Q: Supponiamo ci siano due ISP che forniscono accesso WiFi in un determinato bar, con ciascun ISP che opera il proprio AP e che ha il proprio blocco di indirizzi IP. Supponiamo inoltre che ciascun ISP abbia configurato il proprio AP per operare sul canale 11. Quali delle seguenti affermazioni sono vere? Scegli una o più alternative:
-N: Wireless Networks
-M: true
-F: Due dispositivi che trasmettono contemporaneamente interferiranno l’uno con l’altro, solo se sono associati alla stessa rete.
-F: Un dispositivo che esegue il sensing del canale rileverà solo le trasmissioni che avvengono verso/da l’AP a cui è associato.
-F: Nessun AP sarà in grado di operare correttamente, perché non saprà quali frame trasmessi da un dispositivo sono destinati a quale AP.
-T: Due dispositivi che trasmettono contemporaneamente interferiranno l’uno con l’altro, indipendentemente dalla rete a cui sono associati.
-T: I dispositivi saranno ancora in grado di associarsi con una rete o con l’altra.
+Q: Il linguaggio Java:
+N: Storia dei linguaggi di programmazione
+F: fu sviluppato inizialmente come risposta ai sistemi "chiusi" della Apple di Steve Jobs
+T: fu usato inizialmente per scrivere applicazioni scaricate da Internet (insieme al codice HTML delle pagine web visitate) ed eseguite localmente dal browser
+F: deve la sua proverbiale portabilità grazie all'uso di codice intermedio: il P-code
+F: è ora stato soppiantato da linguaggi di scripting più moderni come Python
 
-Q: Perché il server DNS locale usa una cache? Qual è il valore della memorizzazione nella cache nel server DNS locale? Selezionare tutto ciò che si applica.
-N: Application Layer
-M: true
-F: La memorizzazione nella cache del DNS fornisce la capacità di fungere da server autoritativo per diverse organizzazioni.
-T: La memorizzazione nella cache del DNS comporta un carico inferiore altrove nel DNS, quando la risposta a una query è presente nella cache locale.
-F: La memorizzazione nella cache del DNS fornisce accesso prioritario ai server radice, poiché la richiesta DNS proviene da una cache DNS locale.
-T: La memorizzazione nella cache del DNS consente risposte più veloci, se la risposta alla query è presente nella cache.
+Q: Il linguaggio Pascal:
+N: Storia dei linguaggi di programmazione
+T: fu uno dei linguaggi di riferimento degli anni '70, come l'algol lo fu negli anni '60
+F: Dopo l’enorme diffusione degli anni ’80 e ’90, è ormai stato soppiantato dal linguaggio Java
+F: Permetteva di scrivere programmi allo stesso tempo estremamente facili da capire, ma lenti da eseguire
+F: Era molto inefficiente a causa di un sistema di tipi rigido e complesso
 
-Q: Confronto tra HTTP e SMTP. Quali delle seguenti caratteristiche si applicano solo a HTTP (e non si applicano a SMTP)? Nota: selezionare una o più delle caratteristiche di seguito.
-N: Application Layer
-M: true
-T: Opera principalmente come un protocollo di pull del client.
-T: Utilizza la porta del server 80.
-F: Utilizza CRLF.CRLF per indicare la fine del messaggio.
-T: Utilizza una riga vuota (CRLF) per indicare la fine dell’intestazione della richiesta.
-F: Ha interazione in formato ASCII, con codici di stato.
-F: È in grado di utilizzare una connessione TCP persistente per trasferire più oggetti.
-F: Opera principalmente come un protocollo di push del client.
-F: Utilizza la porta del server 25.
+Q: Charles Babbage:
+N: Storia dei sistemi di calcolo
+F: lavorò con Federico Menabrea alla stesura del progetto dell'Analytical Engine
+T: ideò nel XIX secolo l'Analytical Engine, che per molti aspetti aveva caratteristiche simili a quelle dei computer moderni.
+F: progettò e costruì quello che si può considerare il primo computer in senso moderno
+F: assoldò Ada Byron, contessa di Lovelace, per scrivere programmi per il suo Analytical Engine
 
-Q: Quanti socket? Supponi che un server Web abbia cinque connessioni in corso che utilizzano la porta di ricezione TCP 80 e supponi che non ci siano altre connessioni TCP (aperte o in fase di apertura o chiusura) in quel server. Quanti socket TCP sono in uso in questo server?
-N: Application Layer
-F: 1
-T: 6
-F: 5
-F: 4
+Q: Il sistema Operativo OS/360:
+N: Storia dei sistemi operativi
+T: era un sistema operativo multitasking molto diffuso negli anni '60
+F: fu usato come base per lo sviluppo dello Unix
+F: rivaleggiò con il sistema Multics come sistema più diffuso degli anni '60
+F: fu soppiantato dallo Unix all'inizio degli anni '70
 
-Q: Quali delle seguenti affermazioni sono vere riguardo a uno "self-learning switch"
-M: true
-N: Link Layer
-T: Uno switch cancellerà (dimenticherà) un'associazione autoappresa tra un indirizzo MAC X e la porta dello switch Y se non riceve un frame con l'indirizzo MAC X in arrivo sulla porta dello switch Y dopo un certo periodo di tempo.
-T: Uno switch associa l'indirizzo MAC di origine in un frame in ingresso con la porta attraverso la quale è arrivato, e memorizza questa corrispondenza in una tabella.
-T: Uno switch libera un responsabile di rete da almeno un compito di configurazione che potrebbe essere associato alla gestione di uno switch.
-F: Uno switch non dimentica mai un'associazione tra un indirizzo MAC X e la porta dello switch Y.
+Q: Il primo linguaggio fondamentale nella storia dell'Informatica è sicuramente __________, ed era un linguaggio di programmazione __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito __________.
+N: Storia dei linguaggi di programmazione
+T: il Fortran, non strutturato, l'Algol, il Cobol
+F: il C, strutturato, l'Algol, il Cobol
+F: il Fortran, strutturato, il Lisp, il Basic
+F: il Basic, non strutturato, il Fortran, il C
 
-Q: Quale dei seguenti è un protollo Internet a livello applicativo?
-N: Application Layer
-F: Ethernet.
-T: DHCP.
-F: UDP.
-F: TCP.
+Q: Tra i linguaggi di programmazione studiati, due di questi sono stati ampiamente criticati. Essi sono:
+N: Storia dei linguaggi di programmazione
+F: Il Simula 67, perché cercò di migliorare i difetti dell'Algol riformulandolo secondo il paradigma Object Oriented, ma alla fine risultava difficile usarlo anche per scrivere programmi semplici; lo Smalltalk, perché cercò di migliorare i difetti del Simula 67, ma prevedeva un sistema di tipi troppo rigido e inadatto al paradigma Object Oriented.
+T: Il COBOL, perché adatto solo per le applicazioni commerciali, tanto che alcuni consideravano addirittura criminale l'insegnarlo; Il BASIC, perché favoriva la scrittura di programmi non strutturati e confusi, e secondo alcuni ricercatori chi aveva imparato il BASIC non avrebbe più potuto imparare a programmare.
+F: Il LISP che, a causa di una sintassi bizzarra che richiedeva un uso esagerato di parentesi, era enormemente difficile da compilare e fu spesso soggetto di critiche e scherno da parte dei programmatori; il Prolog, che a causa della sua inefficienza fu il responsabile del fallimento del progetto noto come "5th Generation Computer Systems (FGCS)"
+F: L'Algol, che per quanto efficiente e portabile, costringeva a scrivere programmi difficili da comprendere; Il Fortran, non strutturato e inefficiente, poco portabile e non tipato.
 
-Q: Che vantaggi hanno i protocolli ad accesso multiplo a rotazione (e.g., Token ring), rispetto ai protocolli ad accesso casuale (CSMA)?
-N: Link Layer
-M: true
-T: Non generano collisioni
-F: Ottengono la latenza minima possibile
-F: Sono completamente distribuiti
+Q: Negli anni '60:
+N: Storia dei linguaggi di programmazione
+F: il FORTRAN viene rimpiazzato dall'ALGOL per la descrizione degli algoritmi, e dal BASIC per la loro implementazione
+F: Vengono gettate le basi della programmazione object oriented con lo sviluppo del Simula67 e di Java
+T: Vengono sviluppati due linguaggi molto diversi fra loro: l'ALGOL e il BASIC
+F: nel contesto dello sviluppo del Multics prima e dello Unix dopo viene messo a punto il linguaggio C
 
-Q: Cookie HTTP. A cosa serve un cookie HTTP?
-N: Application Layer
-F: Un cookie è un codice utilizzato da un server, trasportato su una richiesta HTTP del client, per accedere alle informazioni che il server aveva precedentemente memorizzato su un’interazione precedente con questa persona. Nota: Pensare alla distinzione tra un browser e una persona.
-F: Un cookie è utilizzato per falsificare l’identità del client verso un server HTTP.
-T: Un cookie è un codice utilizzato da un server, trasportato su una richiesta HTTP del client, per accedere alle informazioni che il server aveva precedentemente memorizzato su un’interazione precedente con questo browser Web. Nota: Pensare alla distinzione tra un browser e una persona.
-F: I cookie vengono utilizzati alla fine di una transazione, per indicare la fine della transazione.
-F: Un cookie è un codice utilizzato da un client per autenticare l’identità di una persona verso un server HTTP.
+Q: Il linguaggio ADA:
+N: Storia dei linguaggi di programmazione
+F: era elegante ed efficiente, tanto che soppiantò velocemente il C e il Pascal
+F: permetteva una prototipizzazione rapida, grazie all’uso di codice intermedio, noto come "A-code"
+T: a causa della sua complessità e delle sue troppe caratteristiche, a parte un interesse iniziale da parte della comunità informatica, non si diffuse né divenne mai molto popolare
+F: Alan Kay lo chiamò così in onore di Ada Lovelace
 
-Q: Cosa contiene il record di tipo A del DNS? Quali informazioni contiene il record di tipo A nel database DNS? Selezionare tutto ciò che si applica.
-M: true
-N: Application Layer
-F: Un nome di alias e un vero nome per un server.
-T: Un nome host e un indirizzo IP.
-F: Un nome di dominio e il nome del server autoritativo per quel dominio.
-F: Un nome e il nome del server SMTP associato a quel nome.
+Q: I sistemi operativi per personal computer:
+N: Storia dei sistemi operativi
+F: Erano inizialmente molto lenti perché risiedevano su hard disk altrettanto lenti e poco capienti.
+T: Grazie al BIOS, inventato da Gary Kildall, erano facilmente portabili su piattaforme hardware diverse
+F: Hanno usato le prime interfacce grafiche grazie al Macintosh 128k della Apple
+F: Si diffusero enormemente negli anni ’80 grazie soprattutto al sistema Linux, disponibile gratuitamente
 
-Q: Cosa è DASH? In DASH (Dynamic, Adaptive Streaming over HTTP), un server suddivide un file video in chunk che... (scegli il miglior completamento tra le seguenti opzioni)
-N: Application Layer
-F: ...vengono scaricati poco prima del loro tempo di riproduzione. La suddivisione è utilizzata principalmente perché uno spettatore potrebbe saltare avanti/indietro in un video.
-F: ...permettono agli utenti premium di evitare di guardare chunk che contengono pubblicità.
-F: ...sono scaricati a partire dal chunk più piccolo per massimizzare il numero di chunk ricevuti.
-F: ...sono memorizzati, ognuno codificato a diverse velocità (qualità del video). Il client riceve più chunk video (codificati a diverse velocità) e riproduce i chunk che si adattano meglio alle dimensioni dello schermo.
-T: ...sono memorizzati, ognuno codificato a diverse velocità (qualità del video). Il client riproduce il video chunk per chunk, con ciascun chunk richiesto alla velocità di codifica che si adatta alla banda disponibile al momento.
+Q: L’ALGOL:
+N: Storia dei linguaggi di programmazione
+F: Grazie alla sua eleganza ispirò lo sviluppo del BASIC
+F: Sostituì il FORTRAN negli anni '60
+F: Fu, insieme al BASIC, il linguaggio più diffuso e usato degli anni '60, soprattutto in ambito commerciale
+T: Fu il primo linguaggio a definire in modo preciso i concetti di call by value, by name, e by reference
 
-Q: Quali di queste affermazioni sono vere quando si parla di Collision Avoidance e Collision Detection?
-N: Link Layer
-M: true
-T: Entrambe fanno uso del rilevamento della portante (carrier sensing)
-F: Sul canale wireless non si può fare collision Detection
-F: Nello standard WiFi, così come in Ethernet, si chiede conferma dei frame ricevuti.
-F: La Collision Avoidance evita che avvengano collisioni sul canale
+Q: Il linguaggio C:
+N: Storia dei linguaggi di programmazione
+T: Ha tra le sue qualità la portabilità e l’efficienza
+F: Dopo l’enorme diffusione degli anni ’80, è ormai stato soppiantato dal linguaggio Java
+F: Permette di scrivere programmi allo stesso tempo estremamente sintetici e facilmente comprensibili
+F: Fu progettato inizialmente per essere usato nello sviluppo del sistema operativo MULTICS
 
-Q: Quali di queste associazioni tra generazioni di reti cellulari con gli acronimi sono corrette:
-N: Wireless Networks
-M: true
-T: 4G - LTE
-F: 4G - EDGE
-F: 4G - GSM
-F: 4G - UMTS
-F: 2G - LTE
-F: 2G - EDGE
-T: 2G - GSM
-F: 2G - UMTS
-F: 2.5G - LTE
-T: 2.5G - EDGE
-F: 2.5G - GSM
-F: 2.5G - UMTS
-F: 3G - LTE
-F: 3G - EDGE
-F: 3G - GSM
-T: 3G - UMTS
+Q: Negli anni '50:
+N: Storia dei linguaggi di programmazione
+F: Corrado Böhm e Giuseppe Jacopini arrivarono alla formulazione di un famoso teorema sulla programmazione strutturata
+F: fu molto forte il dibattito sulle problematiche legate al GOTO e al cosiddetto "spaghetti code"
+F: furono sviluppati, quasi in parallelo, il FORTRAN, il LISP, e il BASIC
+T: le ricerche nel campo dei compilatori portarono allo sviluppo dei primi linguaggi ad alto livello
 
-Q: Quali di questi abbinamenti tra la funzione di un server a un tipo di server DNS nell’organizzazione gerarchica dei server DNS sono corretti:
-N: Application Layer
-M: true
-F: Responsabile di un dominio (ad esempio, *.com, *.edu); sa come contattare i server DNS autoritativi: Root Server
-T: Responsabile di un dominio (ad esempio, *.com, *.edu); sa come contattare i server DNS autoritativi: TLD Server
-T: Livello più alto dell’organizzazione DNS, sa come raggiungere i server responsabili di un determinato dominio (ad esempio, *.com, *.edu): Root Server
-F: Livello più alto dell’organizzazione DNS, sa come raggiungere i server responsabili di un determinato dominio (ad esempio, *.com, *.edu): TLD Server
-F: Livello più alto dell’organizzazione DNS, sa come raggiungere i server responsabili di un determinato dominio (ad esempio, *.com, *.edu): Server DNS Autoritativo
-T: Fornisce mappature autoritative dei nomi di host in indirizzi IP per gli host dell’organizzazione: Server DNS Autoritativo
-F: Fornisce mappature autoritative dei nomi di host in indirizzi IP per gli host dell’organizzazione: Root Server
-F: Fornisce mappature autoritative dei nomi di host in indirizzi IP per gli host dell’organizzazione: TLD Server
-T: Risponde alle query DNS dell’host locale, contattando altri server DNS per rispondere alla query: DNS Locale
-F: Risponde alle query DNS dell’host locale, contattando altri server DNS per rispondere alla query: Root Server
+Q: Negli anni '60 il linguaggio di riferimento per la descrizione degli algoritmi era __________. Tra le sue caratteristiche originali troviamo l’introduzione della dichiarazione del tipo delle variabili. Tuttavia, per lo sviluppo delle applicazioni scientifiche gli veniva preferito __________, e per quelle commerciali __________.
+N: Storia dei linguaggi di programmazione
+F: il Fortran, il C, il Lisp
+T: l'Algol, il Fortran, il Cobol
+F: il Basic, il Fortran, il Pascal
+F: il Lisp, il C, il Cobol
 
-Q: Si consideri la seguente risposta HTTP fornita da un server: Il server è riuscito a individuare il documento richiesto?
-I: http_response_1.png
-N: Application Layer
-T: Si
-F: No
-F: Forse
-U: Quali sono i primi 5 caratteri del documento richiesto:
-T: <!doc
-F: <titl
-F: <cr><
-U: Il server ha accettato una connessione persistente?
-T: Si
-F: No
-F: Forse
-U: Quando è stato modificato il documento richiesto?
-T: 10 Dec 2005, 18:27:46
-F: 07 Mar 2008, 12:39:45
-F: Spring 2005
-U: A che ora è stata inviata la risposta?
-F: 18:27:46
-T: 12:39:45
-U: Da quanti byte è costituita la risposta?
-T: 3874
-F: 20
-F: 8859
-U: Da quanti byte è costituita la risposta?
-T: 3874
-F: 20
-F: 8859
-U: Quale tipo di documento ha ritornato il server?
-T: text/html
-F: html
-F: text
+Q: Molti processori moderni:
+N: Storia dei sistemi di calcolo
+F: data la velocità con cui riescono ad accedere alla RAM, non hanno bisogno di usare memorie cache.
+T: possono eseguire un’istruzione prima di sapere se questa vada effettivamente eseguita.
+F: sono detti multi-core perché implementano il multiple issue: l’esecuzione di più istruzioni in parallelo
+F: usano istruzioni macchina complesse e a lunghezza variabile, e sono noti come architetture CISC.
+
+Q: Con l’acronimo CISC si indica:
+N: Storia dei sistemi di calcolo
+F: un modello di architettura alternativo alla "architettura von Neumann"
+F: un tipo di processori molto potenti e costosi che a partire dagli anni ’90 rimpiazzarono i più semplici processori RISC
+F: un modello architetturale diffuso negli anni ’90 e 2000 ora esteso alle CPU multi-core
+T: un modello architetturale ormai sostituito dal più moderno modello RISC
+
+Q: Ada Byron, contessa di Lovelace:
+N: Storia dei sistemi di calcolo
+F: fu assoldată da Charles Babbage per scrivere programmi per il suo Analytical Engine
+T: tradusse e commentò l'articolo di Federico Menabrea sull'Analytical Engine
+F: lavorò alla costruzione di quello che si può considerare il primo computer in senso moderno
+F: lavorò con Charles Babbage e Federico Menabrea alla stesura del progetto dell'Analytical Engine
+
+Q: Nei sistemi batch:
+N: Storia dei sistemi operativi
+T: l’addetto alla sala macchine poteva immettere nella memoria del computer il contenuto di pacchetti di schede perforate corrispondenti ad un gruppo di programmi da eseguire. Il resident monitor avrebbe poi gestito in maniera autonoma l’esecuzione di tutti i programmi, uno dopo l’altro.
+F: il multitasking era garantito dalla presenza di opportune schede perforate di controllo
+F: la figura dell’addetto alla sala macchine non era più necessaria, dato che i programmatori potevano far girare in maniera autonoma i loro programmi, grazie al “resident monitor”
+F: le schede perforate furono soppiantate dai nastri magnetici
+
+Q: La figura di Von Neumann è legata al progetto del computer __________, che usava tra l’altro un nuovo tipo di memoria, noto come __________. Il primo computer a programma memorizzato effettivamente costruito fu tuttavia il __________, per cui fu messo a punto un altro tipo di memoria, noto come __________.
+N: Storia dei sistemi di calcolo
+F: ENIAC, Magnetic drum memories, EDSAC, Mercury delay lines
+T: EDVAC, Mercury delay lines, SSEM, Williams-Kilburn Tubes
+F: Mark-I, Williams-Kilburn Tubes, EDVAC, Magnetic core memories
+F: EDVAC, Magnetic core memories, SSEM, Mercury delay lines
+
+Q: L'EDVAC:
+N: Storia dei sistemi di calcolo
+F: è stato il primo computer a “programma memorizzato” effettivamente costruito
+T: è il computer a cui è legata la nascita del concetto di “Architettura von Neumann”
+F: Fu progettato da John von Neumann, coi contributi di H. Goldstine, J. Mauchly e J. Eckert
+F: si programmava riconfigurando switch e collegamenti elettrici
+
+Q: Tra gli eventi significativi della storia dei linguaggi di programmazione negli anni ’40 e ’50 troviamo:
+N: Storia dei linguaggi di programmazione
+F: lo sviluppo del LISP e del BASIC
+F: lo Short Code del BINAC/UNIVAC e la formulazione della Backus-Naur Form
+T: la formulazione degli Initial Orders nell’EDSAC e il primo compilatore davvero implementato, l’AUTOCODE
+F: lo sviluppo del linguaggio e del relativo compilatore "IT", e la formalizzazione del costrutto FOR da parte di Corrado Böhm
+
+Q: La Apple:
+N: Storia dei sistemi operativi
+F: commissionò alla Microsoft lo sviluppo del DOS usato come sistema operativo dei suoi primi modelli di computer
+F: per tutti i suoi modelli di computer ha sempre usato un sistema operativo Unix-like, a un certo momento in poi dotandolo anche di una opportuna interfaccia grafica
+T: usava come sistema operativo dei suoi primi modelli di computer un semplice DOS, e trasse ispirazione per l’idea di un sistema operativo con interfaccia grafica dai progetti della Xerox
+F: Negli anni ’80 ha sempre avuto la fetta principale del mercato nel campo dei personal computer, grazie alle tastierine azionate meccanicamente che riducevano gli errori di digitazione
+
+Q: Il primo linguaggio fondamentale nella storia dell'informatica è sicuramente __________, ed era un linguaggio di programmazione __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito __________.
+N: Storia dei linguaggi di programmazione
+F: il Lisp, strutturato, il Pascal, il Basic
+T: il Fortran, non strutturato, l'Algol, il Cobol
+F: il Cobol, non strutturato, il Lisp, il Fortran
+F: il C, strutturato, l'Algol, il Fortran
+
+Q: Tra i più importanti linguaggi sviluppati negli anni ’50 e ’60:
+N: Storia dei linguaggi di programmazione
+T: il BASIC ebbe una diffusione ancora maggiore negli anni ’70 e ’80
+F: il FORTRAN scomparve, sostituito dall’ALGOL
+F: il PASCAL fu sostituito dall’ALGOL
+F: il BASIC e il FORTRAN caddero in disuso grazie al teorema di Corrado Böhm e Giuseppe Jacopini sulla programmazione strutturata
+
+Q: Il linguaggio C:
+N: Storia dei linguaggi di programmazione
+F: è efficiente ed estremamente portabile grazie all’uso del codice oggetto virtuale, il P-code
+F: è affascinante e sintetico, ma con un sistema di tipi rigido per limitare i più possibili errori di programmazione
+F: fu sviluppato nel contesto del progetto del Multics
+T: è efficiente, sintetico, modulare, ed estremamente portabile
+
+Q: Negli anni ’80:
+N: Storia dei linguaggi di programmazione
+F: la comparsa del linguaggio ADA causò il declino del lato desktop del Pascal
+F: il Cobol venne tolto da tutte le scuole di accesso, su ordine del DoD
+T: si iniziò a dubitare della definizione affermativa del linguaggio C, e lo sviluppo delle sue versioni object oriented, come il C++ e l’Object-C
+F: vennero sviluppati i primi linguaggi object oriented, che aprirono poi la strada negli anni ’90 a Java
+
+Q: Nella storia dell'informatica è considerata importante la disponibilità di sistemi operativi “free” come Unix e Linux, rispetto a sistemi operativi “proprietari” come Windows e OSX perché:
+N: Storia dei sistemi operativi
+F: possono essere installati a costi molto contenuti
+T: possono essere studiati e modificati per renderne disponibili versioni migliori
+F: non intaccano il mercato dei sistemi proprietari
+F: possono essere installati su macchine con configurazioni hardware diverse
+
+Q: Diversi dispositivi elettronici sono stati usati per realizzare i circuiti logici necessari a costruire un processore. In ordine temporale troviamo prima __________, e poi __________. I primi erano però __________ se comparati ai secondi, e inoltre questi ultimi erano __________.
+N: Storia dei sistemi di calcolo
+F: transistor termoelettrici, tubi a vuoto, più potenti ma delicati, difficili da miniaturizzare
+F: transistor, relè meccanici, lenti e fragili, difficili da miniaturizzare
+F: tubi a vuoto, relè meccanici, più piccoli, più potenti
+T: tubi a vuoto, transistor, lenti e fragili, più piccoli e consumavano meno corrente
+
+Q: L’Analytical Engine:
+N: Storia dei sistemi di calcolo
+F: fu descritto per la prima volta in un articolo a firma di Charles Babbage e Ada Lovelace
+T: l’idea era di Charles Babbage, migliorata con i contributi di Ada Lovelace, avrebbe dovuto essere programmato a schede perforate
+F: fu effettivamente usato per la prima volta da Ada Lovelace
+F: fu migliorato grazie alle idee di Ada Lovelace e di Luigi Federico Menabrea
+
+Q: I primi esempi di Personal Computer sono considerati:
+N: Storia dei sistemi di calcolo
+F: i CDC 6000 e CDC 6700 progettati da Seymour Cray lungo gli anni ’60
+T: l’Olivetti Programma 101 (la Perottina) e i DATAPOINT 3300/2200
+F: gli Intel 4004 e 8008, commercializzati a partire dall’inizio degli anni ’70
+F: i PDP-1 della DEC e l’IBM 7030, commercializzati dall’inizio degli anni ’60
+
+Q: I processori moderni:
+N: Storia dei sistemi di calcolo
+F: sono basati sui modelli RISC: Reduced Instruction for Semiconductor Cores
+F: sono basati sui modelli CISC: Cached Instructions for Set of Cores
+F: non sono più così esclusi soltanto transistor per implementare le porte logiche di cui sono costituiti
+T: sono la conseguenza della rivoluzione RISC degli anni ’80
+
+Q: Il sistema MULTICS:
+N: Storia dei sistemi operativi
+F: fu sviluppato sotto la guida di Fernando Corbatò
+F: ebbe il merito di ispirare lo sviluppo del suo successore, l’OS/360
+T: era pesante e sovradimensionato rispetto alle macchine degli anni ’60 su cui avrebbe dovuto girare
+F: fu il primo sistema operativo ad essere scritto in C
+
+Q: Tra le caratteristiche del Pascal troviamo:
+N: Storia dei linguaggi di programmazione
+T: un sistema di tipi ricco ma rigido, in modo da facilitare la scrittura di programmi esenti da errori
+F: l’assenza di puntatori, pur rimanendo però più efficiente nell’esecuzione dei programmi
+F: il passaggio di parametri attraverso l’uso del call by value, del call by name e del call by reference
+F: la facile adattabilità a piattaforme diverse attraverso un interprete bytecode
+
+Q: Lungo la storia dei linguaggi di programmazione, alcuni linguaggi sono stati capaci più di altri di diffondersi in modo capillare in diversi ambiti, anche non strettamente informatici: lavorativi, didattici, o per uso personale. Essi sono:
+N: Storia dei linguaggi di programmazione
+F: il Simula 67, prima applicazione per la simulazione di processi e per modellare la concorrenza in ambiti non informatici; e lo Smalltalk, portato da Alan Kay addirittura come interfaccia del Dynabook, il precursore dei moderni tablet PC
+F: il LISP, pensato apposta per applicazioni non informatiche: la manipolazione di espressioni simboliche e stringhe, e per decenni il linguaggio di riferimento nel campo dell’intelligenza artificiale; e il Prolog, che per la prima volta introdusse i vincoli di tipo logico, rendendosi ideale per applicazioni didattiche nei suoi aspetti descrittivi e scientifici
+T: il COBOL, che fu pensato esplicitamente per applicazioni commerciali e rivolto a utenti che non erano programmatori esperti, tanto che negli anni '70 e '80 fu lo standard per i sistemi informativi non informatici. Il BASIC, pensato per studenti non informatici, fu anch’esso negli anni ’70 e ’80 fondamentale per la diffusione di una cultura informatica fra il grande pubblico
+F: l’Algol, che grazie alla rigore, struttura e portabilità fu il linguaggio di riferimento, e il Pascal, che restituisce anche nelle fondamenta facile l’apprendimento dei concetti di tipo astratto ad una formazione ingegneristica; il Fortran, veloce ed estremamente portabile, che favoriva una proliferazione rapida dei linguaggi tipo “write and test”
+
+Q: Tra i diversi tipi di memoria in uso negli anni ’50:
+N: Storia dei sistemi di calcolo
+F: gli hard disk non comparivano, in quanto si cominciò a farne uso solo dalla metà degli anni ’60
+T: Le Magnetic Core Memory, benché permanenti, erano usate principalmente come memoria primaria
+F: Le memorie a tamburo rientrano, in quanto antenati degli hard disk, costituivano la memoria secondaria
+F: Troviamo facilmente i flip flop, la cui costruzione fu possibile grazie all’invenzione del transistor
+
+Q: L’ALGOL:
+N: Storia dei linguaggi di programmazione
+F: Grazie all’assenza di un sistema di tipi primitiva permetteva una prototipizzazione veloce del problema
+F: Derivò i concetti di call by value e call by name da LISP e FORTRAN
+F: Negli anni ’2000 rivaleggiò col COBOL come linguaggio più diffuso e usato in assoluto nelle applicazioni commerciali
+T: Fu definito da Tony Hoare “così avanti nei tempi da essere migliore anche della maggior parte dei suoi successori”
+
+Q: Tra gli eventi importanti per la storia delle architetture negli anni ’60 ricordiamo:
+N: Storia dei sistemi di calcolo
+T: l’invenzione del mouse; l’invenzione della cache; lo sviluppo della Olivetti Programma 101 (la “Perottina”), che molti considerano il primo personal computer della storia
+F: il primo modello di transistor; i CDC 6600 di Seymour Cray; lo sviluppo della Olivetti Programma 101 (la “Perottina”), che molti considerano i primi personal computer della storia
+F: la commercializzazione dei computer della serie IBM/360; la nascita dei primi microprocessori integrati, i 4004 e 8008; i CDC 6600 di Seymour Cray
+F: la commercializzazione dei computer della serie IBM/360; la nascita dei primi microprocessori integrati, i 4004 e 8008
+
+Q: Nei sistemi batch:
+N: Storia dei sistemi operativi
+T: le schede perforate potevano contenere: il codice dei programmi, i dati di input dei programmi, e i comandi di controllo da impartire al resident monitor
+F: i nastri magnetici furono soppiantati dagli hard disk
+F: i programmatori potevano monitorare in diretta l’esecuzione dei loro programmi grazie proprio al fatto che col computer era installato il “resident monitor”
+F: l’adozione degli hard disk permise di implementare una forma più efficiente di multitasking
+
+Q: Il linguaggio di programmazione BASIC:
+N: Storia dei linguaggi di programmazione
+F: era spesso usato al posto dell’ALGOL perché più efficiente e facile da usare
+F: permetteva la scrittura di programmi strutturati eleganti e facili da comprendere, ma inefficiente
+T: fu fondamentale per la diffusione di una cultura informatica tra il grande pubblico negli anni ’70 e ’80
+F: fu il linguaggio che ispirò lo sviluppo del Pascal
+
+Q: Le prime architetture RISC (Restricted Instruction Set Computer):
+N: Storia dei sistemi di calcolo
+F: sono ormai state sostituite dai modelli per moderni processori multi-core CISC
+F: a causa del limitato set di istruzioni non permettevano la scrittura di qualsiasi programma
+T: usavano istruzioni di lunghezza uguale
+F: usavano poche e semplici istruzioni macchina. Dunque erano facili da costruire, ma lente
+
+Q: L’ENIAC:
+N: Storia dei sistemi di calcolo
+F: è il computer da cui deriva l’espressione “architettura von Neumann”
+F: fu progettato da H. Goldstine, J. Mauchly, J. Eckert e J. von Neumann
+F: fu impiegato principalmente per il calcolo delle traiettorie balistiche durante la seconda guerra mondiale
+T: fu progettato con lo scopo iniziale di calcolare traiettorie balistiche, ma entrò in funzione solo alla fine della guerra
+
+Q: Il sistema operativo Linux:
+N: Storia dei sistemi operativi
+F: è il sistema operativo più utilizzato nei personal computer
+T: è una variante dello Unix sviluppata per girare su personal computer
+F: per scelta esplicita di Linus Torvalds, non può essere fatto pagare
+F: si è diffuso dagli anni ’90 grazie al progetto GNU di Richard Stallman
+
+Q: Il sistema Unix:
+N: Storia dei sistemi operativi
+F: fu sviluppato inizialmente in C
+F: ha introdotto molte idee innovative e originali, come le fork e la shell
+T: è il capostipite di buona parte dei sistemi operativi usati oggi, anche nei dispositivi mobile
+F: nacque come naturale evoluzione, poi sofisticata e completa, dal sistema MULTICS
+
+Q: Gary Kildall è stato l'ideatore del __________, che poteva essere trasportato facilmente su qualsiasi piattaforma riscrivendone solo la parte nota come __________. Tuttavia la __________ non riuscì a stipulare un contratto con lui per usare il suo sistema e dovette rivolgersi a __________.
+N: Storia dei sistemi operativi
+F: DOS, UEFI, Apple, Steve Jobs
+T: CP/M, BIOS, IBM, Bill Gates
+F: CP/M, BIOS, Intel, Apple
+F: CP/M, BIOS, IBM, Steve Jobs
+
+Q: Il linguaggio C:
+N: Storia dei linguaggi di programmazione
+F: è apprezzato perché favorisce la scrittura di programmi facili da comprendere e molto portabili
+F: fu usato per implementare la prima versione del loro sistema da Ritchie e Thompson
+F: è ormai poco usato, sostituito dai linguaggi object oriented e dai linguaggi di scripting
+T: è un linguaggio in cui è facile fare errori di programmazione, a causa di un sistema di tipi poco rigido
+
+Q: Negli anni ’50:
+N: Storia dei linguaggi di programmazione
+F: furono sviluppati, quasi in parallelo, il COBOL, il LISP, e il BASIC
+T: Grace Murray Hopper fornisce contributi fondamentali allo sviluppo dei primi linguaggi ad alto livello e dei loro compilatori
+F: Vengono messi a punto i fondamenti della programmazione strutturata, grazie soprattutto al famoso teorema di Corrado Böhm e Giuseppe Jacopini
+F: viene inventato il costrutto FOR, e vengono messi a punto i primi parsificatori in grado di parsificare qualsiasi grammatica context-free
+
+Q: Nella storia dei Personal Computer:
+N: Storia dei sistemi operativi
+F: le interfacce grafiche furono ipotizzate per la prima volta da Douglas Engelbart, e implementate per la prima volta nel sistema Alto di Gary Kildall
+F: le interfacce grafiche furono utilizzate per la prima volta dalla Apple nel sistema Lisa, con un tale successo commerciale da spingere la Apple a immettere poi sul mercato l’ancora più famoso Macintosh 128k
+T: le interfacce grafiche hanno costituito un miglioramento fondamentale in tutti i sistemi operativi in cui sono state implementate per la prima volta, dal sistema Alto al Macintosh 128k a Windows95
+F: le interfacce grafiche furono introdotte per la prima volta in un sistema operativo della Microsoft con il sistema Windows 95, che ebbe un enorme successo commerciale grazie al fatto che fu scelto dalla IBM per entrare nel mercato dei personal computer
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+F: il Linux è ormai diventato un sistema operativo commerciale e costoso, le cui principali varianti sono Ubuntu, Fedora e RedHat
+F: il Linux fu concepito da Linus Torvalds come evoluzione del MINIX, e implementato da Richard Stallman e la supervisione di Andrew Tanenbaum
+T: il Linux fu sviluppato da Linus Torvalds con l’intento iniziale di avere una sorta di sistema operativo Unix che potesse essere usato con il suo personal computer
+F: il Linux, nato quasi da una passione hobbistica di Linus Torvalds, è diventato in pochi anni il sistema operativo di riferimento per personal computer
+
+Q: All'inizio degli anni '80 ha luogo la cosiddetta Rivoluzione __________. Il vecchio modello architetturale, a posteriori denominato architetture __________, viene sostituito da architetture dotate di un instruction set fatto di istruzioni di dimensione __________ e __________.
+N: Storia dei sistemi di calcolo
+F: RISC, MISC, variabile, semplici
+T: RISC, CISC, costante, semplici
+F: RISC, CISC, variabile, illimitata
+F: MIPS, CISC, costante, variabile
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+T: i sistemi timesharing sono stati ideati da John McCarthy tra la fine degli anni '50 e l'inizio degli anni '60
+F: Edger Dijkstra sviluppò il concetto di sistema multiprogrammato quasi contemporaneamente a quello di sistema timesharing
+F: Linus Torvalds si dedicò allo sviluppo del Linux con l'obiettivo di scavalcare il monopolio ormai instaurato dai sistemi Unix
+F: Gary Kildall collaborò allo sviluppo dell'MS-DOS grazie al contratto firmato con la IBM, che voleva usarlo nei suoi PC
+
+Q: Nella storia dei sistemi operativi:
+N: Storia dei sistemi operativi
+F: L'esperienza sviluppata con sistemi come Unix, Multics o OS/360 ha permesso di capire che la funzione fondamentale che doveva svolgere un sistema operativo per personal computer era quella di implementare un file system grafico sull'hard disk di cui erano dotati
+F: L'esperienza sviluppata con sistemi come Unix, Multics o OS/360 ha permesso di capire come il timesharing, o anche solo il multitasking, potessero essere implementati nei sistemi operativi dei primi personal computer, che incominciavano a venire prodotti a partire dagli anni '70
+T: sistemi come Unix, Multics o OS/360 non hanno influenzato in alcun modo lo sviluppo dei sistemi operativi per i primi personal computer, che erano macchine dotate di pochissime risorse hardware, su cui non poteva certo girare un sistema multitasking, e tanto meno timesharing
+F: L'esperienza sviluppata con sistemi come Unix, Multics o OS/360 ispirò Gary Kildall nell'invenzione del BIOS
+
+Q: John von Neumann:
+N: Storia dei sistemi di calcolo
+F: ha dato il nome ad un modello architetturale da lui stesso inventato negli anni '80
+F: ha dato il nome ad un modello architetturale in cui era possibile pilotare il computer mediante telescriventi o terminali video
+T: ha dato il nome ad un modello architetturale per computer in cui dati e programmi condividono la memoria principale del computer
+F: ha dato il nome ad un modello architetturale ormai soppiantato dalle più moderne architetture basate su un instruction set fatto di istruzioni semplici e a lunghezza regolare
+
+Q: Nella storia dei linguaggi di programmazione:
+N: Storia dei linguaggi di programmazione
+F: Il Prolog fu alla base di un programma di ricerca giapponese per costruire supercomputer pesantemente basati sul parallelismo, intrinseco nel Prolog stesso, attraverso l’uso di processori RISC multi-core
+F: Il Prolog fu alla base di un costoso progetto di ricerca lanciato dal governo giapponese, che però si rivelò un fallimento a causa dell’avvento del nuovo modello architetturale CISC, molto più adatto alla diffusione delle applicazioni
+T: Il Prolog fu alla base di un progetto che aveva come obiettivo lo sviluppo di supercomputer che dovevano usarlo come linguaggio per eseguire calcoli e deduzioni logiche sfruttandone pesantemente il parallelismo intrinseco
+F: Il Prolog fu sviluppato all’interno del progetto “5th Generation Computer Systems” finanziato dal governo giapponese per sviluppare supercomputer pesantemente orientati al parallelismo e all’inferenza logica
+
+Q: Nella storia dei linguaggi di programmazione:
+N: Storia dei linguaggi di programmazione
+T: Il BASIC fu pensato per studenti non informatici e fu fondamentale per la diffusione di una cultura informatica tra il grande pubblico
+F: Il COBOL, pur pensato esplicitamente per applicazioni commerciali e rivolto a utenti che non erano programmatori esperti, per un periodo fu il linguaggio più diffuso
+F: Il Prolog era particolarmente adatto all’uso negli ambienti scientifici, dove è importante modellare il ragionamento e l’inferenza nel modo più intuitivo possibile
+F: Il LISP fu pensato apposta per applicazioni non sequenziali, e quindi era molto diffuso in ambito commerciale e tra gli hobbisti dell’informatica
+
+Q: Il linguaggio di programmazione BASIC:
+N: Storia dei linguaggi di programmazione
+F: dopo un successo iniziale ebbe una rapida dismissione, declinò poi a partire dal decennio successivo
+F: Corrado Böhm e Giuseppe Jacopini dimostrarono che non permetteva la scrittura di programmi strutturati
+T: è incoraggiava uno stile di programmazione confuso e potenzialmente soggetto ad errori
+F: fu definito da Dijkstra "più indegno nei metodi anche della maggior parte dei suoi predecessori"
+
+Q: Il transistor:
+N: Storia dei sistemi di calcolo
+T: ha costituito un avanzamento tecnologico fondamentale nell’informatica e nell’industria dei computer rispetto ai tubi a vuoto
+F: fu il punto di svolta che consentì la costruzione delle prime CPU miniaturizzate su una singola fetta di silicio
+F: non modificò la tecnologia di costruzione delle schede interne, in particolare delle magnetic core memory
+F: permise di costruire computer più economici, più compatti e più facili da usare, ma anche più soggetti a guasti e malfunzionamenti
+
+Q: L'ENIAC:
+N: Storia dei sistemi di calcolo
+F: non fu mai effettivamente usato per il calcolo delle traiettorie balistiche durante la seconda guerra mondiale, perché si preferì usare il suo successore, l’EDVAC
+F: fu progettato da John von Neumann, ma importanti contributi arrivarono anche da Herman Goldstine e John Mauchly
+T: avrebbe dovuto contribuire a migliorare l’efficacia dei cannoni usati durante la seconda guerra mondiale
+F: fu sviluppato anche grazie agli studi di John von Neumann, che scrisse in proposito anche un famigerato report
+
+Q: Tra gli anni ’50 e gli anni ’60:
+N: Storia dei linguaggi di programmazione
+F: il FORTRAN competeva con Basic e Simula67 come linguaggi più diffusi
+F: il FORTRAN fu il linguaggio più diffuso insieme al LISP
+F: il FORTRAN fu usato principalmente per la descrizione degli algoritmi, ma non per la loro implementazione
+T: il FORTRAN fu tra i linguaggi più diffusi e usati
+
+Q: Negli anni ’80:
+N: Storia dei linguaggi di programmazione
+T: si afferma il C a causa dell’inizio del lento declino del Pascal
+F: si abbozza la definitiva affermazione del linguaggio C, dell’ADA e del Pascal
+F: il linguaggio C incontra il suo declino, sostituito dalle sue versioni object oriented: C++ e Object-C
+F: il suo nome riemerge: il linguaggio Java propone nell’epico della diffusione del Pascal e di ADA
+
+Q: In ordine cronologico, tra i linguaggi in cui incominciano a comparire le prime idee “object oriented” troviamo:
+N: Storia dei linguaggi di programmazione
+T: Simula67, seguito da Smalltalk, che fu progettato da Alan Kay. Il linguaggio Object Oriented di maggior successo è poi certamente Java.
+F: Java, seguito da Object-C e Alan Kay.
+F: Smalltalk, seguito da Simula67, che fu progettato da Alan Kay. Il linguaggio Object Oriented più usato è C++.
+F: il linguaggio C, seguito da Alan Kay e Simula67. Il linguaggio più moderno è Smalltalk.
+
+Q: Nella storia dei sistemi operativi:
+N: Storia dei sistemi operativi
+F: il MULTICS permise per la prima volta di implementare il concetto di file system in senso moderno
+F: il MULTICS fu sviluppato in un linguaggio ad alto livello, il C, che fu la causa principale della sua inefficienza
+T: il MULTICS fu sviluppato, sotto la guida di Robert Fano, a partire dall’esperienza del CTSS
+F: il MULTICS fu negli anni ’80 il più diffuso sistema operativo insieme all’OS/360, e il suo uso cominciò a declinare solo con la comparsa dello UNIX
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+F: il multitasking rese i nastri magnetici molto più veloci, tanto da poter competere con i dispositivi di memorizzazione ad accesso diretto
+F: il multitasking fu la grande innovazione proposta per la prima volta da Fernando Corbató e implementata nel CTSS
+F: il multitasking fu implementato per la prima volta nel sistema Atlas, sotto la guida di Robert Fano
+T: il multitasking fu implementato tra l’altro nei sistemi operativi Atlas, CTSS, MULTICS e OS/360
+
+Q: Nella storia delle architetture alcune macchine sono state considerate antenate dei PC. Tra queste macchine troviamo:
+N: Storia dei sistemi di calcolo
+F: I computer concepiti da Seymour Cray lungo gli anni ’60: i CDC 8600 e CDC 6700
+F: il PDP-1 della DEC e l’IBM 7030, i primi computer economici degli anni ’60
+F: i primi prodotti commerciali della Intel, immessi sul mercato a partire dall’inizio degli anni ’70
+T: il DATAPOINT 2200 e, prima ancora, l’Olivetti Programma 101
+
+Q: Il Manchester Small Scale Experimental Machine (SSEM):
+N: Storia dei sistemi di calcolo
+F: usava come supporto di memoria primaria le Mercury Delay Lines.
+F: fu progettato e costruito copiando ed estendendo il progetto dell’ENIAC
+T: fu il primo computer a programma memorizzato a diventare effettivamente operativo
+F: è il computer a programma memorizzato da cui deriva l’espressione architettura von Neumann
+
+Q: Nelle CPU progettate e costruite negli ultimi anni:
+N: Storia dei sistemi di calcolo
+T: si adottò un modello architetturale messo a punto fra la fine degli anni ’70 e l’inizio degli anni ’80 da Hennessy e Patterson
+F: si adottò il modello architetturale noto con l’acronimo CISC: Cached Instructions for Set of Cores
+F: le porte logiche che la compongono sono realizzate mediante microprocessori miniaturizzati che hanno ormai sostituito i transistor
+F: si adottò il modello architetturale noto con l’acronimo RISC: Reformulated Instructions for Semiconductor Cores
+
+Q: Dei diversi tipi di memorie sviluppate e utilizzate lungo la storia dell’Informatica possiamo dire che:
+N: Storia dei sistemi di calcolo
+F: le Magnetic Core Memory incominciarono a declinare poco dopo l’invenzione del transistor, che permetteva di costruire memorie a semiconduttore
+T: I Williams-Kilburn tubes furono inizialmente testati come memorie dell’SSEM
+F: L’invenzione degli hard disk negli anni ’70 fu responsabile del declino delle memorie a tamburo rotante, usate lungo tutti gli anni ’60
+F: Le Mercury Delay Lines furono inventate da John Eckert e usate per la prima volta nell’ENTAC
+
+Q: Il linguaggio Java:
+N: Storia dei linguaggi di programmazione
+F: si può considerare il primo dei linguaggi di scripting general purpose, a cui hanno fatto seguito ad esempio Python e PHP
+F: viene ormai usato in modo esteso al posto del C anche per scrivere software di sistema, come compilatori, interpreti e sistemi operativi
+T: è estremamente portabile grazie alla Java Virtual Machine, che interpreta il codice intermedio in cui viene tradotto un programma Java
+F: è stato il linguaggio i cui nascita ha ispirato Tim Berners Lee a sviluppare il World Wide Web, all’inizio degli anni ’90
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+F: l’idea alla base dei sistemi batch era di ricorrere ad un programma speciale che amministrava la vita degli altri programmi, in particolare sovrapponendo le operazioni di input/output dei programmi in modo da risparmiare tempo: mentre un programma stampa i suoi risultati un altro programma viene letto per poter essere eseguito
+F: l’idea alla base dei sistemi batch era di usare una sorta di supervisor che fosse in grado di accorgersi quando il programma in esecuzione doveva compiere una operazione di I/O in modo da togliergli temporaneamente la CPU per darla ad un altro programma pronto per iniziare o proseguire la propria computazione
+F: l’idea alla base dei sistemi batch era di ricorrere a personale specializzato per l’inserimento dei dati e dei programmi nella memoria del computer, invece di lasciare questo compito ai singoli programmatori; l’addetto aveva poi la responsabilità di decidere l’ordine più conveniente per eseguire i programmi
+T: l’idea alla base dei sistemi batch era di automatizzare il lavoro necessario per lanciare i programmi uno dopo l’altro, anziché dover ricorrere all’intervento umano per mandare in esecuzione ogni singolo programma; in altre parole, un programma che amministri la vita degli altri programmi
+
+Q: Il sistema Unix:
+N: Storia dei sistemi operativi
+F: dopo essere stato scritto inizialmente nel linguaggio C, è poi stato portato su varie altre piattaforme hardware/software, e riscritto in C++ e in Object-C (sotto il nome di MacOS)
+T: già pochi anni dopo la sua iniziale diffusione, fu in grado di suscitare un ampio interesse tra programmatori e ricercatori, che fondarono il “Unix User Group” dove scambiare opinioni ed esperienze
+F: il fatto di essere stato scritto fin dall’inizio in C e quindi molto più facile da capire e da modificare, è stata tra le ragioni principali della sua enorme diffusione e successo
+F: non poté essere sfruttato commercialmente dalla AT&T per rispettare leggi anti-monopolistiche, e infatti ancora oggi non esistono sistemi Unix-like che possano essere venduti sul mercato
+
+Q: Tra gli eventi importanti per la storia delle architetture negli anni '60 ricordiamo:
+N: Storia dei sistemi di calcolo
+F: 1) il debutto sul mercato della serie di computer IBM/360; 2) il debutto sul mercato della prima memoria a semiconduttore di successo, l'Intel 1103 o "Magnetic Core Memory Killer"; 3) il CDC 8600 di Seymour Cray
+T: 1) il debutto sul mercato della serie di computer IBM/360; 2) l'invenzione del CDC 6600 di Seymour Cray; 3) l'ideazione dello schema di Tomasulo, che sta alla base delle architetture moderne
+F: 1) l'invenzione del primo hard disk; 2) il CDC 6600 di Seymour Cray; 3) lo sviluppo della Olivetti Programma 101 (aka "Perottina"), che molti considerano il primo personal computer della storia
+F: 1) il debutto sul mercato della serie di computer IBM/360; 2) l'invenzione del mouse; 3) l'uscita sul mercato della prima memoria a semiconduttore di successo, l'Intel 1103 o "Magnetic Core Memory Killer"
+
+Q: Il linguaggio Pascal:
+N: Storia dei linguaggi di programmazione
+F: usando solo pochi tipi di base, e dotato solo di variabili non strutturate, risultò in uno dei primi linguaggi davvero efficienti
+F: era molto popolare negli anni '80, ma dovette poi cedere il passo a linguaggi più strutturati, come il C e il Prolog
+F: non era certo apprezzato per la sua scarsa portabilità su piattaforme diverse, ma molto per la sua efficienza
+T: introdusse tra le altre cose l’idea di un codice oggetto virtuale che favoriva l’uso del linguaggio su piattaforme diverse
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+T: nel constesto del progetto MULTICS emerse il concetto di File System in senso moderno, anche se non fu implementato in quel sistema operativo
+F: il MULTICS si può a ragione considerare il predecessore dello Unix, al quale ispirò molte delle caratteristiche fondamentali
+F: il MULTICS ha rappresentato, insieme all’OS /360, l'esempio più significativo di sistema operativo time sharing più diffuso degli anni ‘60
+F: il sistema operativo MULTICS rappresentò il primo esempio di sitema timesharing funzionante
+
+Q: Nella storia dei Personal Computer:
+N: Storia dei sistemi operativi
+F: il BIOS costituì il primo esempio di sistema operativo "general purpose", trasportabile da una piattaforma ad un'altra grazie al CP/M inventato da Gary Kildall
+F: l'invenzione del BIOS permise di scrivere applicazioni che potevano essere condivise più facilmente tra piattaforme dotate di sistemi operativi diversi
+T: Gary Kildall ebbe un ruolo fondamentare nell'inventare una tecnica per portare velocemente un sistema operativo a una piattaforma ad un'altra senza doverlo riscrivere completamente
+F: l'enorme successo del sistema operativo DOS fu dovuto al fatto che era disponibile il codice sorgente scritto in C, e quindi poteva essere portato facilmente da una piattaforma hardware ad un'altra
+
+Q: Il linguaggio Pascal:
+N: Storia dei linguaggi di programmazione
+F: favoriva la portabilità su piattaforme diverse attraverso un interprete bytecode
+F: favoriva la scrittura di programmi di facile comprensione e veloci grazie ad un uso esteso dei puntatori
+T: rispetto ad altri linguaggi incoraggiava la scrittura di programmi senza errori grazie ad un sistema di tipatura molto rigoroso
+F: favoriva la scrittura di programmi organizzati in procedure e funzioni grazie ad un sistema di di passaggio dei parametri basato sul call by name e by reference
+
+Q: tra gli eventi importanti per la storia delle architetture negli anni '40 ricordiamo:
+N: Storia dei sistemi di calcolo
+T: Alan Turing contribuisce a decrittare messaggi cifrati usando macchine elettromeccaniche note come "bombe", viene progettato e prodotto l'ENIAC
+F: Alan Turing collabora con i servizi segreti inglesi per decifrare i messaggi criptati dell'esercito tedesco; entra in funzione il primo computer a programma memorizzato, l'ENIAC
+F: vengono concepiti due modelli architetturali fondamentali: l'architettura Harward e l'architettura RISC
+F: vengono progettati e costruiti i primi computer computer moderni, come l'SSEM e l'EDSAC, e nasce il primo hard disk
+
+Q: La Apple fu fondata da Steve Jobs e da ________. Nonostante i successi di vendita iniziali, nella prima metà degli anni '80 fu però sopravanzata sul mercato dei personal computer dalla ________. Grazie tuttavia all'enorme successo di vendite di un nuovo modello, il __________, (tra l'altro ispirato al sistema _______ della Xerox) le sorti dell'azienda si risollevarono.
+N: Storia dei sistemi di calcolo
+F: Steve Wozniak, Microsoft, Lisa, 5150
+F: Steve Wozniak, IBM, Apple II, 5150
+F: Steve Wozniak, IBM, Lisa, Alto
+T: Steve Wozniak, IBM, Macintosh, Alto
+
+Q: Nella storia dei linguaggi di programmazione:
+N: Storia dei linguaggi di programmazione
+F: Il Fortran non era strutturato ed efficiente, e in più non aveva un sistema di tipi. L'Algol, per quanto efficiente e portabile, portava a scrivere programmi di difficile comprensione
+F: lo Smalltalk cercò di migliorare i difetti del BASIC ma alla fine aveva un sistema di tipi troppo rigido e inadatto per semplici applicazioni. Il Simula 67 riformulò l'Algol sulla base del paradigma Object Oriented, col risultato di essere difficile da usare per scrivere semplici programmi
+T: Il BASIC favoriva la scrittura del cosiddetto "spaghetti code", e secondo alcuni l'uso del BASIC impediva di imparare a programmare. Il COBOL non era adatto per applicazioni scientifiche e general purpose, tanto che alcuni pensavano che l'insegnarlo fosse quasi un crimine
+F: il Prolog fu il responsabile del fallimento del progetto noto come "5th Generation Computer Systems (FGCS). Il LISP aveva una sintassi come minimo "scomoda", era enormemente difficile da compilare e e si riteneva che fosse dannoso per imparare a programmare
+
+Q: Il transistor:
+N: Storia dei sistemi di calcolo
+T: è sostanzialmente un amplificatore di segnale elettrico, che può anche essere usato per far passare o interrompere il segnale, funzionando quindi come uno switch
+F: è stato responsabile di importanti avanzamenti tecnologici nell'industria dei computer, ad esempio ha permesso di costruire memorie a nucleo magnetico molto più piccole ed economiche
+F: funzionando come un interruttore, permette di memorizzare in modo permanente un singolo bit di informazione in uno spazio molto piccolo, un po' come gli anelli di ferrite delle magnetic core memory
+F: è stato il componente fondamentale per la costruzione dei computer negli anni '60 e '70, poi soppiantato dai circuiti integrati
+
+Q: Negli anni, la percezione che il grande pubblico ha dell'informatica e della scienza dei computer è cambiata, e gran parte di questo cambiamento è dovuto al ruolo giocato dai Sistemi Operativi, in quanto:
+N: Storia dei sistemi operativi
+F: nel tempo i sistemi operativi moderni hanno reso sempre più facile scrivere programmi anche per chi non ha una formazione informatica specifica
+F: con i sistemi operativi moderni non è più necessario saper programmare per poter usare un computer
+T: i sistemi operativi hanno reso sempre più facili da usare macchine sempre più sofisticate e complesse
+F: i sistemi operativi recenti permettono di sfruttare a fondo l'enorme potere computazionale delle macchine moderne
+
+Q: Nella storia dei Personal Computer:
+N: Storia dei sistemi operativi
+F: le interfacce grafiche furono introdotte per la prima volta nel sistema Alto a cui, nel 1981, si ispirò anche la IBM per il suo primo PC
+F: il CP/M di Gary Kildall costituì il primo esempio di sistema operativo per personal computer a interfaccia grafica
+T: la possibilità di usare lo stesso sistema operativo su computer diversi fu resa molto più facile dall'invenzione del Basic Input/Output System
+F: il sistema Linux, il MacOS e il CP/M rappresentano tre esempi di sistemi operativi Unix-like scritti proprio per adattarsi alle peculiarità di questo tipo di computer
+
+Q: Per codice non strutturato si intende codice in cui la computazione procede attraverso test e un uso estensivo di GOTO, cosa aspramente criticata da ________________. Purtroppo alcuni linguaggi, come ____________ favorivano proprio la scrittura di spaghetti code. Furono ________________ a dimostrare che era possibile scrivere qualsiasi programma usando solo sequenze di istruzioni, ed istruzioni di tipo _________________ .
+N: Storia dei linguaggi di programmazione
+F: Donald Knuth, Basic e Fortran, Johan Dahl e Giuseppe Jacopini, selezione o iterazione
+T: Edsger Dijkstra, Basic e Fortran, Corrado Bohm e Giuseppe Jacopini, selezione o iterazione
+F: Edsger Dijkstra, Algol e Cobol, Corrado Bohm e Giuseppe Jacopini, selezione o iterazione
+F: Edsger Dijkstra, Basic e Fortran, Corrado Bohm e Giuseppe Jacopini, if-then-else o salti condizionati
+
+Q: Il linguaggio Java:
+N: Storia dei linguaggi di programmazione
+F: è stato il linguaggio a partire dal quale è iniziato lo sviluppo di Internet e del World Wide Web
+F: fu sviluppato per competere con il C++ come linguaggio di riferimento del World Wide Web
+T: il suo successo iniziale è strettamente legato alla nascita quasi contemporanea del World Wide Web
+F: si può considerare il capostipite di tutti i linguaggi di scripting general purpose, come javascript e ruby
+
+Q: Negli anni '60:
+N: Storia dei linguaggi di programmazione
+F: L'ALGOL incominciò a sostituirsi al FORTRAN per l'implementazione degli algoritmi
+T: L'ALGOL si affermò come linguaggio ad alto livello per la descrizione degli algoritmi
+F: il BASIC e il FORTRAN incominciarono a cadere in disuso in seguito alla dimostrazione del teorema Böhm-Jacopini
+F: fu sviluppato il BASIC, che incominciò il suo declino negli anni '70 e '80
+
+Q: L'EDVAC:
+N: Storia dei sistemi di calcolo
+F: fu progettato da John von Neumann, ed è da esso che prese poi il via il progetto dell'ENIAC
+F: E' stato il primo computer a "programma memorizzato" ad usare come memorie i Williams-Kilburn tubes
+F: fu progettato per facilitare il calcolo delle traiettorie balistiche in occasione della seconda guerra mondiale
+T: non è stato il primo computer a programma memorizzato ad essere effettivamente costruito e a diventare operativo
+
+Q: in che modo i sistemi time sharing degli anni '60 e '70 hanno influenzato i primi sistemi operativi per personal computer?
+N: Storia dei sistemi operativi
+F: il modo di funzionare dei sistemi time sharing ispirò Gary Kildall nell'invenzione del BIOS, il "Basic Instructions Operating System"
+T: in nessun modo, perché i primi personal computer erano macchine semplicissime e dotate di pochissime risorse hardware, su cui sarebbe stato impossibile far funzionare un qualsiasi sistema operativo time sharing
+F: permisero di capire che la funzione fondamentale che doveva svolgere un sistema operativo per personal computer era quella di implementare un file system gerarchico sull'hard disk di cui erano dotati. (DOS significa infatti "Disk Operating System")
+F: l'esperienza con i sistemi timesharing permise di implementare i servizi che fornivano anche sui personal computer che incominciavano a venire prodotti negli anni '70
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+T: il concetto di "multitasking" fu formulato già negli anni ’50 come tecnica per limitare (e se possibile evitare) le attese dovute all'uso delle periferiche di input/output
+F: l'implementazione del multitasking permise di usare i nastri magnetici come dispositivi di I/O ad accesso diretto, benché più lenti degli hard disk
+F: il multitasking incominciò ad essere implementato quando i progettisti dell'hardware furono in grado di inserire un timer hardware nei processori
+F: il multitasking fu probabilmente la più importante idea originale introdotta dai sistemi operativi OS/360 della IBM
+
+Q: Nella storia dei linguaggi di programmazione:
+N: Storia dei linguaggi di programmazione
+F: lo Smalltalk fu pensato da Alan Kay come interfaccia del Dynabook, il precursore dei moderni tablet PC. il Simula 67 era pensato esplicitamente la concorrenza, e quindi non permetteva di implementare qualsiasi tipo di algoritmo
+T: Il BASIC fu pensato per studenti non informatici e fu fondamentale per la diffusione di una cultura informatica tra il grande pubblico. Il COBOL, fu pensato esplicitamente per applicazioni commerciali e rivolto a utenti che non erano programmatori esperti, e per un periodo fu il linguaggio più diffuso
+F: Il Fortran era inefficiente ma estremamente portabile, e favoriva una protipizzazione rapida del tipo "write and test". L'Algol era elegante, strutturato, tipato, tutte caratteristiche che ne rendevano facile l'apprendimento e l'uso anche da parte di chi non aveva una formazione in campo informatico
+F: il Prolog era particolarmente adatto all'uso negli ambienti scientifici, dove è importante modellare il ragionamento e l'inferenza nel modo più intuitivo possibile. Il LISP fu pensato apposta per applicazioni non informatiche, e quindi era molto diffuso in ambito commerciale e tra gli hobbisti dell'informatica
+
+Q: L'EDVAC:
+N: Storia dei sistemi di calcolo
+F: usava come supporto di memoria primaria i Williams-Kilburn tubes.
+F: fu progettato e costruito copiando ed estendendo il progetto dell'SSEM
+T: è il computer a partire dal cui progetto furono sviluppati l'SSEM e il Whirlwind
+F: è il computer da cui è nata l'espressione "architettura Harvard"
+
+Q: Un importante evento nella storia dell'Informatica nel XIX secolo fu:
+N: Storia dei sistemi di calcolo
+T: l'elaborazione automatica di dati che fino al quel momento erano stati gestiti manualmente, grazie al sistema di tabulazione di Herman Hollerit
+F: l'invenzione e la produzione dei primi computer analogici a valvole termoioniche, grazie alle intuizioni di Vannevar Bush
+F: la produzione e la commercializzazione della prima macchina elettromeccanica costruita dalla IBM, appena fondata sulle ceneri della Tabulating Machine Corporation
+F: la costruzione dell'Analytical Engine sulla base del progetto di Charles Babbage, programmato mediante schede perforate
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+F: l'idea di multitasking fu implementata per la prima volta nel sistema CTSS, grazie ad una intuizione di Fernando Corbatò
+F: il multitasking permise di trasformare i nastri magnetici in dispositivi di memorizzazione molto più veloci, e così in grado di competere con dispositivi di I/O ad accesso diretto
+F: il multitasking fu implementato per la prima volta nel sistema OS/360. Anzi, ne costituiva probabilmente l'innovazione più significativa
+T: il multitasking potè essere implementato quando la tecnologia permise di realizzare dei dispositivi di memoria di massa sufficientemente veloci e ad accesso diretto
+
+Q: tra gli anni '70 e gli anni '80:
+N: Storia dei linguaggi di programmazione
+T: venne sviluppato il linguaggio ADA, che nonostante le grandi speranze e attese, non riuscì mai ad imporsi come linguaggio di riferimento, e cominciò a declinare già verso la fine degli anni '80
+F: venne sviluppato il linguaggio ADA, così chiamato in onore di Ada Lovelace, l'inventrice dell'Analytical Engine e "prima programmatrice" della storia
+F: venne sviluppato il linguaggio ADA, che era particolarmente adatto ad uno sviluppo rapido dei programmi, e si può considerare l'antenato dei linguaggi di scripting general purpose
+F: venne sviluppato l'ADA, un linguaggio espressivo e fortemente portabile, tanto che negli anni '80 fu la causa del declino del Pascal e del Basic
+
+Q: Completa: All'inizio degli anni '80 il vecchio modello architetturale (1) ____, in cui le istruzioni sono (2) ____ e di lunghezza (3) ____ incomincia a venire sostituito dalle nuove architetture (4) ____.
+N: Storia dei sistemi di calcolo
+F: RISC, semplici, costante, CISC
+F: CISC, complesse, costante, RISC
+T: CISC, complesse, variabile, RISC
+F: MISC, semplici, variabile, MIPS
+
+Q: Il transistor:
+N: Storia dei sistemi di calcolo
+F: ha sostituito i tubi a vuoto nella costruzione dei processori, e sua volta è stato reso obsoleto dall'invenzione dei circuiti integrati
+F: grazie alla possibilità di essere usato come un interruttore, permette di memorizzare un byte di informazione in modo economico e compatto
+T: è il componente elettronico a partire da cui vengono realizzate le porte logiche di cui sono composti i processori moderni
+F: è il componente elettronico di base che negli anni '50 e '60 venne anche usato per le costruire memorie a nucleo magnetico
+
+Q: L'Analytical Engine e il sistema elettrico di tabulazione di Hollerit:
+N: Storia dei sistemi di calcolo
+T: insieme all'algebra di Boole, sono stati concepiti nel XIX secolo
+F: insieme ai calcolatori analogici, sono stati concepiti nel XIX secolo
+F: insieme alla macchina calcolatrice nota come "Pascalina", sono stati concepiti nel XIX secolo
+F: insieme alle valvole termoioniche, sono stati concepiti nel XIX secolo
+
+Q: Negli anni '60:
+N: Storia dei linguaggi di programmazione
+F: l'ALGOL gioca un ruolo fondamentale nello sviluppo del sistema operativo Multics, e prima ancora del sistema CTSS, i primi sistemi time sharing della storia
+F: l'ALGOL si afferma come linguaggio di riferimento per la descrizione degli algoritmi, ma è il BASIC ad essere più spesso usato per la loro implementazione
+T: viene messo a punto il BASIC per permettere a studenti non informatici di imparare a programmare, e vengono gettate le basi della programmazione object oriented con lo sviluppo del Simula67
+F: Vengono sviluppati due linguaggi molto simili fra loro: l'ALGOL, dalla sintassi elegante e precisa, e il BASIC orientato alle applicazioni matematiche
+
+Q: Nella storia dei Sistemi Operativi:
+N: Storia dei sistemi operativi
+F: il MULTICS fu sicuramente un progetto controverso, a partire dalla scelta per lo meno discutibile di sviluppare l'intero sistema in un linguaggio ad alto livello, il C, rendendolo così più facile da comprendere e modificare, ma anche estremanente inefficiente
+T: Il sistema MULTICS non potè usufruire di una piattaforma hardware sufficientemente performante per supportarne la complessità e la pesantezza computazionale, e questa fu una delle cause del suo insuccesso
+F: Il sistema MULTICS fu sviluppato sotto la guida di Fernando Corbatò, e rappresentò una pietra miliare nella storia dell'Informatica negli anni '60. Dal MULTICS in poi, tutti i grandi sistemi operativi sono stati basati sul timesharing
+F: Il sistema MULTICS non fu certo un successo, ma ebbe il merito di mostrare la praticabilità, ma anche la necessità della strada del timesharing, che sarebbe poi stata percorsa dai suoi successori, ad esempio l'OS/360 e lo Unix.

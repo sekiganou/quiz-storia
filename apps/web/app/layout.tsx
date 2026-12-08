@@ -13,7 +13,7 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 });
 
-const title = "Quiz Reti";
+const title = "Quiz Storia";
 
 export default function RootLayout({
   children,
