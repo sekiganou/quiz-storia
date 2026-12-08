@@ -10,6 +10,7 @@ import { Label } from "@workspace/ui/components/label";
 import { ReactNode } from "react";
 import { Button } from "@workspace/ui/components/button";
 import { IconCheck, IconX } from "@tabler/icons-react";
+import ClozeText from "./ClozeText";
 
 export default function ReviewQuiz({
   questions,
@@ -33,6 +34,19 @@ export default function ReviewQuiz({
     userAnswer: UserAnswer
   ): ReactNode => {
     if (!question || !userAnswer) return;
+
+    if (question.type === "cloze") {
+      return (
+        <CardContent>
+          <ClozeText
+            question={question}
+            values={userAnswer.answerIds}
+            disabled
+            showResult
+          />
+        </CardContent>
+      );
+    }
 
     return (
       <>

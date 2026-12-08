@@ -2,6 +2,7 @@
 
 import { readFileSync } from "fs";
 import path from "path";
+import { getClozeBlanks } from "@/lib/cloze";
 
 export interface UserAnswer {
   questionId: number;
@@ -13,10 +14,15 @@ interface Answer {
   id: number;
   answerText: string;
   isCorrect: boolean;
+  // Cloze only: the blank numbers this option correctly fills.
+  blanks: number[];
 }
+
+export type QuestionType = "choice" | "cloze";
 
 export interface Question {
   id: number;
+  type: QuestionType;
   topic: string;
   image: string | null;
   content: string;
@@ -32,6 +38,9 @@ const FALSEANSWER_LETTER = "F";
 const IMAGE_LETTER = "I";
 const TOPIC_LETTER = "N";
 const MULTIPLE_ANSWERS_LETTER = "M";
+const CLOZE_QUESTION_LETTER = "C";
+const CLOZE_WRONG_OPTION_LETTER = "O";
+const LINE_PREFIX_REGEX = /^([A-Z]|\d+):/;
 const IMAGE_PATH_PREFIX = "/images/";
 
 export async function getQuestions() {
@@ -46,23 +55,31 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
   let questions: Question[] = [];
   let currentQuestion: Question | null = null;
   lines.forEach((line) => {
+    const prefix = line.match(LINE_PREFIX_REGEX)?.[1];
     if (
-      !line.startsWith(QUESTION_LETTER) &&
-      !line.startsWith(FOLLOWUPQUESTION_LETTER) &&
-      !line.startsWith(TRUEANSWER_LETTER) &&
-      !line.startsWith(FALSEANSWER_LETTER) &&
-      !line.startsWith(IMAGE_LETTER) &&
-      !line.startsWith(TOPIC_LETTER) &&
-      !line.startsWith(MULTIPLE_ANSWERS_LETTER)
+      !prefix ||
+      ![
+        QUESTION_LETTER,
+        FOLLOWUPQUESTION_LETTER,
+        TRUEANSWER_LETTER,
+        FALSEANSWER_LETTER,
+        IMAGE_LETTER,
+        TOPIC_LETTER,
+        MULTIPLE_ANSWERS_LETTER,
+        CLOZE_QUESTION_LETTER,
+        CLOZE_WRONG_OPTION_LETTER,
+      ].includes(prefix) && !/^\d+$/.test(prefix)
     ) {
       throw new Error(`Invalid line format: ${line}`);
     }
-    let currentText = line.slice(2).trim();
-    let currentLetter = line.split(":")[0];
+    let currentText = line.slice(prefix.length + 1).trim();
+    let currentLetter = /^\d+$/.test(prefix) ? "blank" : prefix;
     switch (currentLetter) {
-      case QUESTION_LETTER: {
+      case QUESTION_LETTER:
+      case CLOZE_QUESTION_LETTER: {
         currentQuestion = {
           id: questionId++,
+          type: currentLetter === CLOZE_QUESTION_LETTER ? "cloze" : "choice",
           topic: "",
           image: null,
           content: currentText,
@@ -77,8 +94,12 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
         if (!currentQuestion) {
           throw new Error("Follow-up question without a main question");
         }
+        if (currentQuestion.type === "cloze") {
+          throw new Error(`Follow-up questions are not supported after cloze questions: ${line}`);
+        }
         const followUpQuestion: Question = {
           id: questionId++,
+          type: "choice",
           topic: currentQuestion.topic,
           content: currentText,
           image: null,
@@ -94,10 +115,14 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
         if (!currentQuestion) {
           throw new Error("True answer without a main question");
         }
+        if (currentQuestion.type === "cloze") {
+          throw new Error(`T/F answers are not allowed in cloze questions: ${line}`);
+        }
         currentQuestion.answers.push({
           id: currentQuestion.answers.length + 1,
           answerText: currentText,
           isCorrect: true,
+          blanks: [],
         });
         break;
       }
@@ -105,10 +130,14 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
         if (!currentQuestion) {
           throw new Error("False answer without a main question");
         }
+        if (currentQuestion.type === "cloze") {
+          throw new Error(`T/F answers are not allowed in cloze questions: ${line}`);
+        }
         currentQuestion.answers.push({
           id: currentQuestion.answers.length + 1,
           answerText: currentText,
           isCorrect: false,
+          blanks: [],
         });
         break;
       }
@@ -137,9 +166,63 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
         currentQuestion.multipleAnswers = true;
         break;
       }
+      case "blank":
+      case CLOZE_WRONG_OPTION_LETTER: {
+        if (!currentQuestion || currentQuestion.type !== "cloze") {
+          throw new Error(`Cloze option without a cloze question: ${line}`);
+        }
+        const blank = currentLetter === "blank" ? Number(prefix) : null;
+        // The same text may be the right fill for several blanks: keep one option.
+        let option = currentQuestion.answers.find(
+          (answer) => answer.answerText === currentText
+        );
+        if (!option) {
+          option = {
+            id: currentQuestion.answers.length + 1,
+            answerText: currentText,
+            isCorrect: false,
+            blanks: [],
+          };
+          currentQuestion.answers.push(option);
+        }
+        if (blank !== null) {
+          option.blanks.push(blank);
+          option.isCorrect = true;
+        }
+        break;
+      }
       default:
         break;
     }
   });
+  questions.filter((q) => q.type === "cloze").forEach(validateCloze);
   return questions;
+}
+
+function validateCloze(question: Question) {
+  const blanks = getClozeBlanks(question.content);
+  const expected = blanks.map((_, index) => index + 1);
+  if (
+    blanks.length === 0 ||
+    [...blanks].sort((a, b) => a - b).some((blank, index) => blank !== expected[index])
+  ) {
+    throw new Error(
+      `Cloze blanks must be numbered (1)..(n) exactly once: ${question.content}`
+    );
+  }
+  expected.forEach((blank) => {
+    const solutions = question.answers.filter((answer) => answer.blanks.includes(blank));
+    if (solutions.length !== 1) {
+      throw new Error(
+        `Cloze blank (${blank}) must have exactly one solution: ${question.content}`
+      );
+    }
+  });
+  question.answers.forEach((answer) => {
+    if (answer.blanks.some((blank) => blank > blanks.length)) {
+      throw new Error(
+        `Cloze solution for a blank missing from the text: ${answer.answerText}`
+      );
+    }
+  });
 }

@@ -4,11 +4,11 @@ F: personal computer
 T: memorie a semiconduttore
 F: Digital Equipment Corporation
 
-Q: La decisione di sviluppare __________ avvenne solo a causa della richiesta proveniente da compagnie esterne.
+C: La decisione di sviluppare (1) __________ avvenne solo a causa della richiesta proveniente da compagnie esterne.
 N: Storia dei sistemi di calcolo
-T: microprocessori
-F: 8008
-F: 8088
+1: microprocessori
+O: 8008
+O: 8088
 
 Q: Le compagnie esterne erano:
 N: Storia dei sistemi di calcolo
@@ -57,12 +57,15 @@ F: Grazie alla sua eleganza e semplicità, ha ispirato lo sviluppo del suo diret
 F: insieme all’OS/360 furono i sistemi operativi time sharing più diffusi degli anni ‘60
 F: Fu il primo sistema operativo Time Sharing
 
-Q: Il nome di Robert Fano è legato al __________. Questo sistema non fu certo un successo, ma è grazie ad esso che sono nati il concetto moderno di __________, e poco dopo anche il sistema __________, per merito di __________.
+C: Il nome di Robert Fano è legato al (1) __________. Questo sistema non fu certo un successo, ma è grazie ad esso che sono nati il concetto moderno di (2) __________, e poco dopo anche il sistema (3) __________, per merito di (4) __________.
 N: Storia dei sistemi operativi
-T: Multics, file system, unix, Ritchie e Thompson
-F: OS/360, sistema time sharing, Linux, Kemighan e Torvald
-F: CTSS, file system, unix, Ritchie e Thompson
-F: OS/360, unix, file system, Ritchie e Thompson
+1: Multics
+2: File System
+3: Unix
+4: Ritchie e Thompson
+O: OS/360
+O: sistema time sharing
+O: Kemighan e Torvald
 
 Q: Le interfacce grafiche:
 N: Storia dei sistemi operativi
@@ -99,12 +102,16 @@ F: fu usato come base per lo sviluppo dello Unix
 F: rivaleggiò con il sistema Multics come sistema più diffuso degli anni '60
 F: fu soppiantato dallo Unix all'inizio degli anni '70
 
-Q: Il primo linguaggio fondamentale nella storia dell'Informatica è sicuramente __________, ed era un linguaggio di programmazione __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito __________.
+C: Il primo linguaggio fondamentale nella storia dell'Informatica è sicuramente (1) __________, ed era un linguaggio di programmazione (2) __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: (3) __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito (4) __________.
 N: Storia dei linguaggi di programmazione
-T: il Fortran, non strutturato, l'Algol, il Cobol
-F: il C, strutturato, l'Algol, il Cobol
-F: il Fortran, strutturato, il Lisp, il Basic
-F: il Basic, non strutturato, il Fortran, il C
+1: il Fortran
+2: non strutturato
+3: l'Algol
+4: il Cobol
+O: il C
+O: strutturato
+O: il Lisp
+O: il Basic
 
 Q: Tra i linguaggi di programmazione studiati, due di questi sono stati ampiamente criticati. Essi sono:
 N: Storia dei linguaggi di programmazione
@@ -155,12 +162,15 @@ F: fu molto forte il dibattito sulle problematiche legate al GOTO e al cosiddett
 F: furono sviluppati, quasi in parallelo, il FORTRAN, il LISP, e il BASIC
 T: le ricerche nel campo dei compilatori portarono allo sviluppo dei primi linguaggi ad alto livello
 
-Q: Negli anni '60 il linguaggio di riferimento per la descrizione degli algoritmi era __________. Tra le sue caratteristiche originali troviamo l’introduzione della dichiarazione del tipo delle variabili. Tuttavia, per lo sviluppo delle applicazioni scientifiche gli veniva preferito __________, e per quelle commerciali __________.
+C: Negli anni '60 il linguaggio di riferimento per la descrizione degli algoritmi era (1) __________. Tra le sue caratteristiche originali troviamo l’introduzione della dichiarazione del tipo delle variabili. Tuttavia, per lo sviluppo delle applicazioni scientifiche gli veniva preferito (2) __________, e per quelle commerciali (3) __________.
 N: Storia dei linguaggi di programmazione
-F: il Fortran, il C, il Lisp
-T: l'Algol, il Fortran, il Cobol
-F: il Basic, il Fortran, il Pascal
-F: il Lisp, il C, il Cobol
+1: l'Algol
+2: il Fortran
+3: il Cobol
+O: il C
+O: il Lisp
+O: il Basic
+O: il Pascal
 
 Q: Molti processori moderni:
 N: Storia dei sistemi di calcolo
@@ -190,12 +200,17 @@ F: il multitasking era garantito dalla presenza di opportune schede perforate di
 F: la figura dell’addetto alla sala macchine non era più necessaria, dato che i programmatori potevano far girare in maniera autonoma i loro programmi, grazie al “resident monitor”
 F: le schede perforate furono soppiantate dai nastri magnetici
 
-Q: La figura di Von Neumann è legata al progetto del computer __________, che usava tra l’altro un nuovo tipo di memoria, noto come __________. Il primo computer a programma memorizzato effettivamente costruito fu tuttavia il __________, per cui fu messo a punto un altro tipo di memoria, noto come __________.
+C: La figura di Von Neumann è legata al progetto del computer (1) __________, che usava tra l’altro un nuovo tipo di memoria, noto come (2) __________. Il primo computer a programma memorizzato effettivamente costruito fu tuttavia il (3) __________, per cui fu messo a punto un altro tipo di memoria, noto come (4) __________.
 N: Storia dei sistemi di calcolo
-F: ENIAC, Magnetic drum memories, EDSAC, Mercury delay lines
-T: EDVAC, Mercury delay lines, SSEM, Williams-Kilburn Tubes
-F: Mark-I, Williams-Kilburn Tubes, EDVAC, Magnetic core memories
-F: EDVAC, Magnetic core memories, SSEM, Mercury delay lines
+1: EDVAC
+2: Mercury delay lines
+3: SSEM
+4: Williams-Kilburn Tubes
+O: ENIAC
+O: Magnetic drum memories
+O: EDSAC
+O: Mark-I
+O: Magnetic core memories
 
 Q: L'EDVAC:
 N: Storia dei sistemi di calcolo
@@ -218,12 +233,17 @@ F: per tutti i suoi modelli di computer ha sempre usato un sistema operativo Uni
 T: usava come sistema operativo dei suoi primi modelli di computer un semplice DOS, e trasse ispirazione per l’idea di un sistema operativo con interfaccia grafica dai progetti della Xerox
 F: Negli anni ’80 ha sempre avuto la fetta principale del mercato nel campo dei personal computer, grazie alle tastierine azionate meccanicamente che riducevano gli errori di digitazione
 
-Q: Il primo linguaggio fondamentale nella storia dell'informatica è sicuramente __________, ed era un linguaggio di programmazione __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito __________.
+C: Il primo linguaggio fondamentale nella storia dell'informatica è sicuramente (1) __________, ed era un linguaggio di programmazione (2) __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: (3) __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito (4) __________.
 N: Storia dei linguaggi di programmazione
-F: il Lisp, strutturato, il Pascal, il Basic
-T: il Fortran, non strutturato, l'Algol, il Cobol
-F: il Cobol, non strutturato, il Lisp, il Fortran
-F: il C, strutturato, l'Algol, il Fortran
+1: il Fortran
+2: non strutturato
+3: l'Algol
+4: il Cobol
+O: il Lisp
+O: strutturato
+O: il Pascal
+O: il Basic
+O: il C
 
 Q: Tra i più importanti linguaggi sviluppati negli anni ’50 e ’60:
 N: Storia dei linguaggi di programmazione
@@ -253,12 +273,18 @@ T: possono essere studiati e modificati per renderne disponibili versioni miglio
 F: non intaccano il mercato dei sistemi proprietari
 F: possono essere installati su macchine con configurazioni hardware diverse
 
-Q: Diversi dispositivi elettronici sono stati usati per realizzare i circuiti logici necessari a costruire un processore. In ordine temporale troviamo prima __________, e poi __________. I primi erano però __________ se comparati ai secondi, e inoltre questi ultimi erano __________.
+C: Diversi dispositivi elettronici sono stati usati per realizzare i circuiti logici necessari a costruire un processore. In ordine temporale troviamo prima (1) __________, e poi (2) __________. I primi erano però (3) __________ se comparati ai secondi, e inoltre questi ultimi erano (4) __________.
 N: Storia dei sistemi di calcolo
-F: transistor termoelettrici, tubi a vuoto, più potenti ma delicati, difficili da miniaturizzare
-F: transistor, relè meccanici, lenti e fragili, difficili da miniaturizzare
-F: tubi a vuoto, relè meccanici, più piccoli, più potenti
-T: tubi a vuoto, transistor, lenti e fragili, più piccoli e consumavano meno corrente
+1: tubi a vuoto
+2: transistor
+3: lenti e fragili
+4: più piccoli e consumavano meno corrente
+O: transistor termoelettrici
+O: più potenti ma delicati
+O: difficili da miniaturizzare
+O: relè meccanici
+O: più piccoli
+O: più potenti
 
 Q: L’Analytical Engine:
 N: Storia dei sistemi di calcolo
@@ -365,12 +391,17 @@ F: ha introdotto molte idee innovative e originali, come le fork e la shell
 T: è il capostipite di buona parte dei sistemi operativi usati oggi, anche nei dispositivi mobile
 F: nacque come naturale evoluzione, poi sofisticata e completa, dal sistema MULTICS
 
-Q: Gary Kildall è stato l'ideatore del __________, che poteva essere trasportato facilmente su qualsiasi piattaforma riscrivendone solo la parte nota come __________. Tuttavia la __________ non riuscì a stipulare un contratto con lui per usare il suo sistema e dovette rivolgersi a __________.
+C: Gary Kildall è stato l'ideatore del (1) __________, che poteva essere trasportato facilmente su qualsiasi piattaforma riscrivendone solo la parte nota come (2) __________. Tuttavia la (3) __________ non riuscì a stipulare un contratto con lui per usare il suo sistema e dovette rivolgersi a (4) __________.
 N: Storia dei sistemi operativi
-F: DOS, UEFI, Apple, Steve Jobs
-T: CP/M, BIOS, IBM, Bill Gates
-F: CP/M, BIOS, Intel, Apple
-F: CP/M, BIOS, IBM, Steve Jobs
+1: CP/M
+2: BIOS
+3: IBM
+4: Bill Gates
+O: DOS
+O: UEFI
+O: Apple
+O: Steve Jobs
+O: Intel
 
 Q: Il linguaggio C:
 N: Storia dei linguaggi di programmazione
@@ -400,12 +431,17 @@ F: il Linux fu concepito da Linus Torvalds come evoluzione del MINIX, e implemen
 T: il Linux fu sviluppato da Linus Torvalds con l’intento iniziale di avere una sorta di sistema operativo Unix che potesse essere usato con il suo personal computer
 F: il Linux, nato quasi da una passione hobbistica di Linus Torvalds, è diventato in pochi anni il sistema operativo di riferimento per personal computer
 
-Q: All'inizio degli anni '80 ha luogo la cosiddetta Rivoluzione __________. Il vecchio modello architetturale, a posteriori denominato architetture __________, viene sostituito da architetture dotate di un instruction set fatto di istruzioni di dimensione __________ e __________.
+C: All'inizio degli anni '80 ha luogo la cosiddetta Rivoluzione (1) __________. Il vecchio modello architetturale, a posteriori denominato architetture (2) __________, viene sostituito da architetture dotate di un instruction set fatto di istruzioni di dimensione (3) __________ e (4) __________.
 N: Storia dei sistemi di calcolo
-F: RISC, MISC, variabile, semplici
-T: RISC, CISC, costante, semplici
-F: RISC, CISC, variabile, illimitata
-F: MIPS, CISC, costante, variabile
+1: RISC
+2: CISC
+3: costante
+4: semplici
+O: MISC
+O: variabile
+O: illimitata
+O: MIPS
+O: complesse
 
 Q: Nella storia dei Sistemi Operativi:
 N: Storia dei sistemi operativi
@@ -589,12 +625,16 @@ F: Alan Turing collabora con i servizi segreti inglesi per decifrare i messaggi 
 F: vengono concepiti due modelli architetturali fondamentali: l'architettura Harward e l'architettura RISC
 F: vengono progettati e costruiti i primi computer computer moderni, come l'SSEM e l'EDSAC, e nasce il primo hard disk
 
-Q: La Apple fu fondata da Steve Jobs e da ________. Nonostante i successi di vendita iniziali, nella prima metà degli anni '80 fu però sopravanzata sul mercato dei personal computer dalla ________. Grazie tuttavia all'enorme successo di vendite di un nuovo modello, il __________, (tra l'altro ispirato al sistema _______ della Xerox) le sorti dell'azienda si risollevarono.
+C: La Apple fu fondata da Steve Jobs e da (1) __________. Nonostante i successi di vendita iniziali, nella prima metà degli anni '80 fu però sopravanzata sul mercato dei personal computer dalla (2) __________. Grazie tuttavia all'enorme successo di vendite di un nuovo modello, il (3) __________, (tra l'altro ispirato al sistema (4) __________ della Xerox) le sorti dell'azienda si risollevarono.
 N: Storia dei sistemi di calcolo
-F: Steve Wozniak, Microsoft, Lisa, 5150
-F: Steve Wozniak, IBM, Apple II, 5150
-F: Steve Wozniak, IBM, Lisa, Alto
-T: Steve Wozniak, IBM, Macintosh, Alto
+1: Steve Wozniak
+2: IBM
+3: Macintosh
+4: Alto
+O: Microsoft
+O: Lisa
+O: 5150
+O: Apple II
 
 Q: Nella storia dei linguaggi di programmazione:
 N: Storia dei linguaggi di programmazione
@@ -624,12 +664,17 @@ F: il CP/M di Gary Kildall costituì il primo esempio di sistema operativo per p
 T: la possibilità di usare lo stesso sistema operativo su computer diversi fu resa molto più facile dall'invenzione del Basic Input/Output System
 F: il sistema Linux, il MacOS e il CP/M rappresentano tre esempi di sistemi operativi Unix-like scritti proprio per adattarsi alle peculiarità di questo tipo di computer
 
-Q: Per codice non strutturato si intende codice in cui la computazione procede attraverso test e un uso estensivo di GOTO, cosa aspramente criticata da ________________. Purtroppo alcuni linguaggi, come ____________ favorivano proprio la scrittura di spaghetti code. Furono ________________ a dimostrare che era possibile scrivere qualsiasi programma usando solo sequenze di istruzioni, ed istruzioni di tipo _________________ .
+C: Per codice non strutturato si intende codice in cui la computazione procede attraverso test e un uso estensivo di GOTO, cosa aspramente criticata da (1) __________. Purtroppo alcuni linguaggi, come (2) __________ favorivano proprio la scrittura di spaghetti code. Furono (3) __________ a dimostrare che era possibile scrivere qualsiasi programma usando solo sequenze di istruzioni, ed istruzioni di tipo (4) __________ .
 N: Storia dei linguaggi di programmazione
-F: Donald Knuth, Basic e Fortran, Johan Dahl e Giuseppe Jacopini, selezione o iterazione
-T: Edsger Dijkstra, Basic e Fortran, Corrado Bohm e Giuseppe Jacopini, selezione o iterazione
-F: Edsger Dijkstra, Algol e Cobol, Corrado Bohm e Giuseppe Jacopini, selezione o iterazione
-F: Edsger Dijkstra, Basic e Fortran, Corrado Bohm e Giuseppe Jacopini, if-then-else o salti condizionati
+1: Edsger Dijkstra
+2: Basic e Fortran
+3: Corrado Bohm e Giuseppe Jacopini
+4: selezione o iterazione
+O: Donald Knuth
+O: Johan Dahl e Giuseppe Jacopini
+O: Algol e Cobol
+O: if-then-else o salti condizionati
+O: John Backus
 
 Q: Il linguaggio Java:
 N: Storia dei linguaggi di programmazione
@@ -701,12 +746,17 @@ F: venne sviluppato il linguaggio ADA, così chiamato in onore di Ada Lovelace, 
 F: venne sviluppato il linguaggio ADA, che era particolarmente adatto ad uno sviluppo rapido dei programmi, e si può considerare l'antenato dei linguaggi di scripting general purpose
 F: venne sviluppato l'ADA, un linguaggio espressivo e fortemente portabile, tanto che negli anni '80 fu la causa del declino del Pascal e del Basic
 
-Q: Completa: All'inizio degli anni '80 il vecchio modello architetturale (1) ____, in cui le istruzioni sono (2) ____ e di lunghezza (3) ____ incomincia a venire sostituito dalle nuove architetture (4) ____.
+C: All'inizio degli anni '80 il vecchio modello architetturale (1) __________, in cui le istruzioni sono (2) __________ e di lunghezza (3) __________ incomincia a venire sostituito dalle nuove architetture (4) __________.
 N: Storia dei sistemi di calcolo
-F: RISC, semplici, costante, CISC
-F: CISC, complesse, costante, RISC
-T: CISC, complesse, variabile, RISC
-F: MISC, semplici, variabile, MIPS
+1: CISC
+2: complesse
+3: variabile
+4: RISC
+O: semplici
+O: costante
+O: MISC
+O: MIPS
+O: multi core
 
 Q: Il transistor:
 N: Storia dei sistemi di calcolo

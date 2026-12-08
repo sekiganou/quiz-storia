@@ -12,6 +12,7 @@ import { renderQuestion } from "./renderQuestion";
 import ReviewQuiz from "./ReviewQuiz";
 import { statsByTopicStorage } from "@/app/actions/stats";
 import { IconCheck, IconChevronRight, IconX } from "@tabler/icons-react";
+import { getClozeSolution } from "@/lib/cloze";
 
 function shuffleQuestions(questions: Question[]): Question[] {
   const shuffledQuestions = shuffleArray(
@@ -48,11 +49,18 @@ function mapCorrectAnswersHelper(
 ) {
   correctAnswerMapping.set(
     question.id,
-    question.answers.filter((answer) => answer.isCorrect).map((answer) => answer.id)
+    question.type === "cloze"
+      ? getClozeSolution(question)
+      : question.answers.filter((answer) => answer.isCorrect).map((answer) => answer.id)
   );
   if (question.followUpQuestion) {
     mapCorrectAnswersHelper(question.followUpQuestion, correctAnswerMapping);
   }
+}
+
+function findQuestion(question: Question, id: number): Question | null {
+  if (question.id === id) return question;
+  return question.followUpQuestion ? findQuestion(question.followUpQuestion, id) : null;
 }
 
 export default function Quiz({
@@ -113,7 +121,17 @@ export default function Quiz({
     schema: Record<string, ZodTypeAny> = {}
   ): Record<string, ZodTypeAny> {
     const answerIds = question.answers.map((answer) => answer.id.toString());
-    schema[fieldName] = question.multipleAnswers
+    const blanksCount = correctAnswers.get(question.id)?.length ?? 0;
+    schema[fieldName] = question.type === "cloze"
+      ? z
+        .array(z.enum(answerIds as [string, ...string[]]).optional(), {
+          required_error: "Completa tutti gli spazi.",
+        })
+        .refine(
+          (values) => Array.from({ length: blanksCount }).every((_, i) => values[i]),
+          { message: "Completa tutti gli spazi." }
+        )
+      : question.multipleAnswers
       ? z.array(z.enum(answerIds as [string, ...string[]])).min(1, {
         message: "Seleziona almeno una risposta.",
       })
@@ -155,9 +173,13 @@ export default function Quiz({
       const correctAnswerIds = correctAnswers.get(Number(questionId)) || [];
       const selectedSet = new Set(selectedAnswerIds);
       const correctSet = new Set(correctAnswerIds);
+      // Cloze answers are ordered by blank, so compare them position by position.
       const isCorrect =
-        selectedSet.size === correctSet.size &&
-        selectedAnswerIds.every((answerId) => correctSet.has(answerId));
+        findQuestion(currentQuestion!, Number(questionId))?.type === "cloze"
+          ? selectedAnswerIds.length === correctAnswerIds.length &&
+            selectedAnswerIds.every((answerId, i) => answerId === correctAnswerIds[i])
+          : selectedSet.size === correctSet.size &&
+            selectedAnswerIds.every((answerId) => correctSet.has(answerId));
       if (isCorrect) {
         userAnswersMap.push({
           questionId: Number(questionId),

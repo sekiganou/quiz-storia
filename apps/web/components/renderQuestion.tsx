@@ -15,6 +15,7 @@ import { Checkbox } from "@workspace/ui/components/checkbox";
 import Image from "next/image";
 import { UseFormReturn } from "react-hook-form";
 import { IconCheck, IconX } from "@tabler/icons-react";
+import ClozeText from "./ClozeText";
 
 export const renderQuestion = (
   question: Question,
@@ -44,6 +45,28 @@ export const renderQuestion = (
             : field.value
               ? [Number(field.value)]
               : [];
+
+          if (question.type === "cloze") {
+            return (
+              <FormItem>
+                <CardContent>
+                  <ClozeText
+                    question={question}
+                    values={(Array.isArray(field.value) ? field.value : []).map(
+                      (value: string | undefined) =>
+                        value === undefined ? undefined : Number(value)
+                    )}
+                    onChange={(values) =>
+                      field.onChange(values.map((value) => value?.toString()))
+                    }
+                    disabled={disabled}
+                    showResult={disabled}
+                  />
+                  <FormMessage className="ml-4 mt-2" />
+                </CardContent>
+              </FormItem>
+            );
+          }
 
           return (
             <FormItem>
