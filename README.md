@@ -1,2 +1,2 @@
-# quiz-reti
-Quiz Reti 1
+# quiz-storia
+Quiz Storia dell'Informatica
