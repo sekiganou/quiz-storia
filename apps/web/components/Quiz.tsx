@@ -10,6 +10,7 @@ import { z, ZodTypeAny } from "zod";
 import { shuffleArray } from "@/lib/shuffleArray";
 import { renderQuestion } from "./renderQuestion";
 import ReviewQuiz from "./ReviewQuiz";
+import AiBadge from "./AiBadge";
 import { statsByTopicStorage } from "@/app/actions/stats";
 import { IconCheck, IconChevronRight, IconX } from "@tabler/icons-react";
 import { getClozeSolution } from "@/lib/cloze";
@@ -72,7 +73,10 @@ export default function Quiz({
   quizQuestions?: number;
   handleReset: () => void;
 }) {
-  const quizQuestionsCount = quizQuestions || questions.length;
+  const quizQuestionsCount = Math.min(
+    quizQuestions ?? questions.length,
+    questions.length
+  );
   const [shuffledQuestions] = useState(
     shuffleQuestions(questions).slice(0, quizQuestionsCount)
   );
@@ -227,7 +231,7 @@ export default function Quiz({
         <>
           <h2 className="text-xl font-semibold mb-2">
             Quiz casuale ({quizQuestionsCount} domand
-            {questions.length > 1 ? "e" : "a"})
+            {quizQuestionsCount === 1 ? "a" : "e"})
           </h2>
           <div className="flex items-center gap-4 mb-2">
             <Progress value={currentPercent} className="flex-1" />
@@ -243,6 +247,7 @@ export default function Quiz({
           <h3 className="text-md font-medium mb-4">
             Domanda {currentQuestionIndex + 1} di {quizQuestionsCount} -{" "}
             {currentQuestion?.topic}
+            {currentQuestion?.aiGenerated && <AiBadge />}
           </h3>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>

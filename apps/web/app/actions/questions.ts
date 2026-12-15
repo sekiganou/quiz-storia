@@ -27,6 +27,8 @@ export interface Question {
   image: string | null;
   content: string;
   multipleAnswers: boolean;
+  // Not a real exam question: generated with AI.
+  aiGenerated: boolean;
   followUpQuestion: Question | null;
   answers: Answer[];
 }
@@ -38,6 +40,7 @@ const FALSEANSWER_LETTER = "F";
 const IMAGE_LETTER = "I";
 const TOPIC_LETTER = "N";
 const MULTIPLE_ANSWERS_LETTER = "M";
+const AI_GENERATED_LETTER = "A";
 const CLOZE_QUESTION_LETTER = "C";
 const CLOZE_WRONG_OPTION_LETTER = "O";
 const LINE_PREFIX_REGEX = /^([A-Z]|\d+):/;
@@ -66,6 +69,7 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
         IMAGE_LETTER,
         TOPIC_LETTER,
         MULTIPLE_ANSWERS_LETTER,
+        AI_GENERATED_LETTER,
         CLOZE_QUESTION_LETTER,
         CLOZE_WRONG_OPTION_LETTER,
       ].includes(prefix) && !/^\d+$/.test(prefix)
@@ -84,6 +88,7 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
           image: null,
           content: currentText,
           multipleAnswers: false,
+          aiGenerated: false,
           followUpQuestion: null,
           answers: [],
         };
@@ -104,6 +109,7 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
           content: currentText,
           image: null,
           multipleAnswers: false,
+          aiGenerated: currentQuestion.aiGenerated,
           followUpQuestion: null,
           answers: [],
         };
@@ -164,6 +170,16 @@ async function loadQuestionsFromFile(fullPath: string): Promise<Question[]> {
           throw new Error("Multiple-answer marker must be 'true'");
         }
         currentQuestion.multipleAnswers = true;
+        break;
+      }
+      case AI_GENERATED_LETTER: {
+        if (!currentQuestion) {
+          throw new Error("AI-generated marker without a main question");
+        }
+        if (currentText !== "true") {
+          throw new Error("AI-generated marker must be 'true'");
+        }
+        currentQuestion.aiGenerated = true;
         break;
       }
       case "blank":

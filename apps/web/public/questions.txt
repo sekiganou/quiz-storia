@@ -1107,3 +1107,403 @@ N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
 7: Engelbart
 8: Nelson
 O: Buckminster Fuller
+
+Q: Tra le prime macchine calcolatrici meccaniche:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: la Pascalina di Blaise Pascal eseguiva direttamente tutte e quattro le operazioni aritmetiche
+F: l'orologio calcolatore di Schickard fu prodotto in circa 50 esemplari nel XVIII secolo
+T: la macchina di Leibniz fu la prima a eseguire moltiplicazioni e divisioni, tramite somme e sottrazioni ripetute
+F: il telaio Jacquard fu, nel XVII secolo, la prima macchina a eseguire calcoli controllati da schede perforate
+
+Q: Il tabulatore di Herman Hollerith:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: fu la prima macchina a usare schede perforate, idea poi ripresa da Charles Babbage per l'Analytical Engine
+F: fu usato per il censimento USA del 1890, ma l'elaborazione dei dati richiese comunque diversi anni
+F: era un calcolatore analogico, che lavorava su grandezze continue come tensione e corrente
+T: vinse la gara per il censimento USA del 1890, e dalla società fondata da Hollerith nacque in seguito l'IBM
+
+C: Negli anni '30, in Germania, (1) __________ costruì lo Z1, una macchina binaria completamente (2) __________. Il successivo Z3 (1941) era invece realizzato con (3) __________. Negli stessi anni, ai Bell Labs, George Stibitz costruì nella cucina di casa il (4) __________, un semplice addizionatore binario.
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+1: Konrad Zuse
+2: meccanica
+3: relè
+4: Model K
+O: Howard Aiken
+O: John Atanasoff
+O: elettronica
+O: valvole termoioniche
+O: Complex Number Calculator
+O: Mark I
+
+Q: L'Harvard Mark I di Howard Aiken:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+T: era una macchina a relè finanziata da IBM, e da essa deriva l'espressione "architettura Harvard", con memoria dati separata da quella delle istruzioni
+F: fu riconosciuto da un tribunale USA nel 1973 come il primo computer completamente elettronico
+F: fu il primo computer a programma memorizzato, con dati e istruzioni nella stessa memoria
+F: fu ideato da Charles Babbage e completato solo un secolo dopo grazie ai finanziamenti di IBM
+
+Q: L'Atanasoff-Berry Computer (ABC):
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: era una macchina elettromeccanica a relè, progettata ad Harvard con i finanziamenti di IBM
+T: è considerato il primo computer completamente elettronico, ma non era programmabile in senso moderno
+F: era Turing completo, e fu usato dagli inglesi per decifrare i messaggi della cifratura Lorenz
+F: usava come memoria le Mercury Delay Lines, poi riprese nel progetto dell'EDVAC
+
+Q: Il Whirlwind I del MIT:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: elaborava i bit delle word in modo seriale, uno alla volta, ed era programmato riconfigurando switch e cavi
+F: fu il primo computer commerciale, prodotto in serie e venduto dalla Ferranti
+F: fu progettato da Maurice Wilkes, che vi introdusse il termine "microprogrammazione"
+T: operava in parallelo sui bit delle word, e usava un control store (una matrice di diodi) per il microprogramma
+
+Q: L'IBM 650:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: usava la core memory come memoria principale e un'aritmetica binaria su word da 36 bit
+T: fu il primo computer prodotto in grandi quantità, e usava un tamburo magnetico come memoria principale
+F: fu il primo computer a transistor, costruito alla fine degli anni '40
+F: apparteneva alla serie scientifica IBM 700, con cui condivideva l'instruction set
+
+Q: Il circuito integrato:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: fu inventato da Robert Noyce e Gordon Moore subito dopo aver fondato la Intel
+F: rese obsoleto il transistor, che da quel momento non fu più usato per realizzare le porte logiche
+T: fu realizzato per la prima volta da Jack Kilby alla Texas Instruments nel 1958, e integra più transistor su un'unica fettina di semiconduttore
+F: fu usato per la prima volta nell'IBM System/360, che per questo inaugurò la terza generazione di computer
+
+Q: L'IBM System/360, commercializzato a partire dal 1964:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: separava, come la serie 700, i modelli scientifici da quelli commerciali, con instruction set incompatibili
+F: fu tra i primi computer RISC, con istruzioni semplici e di lunghezza fissa
+F: fu il primo mainframe costruito con microprocessori, a partire dall'Intel 4004
+T: offriva una gamma di modelli per applicazioni e budget diversi, e adottava tra l'altro il byte da 8 bit e il microcodice
+
+Q: Il CDC 6600 di Seymour Cray:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+T: è considerato il primo supercomputer di successo, e usava un processore periferico per liberare la CPU dalle operazioni di I/O
+F: fu il primo computer con memoria cache, che Seymour Cray aveva ideato per renderlo più veloce
+F: introdusse l'esecuzione out-of-order basata su Reservation Station e Common Data Bus
+F: fu, insieme al PDP-8, il capostipite della categoria dei minicomputer
+
+Q: La memoria cache:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: fu introdotta con l'IBM 360/91, che grazie ad essa superava in velocità tutti gli altri modelli della serie
+T: fu proposta da Maurice Wilkes nel 1965, e il primo computer commerciale a usarla fu l'IBM 360/85
+F: si diffuse solo negli anni '90, quando i processori RISC iniziarono a superare la velocità della RAM
+F: fu inventata da Seymour Cray, che la usò per la prima volta nel CDC 6600
+
+C: Nel 1965 (1) __________ osservò che il numero di transistor in un circuito integrato (2) __________. Negli anni '80 si parla di integrazione (3) __________, con centinaia di migliaia di transistor per chip, mentre nel (4) __________ compare il primo chip con più di un miliardo di transistor.
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+1: Gordon Moore
+2: raddoppia ogni 18-24 mesi
+3: VLSI
+4: 2005
+O: Robert Noyce
+O: Ted Hoff
+O: triplica ogni anno
+O: raddoppia ogni 5 anni
+O: LSI
+O: ULSI
+O: 1995
+
+Q: Tra i computer prodotti dalla Digital Equipment Corporation (DEC):
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: il PDP-1 diede origine alla categoria dei minicomputer, poi soppiantata negli anni '80 dai microprocessori x86
+F: il VAX fu una delle prime architetture RISC, contrapposta ai CISC della IBM
+T: il PDP-11 aveva un instruction set ortogonale, e su di esso girò la prima versione ufficiale di Unix
+F: il PDP-8 fu il primo computer commerciale con monitor, su cui nacque il videogame Spacewar
+
+Q: Lo Xerox Alto:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: fu il primo personal computer con interfaccia grafica a ottenere un grande successo commerciale
+F: introdusse il mouse, inventato dai ricercatori dello Xerox PARC proprio per questo progetto
+F: fu presentato da Douglas Engelbart nella "mother of all demos" del 1968
+T: fu sviluppato nel 1973 allo Xerox PARC, ed era dotato di mouse, interfaccia grafica e rete Ethernet
+
+Q: All'inizio degli anni 2000 si diffusero i processori multi-core perché:
+A: true
+N: pt1 - Storia dei sistemi di calcolo
+F: la legge di Moore aveva smesso di valere, e non si riusciva più ad aumentare il numero di transistor per chip
+T: le tecniche di ILP avevano raggiunto i loro limiti, e per aumentare le prestazioni bisognava esplicitare il parallelismo nelle applicazioni
+F: le architetture RISC non permettevano di superare la frequenza di clock di 1 GHz
+F: le GPU avevano sostituito le CPU nell'esecuzione dei programmi general purpose
+
+Q: Lo Short Code:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: fu il primo compilatore effettivamente usato, sviluppato da Alick Glennie per il Manchester Mark 1
+T: fu ideato da John Mauchly nel 1949 ed è considerato il primo linguaggio ad alto livello, ma il suo interprete rallentava i calcoli di circa 50 volte
+F: era una forma primitiva di assembler, in cui a ogni codice operativo dell'EDSAC era associata una lettera
+F: fu sviluppato da Grace Hopper, che lo usò nel primo corso di programmazione della storia
+
+C: Il (1) __________, ideato da Konrad Zuse tra il 1943 e il 1945, era una sorta di linguaggio ad alto livello che però non fu mai implementato. Da esso derivò il linguaggio algebrico di Heinz Rutishauser, che introdusse il costrutto (2) __________. Nel 1951 Corrado Böhm descrisse nella sua tesi un compilatore scritto (3) __________, dimostrando inoltre che il linguaggio era (4) __________.
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+1: Plankalkül
+2: FOR
+3: nello stesso linguaggio che compilava
+4: universale
+O: Short Code
+O: AUTOCODE
+O: WHILE
+O: GOTO
+O: in linguaggio macchina
+O: interpretato
+O: strutturato
+
+Q: Il FORTRAN:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: era interpretato, e per questo rallentava molto l'esecuzione rispetto al codice scritto a mano
+F: fu sviluppato a partire dal FLOW-MATIC di Grace Hopper, su richiesta del Dipartimento della Difesa
+F: supportava la programmazione strutturata fin dalla prima versione, e per questo fu preferito all'ALGOL
+T: fu rilasciato nel 1957 da un gruppo IBM di cui faceva parte John Backus, e dimostrò che un compilatore poteva generare codice efficiente
+
+Q: Il LISP:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+T: fu sviluppato da John McCarthy, è un linguaggio funzionale basato sul λ-calcolo, e tra i suoi meccanismi troviamo liste e garbage collection
+F: fu un linguaggio compilato fin dall'inizio, a differenza del FORTRAN che era interpretato
+F: usava una notazione infissa, simile a quella matematica del FORTRAN
+F: fu sviluppato negli anni '70 a Marsiglia, ed è considerato il primo linguaggio di programmazione logica
+
+Q: La BNF (Backus-Naur Form):
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: deve il suo nome attuale allo stesso Peter Naur, che volle affiancare il proprio nome a quello di Backus
+F: è una notazione per descrivere le grammatiche regolari, meno potenti delle grammatiche context free di Chomsky
+T: fu sviluppata da John Backus per descrivere la sintassi dell'ALGOL 58, e poi modificata da Peter Naur per l'ALGOL 60
+F: fu introdotta per descrivere la sintassi del COBOL, e solo in seguito adottata per l'ALGOL
+
+C: A metà degli anni '50 Noam Chomsky studia le grammatiche (1) __________, usate poi per descrivere la sintassi dei linguaggi perché permettono di costruire parsificatori efficienti. Nel 1961, nell'ambito del progetto (2) __________, nasce il parsificatore LL, che gestisce solo un sottoinsieme di queste grammatiche. Nel 1965 (3) __________ propone invece il parsificatore (4) __________, in grado di gestire qualsiasi grammatica di quel tipo purché deterministica.
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+1: context free
+2: ALGOL
+3: Donald Knuth
+4: LR
+O: regolari
+O: FORTRAN
+O: COBOL
+O: John Backus
+O: Peter Naur
+O: LALR
+
+Q: Il COBOL:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: fu sviluppato interamente dalla IBM, come evoluzione del suo linguaggio COMTRAN
+T: fu sviluppato dal consorzio CODASYL con l'influenza del FLOW-MATIC di Grace Hopper, e negli anni '70 divenne il linguaggio più usato al mondo
+F: fu il primo linguaggio a introdurre i blocchi begin…end con scope lessicale
+F: nacque per le applicazioni scientifiche, ma grazie alla sintassi simile all'inglese si diffuse anche in ambito commerciale
+
+Q: Il Simula:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: introdusse l'ereditarietà multipla, poi ripresa anche dal linguaggio Java
+F: derivava dal linguaggio C, a cui aggiungeva i concetti di classe e oggetto
+F: fu sviluppato allo Xerox PARC come linguaggio e interfaccia del Dynabook
+T: fu sviluppato da Dahl e Nygaard a Oslo partendo dall'ALGOL 60, e nacque inizialmente per simulare sistemi a eventi discreti
+
+Q: Il linguaggio Smalltalk:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: fu il primo linguaggio object oriented, e da esso Dahl e Nygaard presero spunto per il Simula 67
+T: si basava sul principio che "tutto è un oggetto", comprese le classi, e le operazioni avvengono tramite l'invio di messaggi
+F: aveva un sistema di tipi statico e rigido, controllato a compile time come quello del Pascal
+F: fu il primo linguaggio dotato di un ambiente grafico, sviluppato appositamente per il Macintosh della Apple
+
+Q: Il linguaggio B:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: fu sviluppato al MIT per scrivere il sistema operativo MULTICS
+F: fu il primo linguaggio a usare le parentesi graffe per delimitare i blocchi di codice
+T: fu creato da Thompson e Ritchie derivandolo dal BCPL, e non aveva un sistema di tipi, che Ritchie aggiunse poi nel C
+F: derivava dal Pascal, di cui semplificava il sistema di tipi per renderlo più efficiente
+
+Q: Nel dibattito sull'uso del GOTO:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: Edsger Dijkstra dimostrò nel 1966 che ogni programma può essere scritto senza usare il GOTO
+F: l'ALGOL 60 eliminò completamente il GOTO, sostituendolo con i costrutti if-then-else e while
+F: il linguaggio C non prevede l'istruzione GOTO, seguendo le indicazioni della lettera di Dijkstra del 1968
+T: Kernighan e Ritchie, nel manuale del C, osservarono che il GOTO resta utile per gestire gli errori e uscire da cicli annidati
+
+Q: Con la diffusione dei microcomputer, tra gli anni '70 e gli anni '80:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+T: Bill Gates e Paul Allen fondarono la Micro-Soft nel 1975, e il suo primo prodotto fu un interprete BASIC per l'Altair 8800
+F: l'Integer BASIC usato sull'Apple I e sull'Apple II fu scritto da Bill Gates
+F: il Pascal sostituì il BASIC come interprete di comandi e ambiente di lavoro dei personal computer
+F: il Turbo Pascal della Borland divenne lo standard di fatto per lo sviluppo di programmi sull'Apple II
+
+Q: Tra i linguaggi derivati dal C:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: l'Objective-C fu sviluppato dalla Apple dopo il ritorno di Steve Jobs, nel 1997
+F: il C++ si chiamava inizialmente Oak, e fu pensato per i set top box della TV via cavo
+T: il C++ fu sviluppato da Bjarne Stroustrup ai Bell Labs prendendo spunto dal Simula, e la sua prima implementazione traduceva il codice C++ in C
+F: il C# fu sviluppato dalla Sun per competere con il C++ come linguaggio del Web
+
+Q: Il progetto da cui nacque Java:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: fu avviato dalla Netscape per creare un linguaggio da eseguire nel browser Mosaic
+F: nacque in Microsoft come linguaggio di riferimento della piattaforma .NET
+F: nacque al CERN insieme al World Wide Web, per rendere dinamiche le pagine HTML
+T: fu avviato alla Sun da James Gosling per i set top box della TV via cavo, e il linguaggio si chiamava inizialmente Oak
+
+Q: Tra i linguaggi di scripting nati negli anni '90:
+A: true
+N: pt1 - Storia dei linguaggi di programmazione
+F: PHP nacque come linguaggio lato client, per eseguire le applet all'interno del browser
+T: JavaScript fu sviluppato in pochi giorni da Brendan Eich alla Netscape, come alternativa più leggera a Java
+F: Python, sviluppato da Guido van Rossum, delimita i blocchi con le parentesi graffe come il C
+F: Ruby fu sviluppato da Larry Wall per manipolare file di testo in ambiente Unix
+
+Q: Nella fase "Job by Job" (o "open shop"), fino alla metà degli anni '50:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: un resident monitor caricava automaticamente i programmi dei diversi utenti, uno dopo l'altro
+T: il programmatore usava direttamente la macchina in uno slot di tempo prenotato, e gran parte dello slot si perdeva nella preparazione della macchina
+F: l'hardware proteggeva la memoria, impedendo ai programmi di accedere alle celle riservate
+F: più programmi potevano essere eseguiti contemporaneamente, purché appartenessero a programmatori diversi
+
+Q: Lo spooling (simultaneous peripheral operation on line):
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: è sostanzialmente un sinonimo di batch processing
+F: fu introdotto con il CTSS per permettere agli utenti di lavorare da console remote
+F: consisteva nel trasferire su nastro, tramite un computer satellite, i job da portare a mano al computer principale
+T: usa il disco come buffer per l'input e l'output, e permette di scegliere l'ordine dei job in base all'efficienza, ad esempio eseguendo prima i più corti
+
+Q: Il sistema Atlas, sviluppato a Manchester con la Ferranti:
+A: true
+N: pt1 - Storia dei sistemi operativi
+T: è considerato il primo sistema operativo moderno, e introdusse le system call (extracode) e la memoria virtuale con paginazione su richiesta
+F: fu il primo sistema operativo timesharing, sviluppato sotto la guida di Fernando Corbatò
+F: fu il primo sistema operativo scritto interamente in un linguaggio ad alto livello, una variante dell'ALGOL
+F: introdusse la memoria virtuale segmentata, e fu il primo sistema a soffrire di thrashing
+
+Q: Il sistema MCP del Burroughs B5000:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: introdusse per primo le system call, note con il nome di extracode
+F: usava la paginazione su richiesta, ed evitava del tutto il thrashing grazie all'algoritmo LRU
+T: fu il primo sistema operativo scritto interamente in un linguaggio ad alto livello, e il primo a supportare due processori
+F: fu il primo sistema operativo timesharing commerciale, venduto dalla Burroughs insieme ai terminali remoti
+
+Q: Il CTSS (Compatible Time-Sharing System):
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: fu sviluppato sotto la guida di Robert Fano, nell'ambito del Project MAC
+F: introdusse il file system gerarchico, poi ripreso dallo Unix
+T: fu sviluppato al MIT sotto la guida di Fernando Corbatò, e introdusse login e password, perché gli utenti non lavoravano più in sala macchine
+F: fu sviluppato su un PDP-7 poco usato dei Bell Labs, dopo il ritiro dal progetto MULTICS
+
+C: L'essenza del File System Gerarchico fu descritta nel 1965 in un articolo di (1) __________, nel contesto del progetto (2) __________. Il primo file system moderno effettivamente operativo fu però quello del (3) __________, successore dell'Atlas, che tra l'altro usava per la prima volta password (4) __________.
+A: true
+N: pt1 - Storia dei sistemi operativi
+1: Daley e Neumann
+2: MULTICS
+3: Titan Supervisor
+4: criptate
+O: Ritchie e Thompson
+O: Corbatò e Fano
+O: CTSS
+O: OS/360
+O: Unix
+O: monouso
+O: numeriche
+
+Q: Il sistema THE, sviluppato alla fine degli anni '60:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: fu il primo kernel della storia, sviluppato da Per Brinch Hansen per l'RC 4000
+F: fu scritto in Concurrent Pascal, ed era così breve da poter essere pubblicato su una rivista
+F: fu il primo sistema timesharing europeo, e ispirò lo sviluppo del MULTICS
+T: fu sviluppato da Edsger Dijkstra a Eindhoven, era costruito a strati e usava i semafori per la sincronizzazione e la comunicazione
+
+Q: Nella storia dello Unix:
+A: true
+N: pt1 - Storia dei sistemi operativi
+T: nel 1973 fu riscritto in C, e la AT&T, che non poteva entrare nel mercato dei computer, lo distribuì con i sorgenti al solo costo del nastro e della spedizione
+F: la riscrittura in C lo rese più compatto e più veloce della versione originale in assembler
+F: la fork fu un'idea originale di Thompson e Ritchie, poi ripresa da quasi tutti i sistemi operativi successivi
+F: fu sviluppato fin dall'inizio su un PDP-11, il minicomputer più diffuso dell'epoca
+
+Q: L'MS-DOS:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: fu scritto da Gary Kildall su commissione della IBM, che lo rinominò PC-DOS
+T: derivava dall'86-DOS, una variante del CP/M per l'8086, di cui Bill Gates acquistò la licenza dalla Seattle Computer Products
+F: fu il primo sistema operativo della Microsoft con interfaccia grafica, poi evoluto in Windows 95
+F: era un sistema Unix-like multiutente, adattato da Microsoft per i personal computer IBM
+
+Q: Le prime versioni di Windows:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: Windows 3.0 fu il primo sistema operativo multi-processore e multiutente della Microsoft
+T: la prima versione, del 1985, era un'interfaccia grafica eseguita come applicativo all'interno dell'MS-DOS
+F: con Windows 95 la Microsoft introdusse per la prima volta un'interfaccia grafica per i suoi sistemi
+F: Windows NT, lanciato con una grande campagna pubblicitaria, segnò la fine dell'era DOS
+
+Q: Lo Xerox Star (1981):
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: fu il primo computer con interfaccia grafica, da cui la Xerox derivò in seguito l'Alto
+F: fu il sistema che i dirigenti Apple videro nel 1979, e da cui presero l'idea per il Lisa
+F: usava come sistema operativo il CP/M di Gary Kildall, a cui la Xerox aggiunse un'interfaccia a finestre
+T: fu il primo sistema con mouse e finestre messo sul mercato, basato sulla metafora dell'ufficio, ma fu un insuccesso commerciale
+
+Q: Il Mac OS X, rilasciato nel 2001:
+A: true
+N: pt1 - Storia dei sistemi operativi
+T: era un sistema Unix-like derivato dal NEXTSTEP, sviluppato da Steve Jobs durante il suo esilio dalla Apple
+F: era una nuova versione del System del Macintosh, di cui cambiava sostanzialmente solo il nome
+F: era basato sul kernel Linux, adattato dalla Apple al proprio hardware
+F: derivava dal sistema operativo del Lisa, di cui riprendeva l'interfaccia grafica
+
+C: Nel 1983 (1) __________ avvia al MIT il progetto GNU, per sviluppare un sistema operativo libero. Nel 1987 (2) __________ pubblica i sorgenti di MINIX, un sistema Unix-like didattico a (3) __________. Linus Torvalds lo usa come ambiente per sviluppare Linux, il cui kernel viene rilasciato nel 1992 con licenza (4) __________.
+A: true
+N: pt1 - Storia dei sistemi operativi
+1: Richard Stallman
+2: Andrew Tanenbaum
+3: 16 bit
+4: GNU GPL
+O: Linus Torvalds
+O: Dennis Ritchie
+O: Per Brinch Hansen
+O: 32 bit
+O: 8 bit
+O: BSD
+O: proprietaria
+
+Q: Nei sistemi operativi distribuiti degli anni '80:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: l'utente vede ogni computer della rete come una macchina separata, con un proprio file system
+F: le Remote Procedure Call furono inventate dalla Sun nel 1984 per il sistema Solaris
+T: le Remote Procedure Call (RPC) estendono la comunicazione tra processi a macchine diverse, e la Sun le usò come base del Network File System (NFS)
+F: il sistema Amoeba di Tanenbaum fu il primo sistema distribuito a diffondersi commercialmente
+
+Q: Tra i sistemi operativi per dispositivi mobili:
+A: true
+N: pt1 - Storia dei sistemi operativi
+F: iOS è basato sul kernel Linux, come Android, ma gira solo sui dispositivi Apple
+F: Android fu sviluppato dalla Apple, e poi ceduto a Google nel 2005
+T: Android è basato sul kernel Linux, e la società che lo sviluppava fu acquistata da Google nel 2005
+F: il primo palmare (PDA) fu il Nokia 9000, che portò la telefonia mobile nel campo dei computer

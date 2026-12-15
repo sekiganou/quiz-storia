@@ -6,6 +6,7 @@ import { Button } from "@workspace/ui/components/button";
 import { useEffect, useState } from "react";
 import { statsByTopicStorage } from "./actions/stats";
 import { ChooseTopics } from "@/components/ChooseTopics";
+import { QuestionCountDialog } from "@/components/QuestionCountDialog";
 import {
   IconArrowsShuffle,
   IconChartDots2,
@@ -34,6 +35,11 @@ export default function Page() {
   const [openStats, setOpenStats] = useState(false);
   const [openChooseTopicQuiz, setOpenChooseTopicQuiz] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [openRandomCountDialog, setOpenRandomCountDialog] = useState(false);
+  const [randomQuizCount, setRandomQuizCount] = useState<number>();
+  const [randomQuizQuestions, setRandomQuizQuestions] = useState<Question[]>(
+    []
+  );
 
   const handleResetStats = () => {
     statsByTopicStorage.clear();
@@ -48,7 +54,10 @@ export default function Page() {
     setLocked(true);
   };
 
-  const handleOpenRandomQuiz = () => {
+  const handleOpenRandomQuiz = (quizQuestions: Question[], count?: number) => {
+    setRandomQuizQuestions(quizQuestions);
+    setRandomQuizCount(count);
+    setOpenRandomCountDialog(false);
     setOpenRandomQuiz(true);
     setOpenStats(false);
     setOpenChooseTopicQuiz(false);
@@ -134,7 +143,10 @@ export default function Page() {
           Metti alla prova le tue conoscenze con tutte le domande reali d'esame!
         </p>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <Button onClick={handleOpenRandomQuiz} disabled={locked}>
+          <Button
+            onClick={() => setOpenRandomCountDialog(true)}
+            disabled={locked}
+          >
             <IconArrowsShuffle />
             Domande Casuali
           </Button>
@@ -147,11 +159,17 @@ export default function Page() {
             Tutti i Quiz
           </Button>
         </div>
+        <QuestionCountDialog
+          open={openRandomCountDialog}
+          onOpenChange={setOpenRandomCountDialog}
+          questions={questions}
+          onConfirm={handleOpenRandomQuiz}
+        />
         <div className="mt-6 w-full max-w-2xl px-2 sm:px-0">
           {openRandomQuiz && (
             <Quiz
-              questions={questions}
-              quizQuestions={2}
+              questions={randomQuizQuestions}
+              quizQuestions={randomQuizCount}
               handleReset={handleResetQuestions}
             />
           )}

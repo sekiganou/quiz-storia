@@ -11,6 +11,7 @@ import { ReactNode } from "react";
 import { Button } from "@workspace/ui/components/button";
 import { IconCheck, IconX } from "@tabler/icons-react";
 import ClozeText from "./ClozeText";
+import AiBadge from "./AiBadge";
 
 export default function ReviewQuiz({
   questions,
@@ -146,6 +147,7 @@ export default function ReviewQuiz({
         <div key={index} className="mb-2">
           <h3 className="text-md font-medium mb-4">
             Domanda {index + 1} di {questions.length} - {question.topic}
+            {question.aiGenerated && <AiBadge />}
           </h3>
           <Card className="mb-4">
             {renderQuestion(

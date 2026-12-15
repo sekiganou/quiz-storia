@@ -18,6 +18,7 @@ import {
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { IconCheck, IconPlayerPlayFilled, IconX } from "@tabler/icons-react";
 import { statsByTopicStorage } from "@/app/actions/stats";
+import { QuestionCountDialog } from "./QuestionCountDialog";
 
 export const ChooseTopics = ({
   questions,
@@ -31,6 +32,12 @@ export const ChooseTopics = ({
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [openChooseTopics, setOpenChooseTopics] = useState(true);
   const [openQuiz, setOpenQuiz] = useState(false);
+  const [openCountDialog, setOpenCountDialog] = useState(false);
+  const [quizCount, setQuizCount] = useState<number>();
+  const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
+  const selectedQuestions = questions.filter((q) =>
+    selectedTopics.includes(q.topic)
+  );
 
   const FormSchema = z.object({
     topics: z
@@ -42,6 +49,13 @@ export const ChooseTopics = ({
 
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
     setSelectedTopics(data.topics);
+    setOpenCountDialog(true);
+  };
+
+  const handleStartQuiz = (filteredQuestions: Question[], count?: number) => {
+    setQuizQuestions(filteredQuestions);
+    setQuizCount(count);
+    setOpenCountDialog(false);
     setOpenChooseTopics(false);
     setOpenQuiz(true);
   };
@@ -195,9 +209,16 @@ export const ChooseTopics = ({
           </Form>
         </>
       )}
+      <QuestionCountDialog
+        open={openCountDialog}
+        onOpenChange={setOpenCountDialog}
+        questions={selectedQuestions}
+        onConfirm={handleStartQuiz}
+      />
       {openQuiz && (
         <Quiz
-          questions={questions.filter((q) => selectedTopics.includes(q.topic))}
+          questions={quizQuestions}
+          quizQuestions={quizCount}
           handleReset={handleReset}
         />
       )}
