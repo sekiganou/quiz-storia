@@ -2,74 +2,35 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Question, UserAnswer } from "@/app/actions/questions";
-import { Card } from "@workspace/ui/components/card";
-import { Progress } from "@workspace/ui/components/progress";
-import { Button } from "@workspace/ui/components/button";
-import { Form } from "@workspace/ui/components/form";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@workspace/ui/components/alert-dialog";
 import {
   IconChevronLeft,
   IconChevronRight,
   IconEraser,
-  IconSend,
   IconX,
 } from "@tabler/icons-react";
-import { cn } from "@workspace/ui/lib/utils";
-import { statsByTopicStorage } from "@/app/actions/stats";
+import { Card } from "@workspace/ui/components/card";
+import { Progress } from "@workspace/ui/components/progress";
+import { Button } from "@workspace/ui/components/button";
+import { Form } from "@workspace/ui/components/form";
+import type { Question, UserAnswer } from "@/lib/types";
+import {
+  AnswerValue,
+  getChain,
+  hasAnswerValue,
+  isAnswered,
+  mapCorrectAnswers,
+  shuffleAnswers,
+  toUserAnswer,
+} from "@/lib/quiz";
 import { getQuestionPart } from "@/lib/exam";
-import { mapCorrectAnswers, shuffleAnswers } from "./Quiz";
-import { renderQuestion } from "./renderQuestion";
+import { statsStorage } from "@/lib/stats";
+import { scrollToTop } from "@/lib/scrollToTop";
+import QuestionFields from "./QuestionFields";
 import ReviewQuiz from "./ReviewQuiz";
 import ExamResult from "./ExamResult";
+import ExamNavigator from "./ExamNavigator";
+import ExamSubmitDialog from "./ExamSubmitDialog";
 import AiBadge from "./AiBadge";
-
-type FieldValue = string | (string | undefined)[] | undefined;
-type ExamValues = Record<string, FieldValue>;
-
-function getChain(question: Question): Question[] {
-  return question.followUpQuestion
-    ? [question, ...getChain(question.followUpQuestion)]
-    : [question];
-}
-
-const hasValue = (value: FieldValue) =>
-  Array.isArray(value) ? value.some((v) => v !== undefined) : !!value;
-
-// Selected answer ids. For cloze questions the index is the blank number - 1,
-// so a blank left empty stays a hole in the array.
-function toAnswerIds(value: FieldValue): number[] {
-  if (!Array.isArray(value)) return value ? [Number(value)] : [];
-  const ids: number[] = [];
-  value.forEach((v, i) => {
-    if (v !== undefined) ids[i] = Number(v);
-  });
-  return ids;
-}
-
-function isAnswerCorrect(
-  question: Question,
-  answerIds: number[],
-  correctIds: number[]
-) {
-  if (question.type === "cloze") {
-    return correctIds.every((id, i) => answerIds[i] === id);
-  }
-  return (
-    answerIds.length === correctIds.length &&
-    answerIds.every((id) => correctIds.includes(id))
-  );
-}
 
 /**
  * Simulazione d'esame: si può navigare liberamente tra le domande, lasciarle
@@ -82,70 +43,51 @@ export default function ExamQuiz({
   questions: Question[];
   handleReset: () => void;
 }) {
-  const [examQuestions] = useState(() =>
-    questions.map((question) => shuffleAnswers({ question }))
-  );
+  const [examQuestions] = useState(() => questions.map(shuffleAnswers));
   const [correctAnswers] = useState(() => mapCorrectAnswers(examQuestions));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<UserAnswer[]>();
 
   // No validation: every answer can be left empty.
-  const form = useForm<ExamValues>({ defaultValues: {} });
+  const form = useForm<Record<string, AnswerValue>>({ defaultValues: {} });
   const values = form.watch();
 
-  const isAnswered = (question: Question) =>
-    getChain(question).some((node) => hasValue(values[`${node.id}`]));
-  const answeredCount = examQuestions.filter(isAnswered).length;
-  const unansweredCount = examQuestions.length - answeredCount;
-
+  const total = examQuestions.length;
   const currentQuestion = examQuestions[currentIndex]!;
   const currentPart = getQuestionPart(currentQuestion);
-  const isLast = currentIndex === examQuestions.length - 1;
-
-  const scrollToTop = () =>
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-  const clearCurrentAnswer = () =>
-    getChain(currentQuestion).forEach((node) =>
-      form.setValue(`${node.id}`, undefined)
-    );
+  const isQuestionAnswered = (question: Question) =>
+    getChain(question).some((node) => hasAnswerValue(values[`${node.id}`]));
+  const answeredCount = examQuestions.filter(isQuestionAnswered).length;
 
   const goTo = (index: number) => {
     setCurrentIndex(index);
     scrollToTop();
   };
 
+  const clearCurrentAnswer = () =>
+    getChain(currentQuestion).forEach((node) =>
+      form.setValue(`${node.id}`, undefined),
+    );
+
   const handleSubmitExam = () => {
     const formValues = form.getValues();
-    const answers = examQuestions.flatMap(getChain).map((node) => {
-      const answerIds = toAnswerIds(formValues[`${node.id}`]);
-      return {
-        questionId: node.id,
-        answerIds,
-        isCorrect: isAnswerCorrect(
-          node,
-          answerIds,
-          correctAnswers.get(node.id) ?? []
-        ),
-      };
-    });
+    const answersOf = (question: Question) =>
+      getChain(question).map((node) =>
+        toUserAnswer(node, formValues[`${node.id}`], correctAnswers),
+      );
 
-    // Le statistiche tengono conto solo delle domande a cui si è risposto.
+    // Le statistiche tengono conto solo delle risposte date.
     examQuestions.forEach((question) => {
-      const answered = getChain(question)
-        .map((node) => answers.find((a) => a.questionId === node.id)!)
-        .filter((answer) => answer.answerIds.some((id) => id !== undefined));
+      const answered = answersOf(question).filter(isAnswered);
       if (answered.length === 0) return;
-      statsByTopicStorage.add({
+      statsStorage.add({
         topic: question.topic,
         totalCorrectAnswers: answered.filter((a) => a.isCorrect).length,
         totalAnswers: answered.length,
       });
     });
 
-    setUserAnswers(answers);
+    setUserAnswers(examQuestions.flatMap(answersOf));
     scrollToTop();
   };
 
@@ -165,47 +107,24 @@ export default function ExamQuiz({
   return (
     <>
       <h2 className="text-xl font-semibold mb-2">
-        Simulazione d&apos;esame ({examQuestions.length} domande)
+        Simulazione d&apos;esame ({total} domande)
       </h2>
       <div className="flex items-center gap-4 mb-4">
-        <Progress
-          value={(answeredCount / examQuestions.length) * 100}
-          className="flex-1"
-        />
+        <Progress value={(answeredCount / total) * 100} className="flex-1" />
         <span className="text-sm text-muted-foreground">
-          {answeredCount}/{examQuestions.length} risposte
+          {answeredCount}/{total} risposte
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-4">
-        {examQuestions.map((question, index) => (
-          <Button
-            key={question.id}
-            type="button"
-            size="icon-sm"
-            variant={
-              index === currentIndex
-                ? "default"
-                : isAnswered(question)
-                  ? "secondary"
-                  : "outline"
-            }
-            className={cn(
-              index > 0 &&
-              getQuestionPart(question) !==
-              getQuestionPart(examQuestions[index - 1]!) &&
-              "ml-4"
-            )}
-            onClick={() => goTo(index)}
-            aria-label={`Vai alla domanda ${index + 1}`}
-          >
-            {index + 1}
-          </Button>
-        ))}
-      </div>
+      <ExamNavigator
+        questions={examQuestions}
+        currentIndex={currentIndex}
+        isAnswered={isQuestionAnswered}
+        onSelect={goTo}
+      />
 
       <h3 className="text-md font-medium mb-4">
-        Domanda {currentIndex + 1} di {examQuestions.length}
+        Domanda {currentIndex + 1} di {total}
         {currentPart && ` (${currentPart.label.toLowerCase()})`} -{" "}
         {currentQuestion.topic}
         {currentQuestion.aiGenerated && <AiBadge />}
@@ -214,13 +133,11 @@ export default function ExamQuiz({
       <Form {...form}>
         <form onSubmit={(event) => event.preventDefault()}>
           <Card key={currentQuestion.id}>
-            {renderQuestion(
-              currentQuestion,
-              `${currentQuestion.id}`,
-              form,
-              correctAnswers,
-              false
-            )}
+            <QuestionFields
+              question={currentQuestion}
+              form={form}
+              correctAnswers={correctAnswers}
+            />
           </Card>
 
           <div className="mt-2 flex justify-end">
@@ -228,7 +145,7 @@ export default function ExamQuiz({
               type="button"
               variant="ghost"
               size="sm"
-              disabled={!isAnswered(currentQuestion)}
+              disabled={!isQuestionAnswered(currentQuestion)}
               onClick={clearCurrentAnswer}
             >
               <IconEraser />
@@ -251,7 +168,7 @@ export default function ExamQuiz({
               <Button
                 type="button"
                 variant="outline"
-                disabled={isLast}
+                disabled={currentIndex === total - 1}
                 onClick={() => goTo(currentIndex + 1)}
                 className="flex-1 sm:flex-none"
               >
@@ -260,35 +177,10 @@ export default function ExamQuiz({
               </Button>
             </div>
             <div className="flex gap-2">
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button type="button" className="flex-1 sm:flex-none">
-                    <IconSend />
-                    Consegna
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Consegnare la simulazione?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {unansweredCount === 0
-                        ? "Hai risposto a tutte le domande."
-                        : `Hai ${unansweredCount} domand${unansweredCount === 1 ? "a" : "e"} senza risposta, che varranno 0 punti.`}{" "}
-                      Dopo la consegna non potrai più modificare le risposte.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>
-                      <IconX />
-                      Annulla
-                    </AlertDialogCancel>
-                    <AlertDialogAction onClick={handleSubmitExam}>
-                      <IconSend />
-                      Consegna
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
+              <ExamSubmitDialog
+                unansweredCount={total - answeredCount}
+                onConfirm={handleSubmitExam}
+              />
               <Button
                 type="button"
                 variant="destructive"

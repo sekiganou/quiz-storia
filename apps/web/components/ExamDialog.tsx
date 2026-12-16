@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Question } from "@/app/actions/questions";
+import type { Question } from "@/lib/types";
 import { IconPlayerPlayFilled, IconX } from "@tabler/icons-react";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -23,7 +23,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "@workspace/ui/components/radio-group";
-import { filterQuestions } from "@/lib/filterQuestions";
+import { filterQuestions } from "@/lib/quiz";
 import {
   EXAM_PARTS,
   ExamPartId,
@@ -34,21 +34,28 @@ import { AiQuestionsSwitch } from "./AiQuestionsSwitch";
 
 type PartsChoice = "both" | ExamPartId;
 
-const PART_OPTIONS: { value: PartsChoice; title: string; parts: ExamPartId[] }[] =
-  [
-    { value: "both", title: "Entrambe le parti", parts: ["pt1", "pt2"] },
-    ...EXAM_PARTS.map((part) => ({
-      value: part.id,
-      title: `Solo ${part.label.toLowerCase()}`,
-      parts: [part.id],
-    })),
-  ];
+const PART_OPTIONS: {
+  value: PartsChoice;
+  title: string;
+  parts: ExamPartId[];
+}[] = [
+  {
+    value: "both",
+    title: "Entrambe le parti",
+    parts: EXAM_PARTS.map((part) => part.id),
+  },
+  ...EXAM_PARTS.map((part) => ({
+    value: part.id,
+    title: `Solo ${part.label.toLowerCase()}`,
+    parts: [part.id],
+  })),
+];
 
 const describeParts = (parts: ExamPartId[]) =>
   EXAM_PARTS.filter((part) => parts.includes(part.id))
     .map(
       (part) =>
-        `${part.questionCount} domande da ${part.questionPoints} punti (${getPartMaxScore(part)})`
+        `${part.questionCount} domande da ${part.questionPoints} punti (${getPartMaxScore(part)})`,
     )
     .join(" + ");
 
@@ -86,7 +93,7 @@ export function ExamDialog({
   const missingPart = EXAM_PARTS.find(
     (part) =>
       selectedParts.includes(part.id) &&
-      getPartQuestions(available, part).length < part.questionCount
+      getPartQuestions(available, part).length < part.questionCount,
   );
 
   return (
@@ -108,7 +115,10 @@ export function ExamDialog({
           </DialogHeader>
 
           {hasAiQuestions && (
-            <AiQuestionsSwitch checked={includeAi} onCheckedChange={setIncludeAi} />
+            <AiQuestionsSwitch
+              checked={includeAi}
+              onCheckedChange={setIncludeAi}
+            />
           )}
 
           <RadioGroup
@@ -122,10 +132,15 @@ export function ExamDialog({
                   id={`exam-${option.value}`}
                 />
                 <FieldContent>
-                  <FieldLabel htmlFor={`exam-${option.value}`} className="font-normal">
+                  <FieldLabel
+                    htmlFor={`exam-${option.value}`}
+                    className="font-normal"
+                  >
                     {option.title}
                   </FieldLabel>
-                  <FieldDescription>{describeParts(option.parts)}</FieldDescription>
+                  <FieldDescription>
+                    {describeParts(option.parts)}
+                  </FieldDescription>
                 </FieldContent>
               </Field>
             ))}

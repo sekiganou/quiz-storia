@@ -1,8 +1,6 @@
-// app/api/questions/route.ts
 import { NextResponse } from "next/server";
-import { getQuestions } from "../../actions/questions";
+import { getQuestions } from "@/lib/questions";
 
 export async function GET() {
-  const questions = await getQuestions();
-  return NextResponse.json(questions);
+  return NextResponse.json(await getQuestions());
 }

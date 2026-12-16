@@ -1,18 +1,77 @@
-import { Question, UserAnswer } from "@/app/actions/questions";
+import { IconX } from "@tabler/icons-react";
 import { Card, CardContent, CardHeader } from "@workspace/ui/components/card";
 import {
   RadioGroup,
   RadioGroupItem,
 } from "@workspace/ui/components/radio-group";
 import { Checkbox } from "@workspace/ui/components/checkbox";
-import Image from "next/image";
 import { Label } from "@workspace/ui/components/label";
-import { ReactNode } from "react";
 import { Button } from "@workspace/ui/components/button";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import type { Question, UserAnswer } from "@/lib/types";
+import { getChain, isAnswered } from "@/lib/quiz";
+import { scrollToTop } from "@/lib/scrollToTop";
 import ClozeText from "./ClozeText";
 import AiBadge from "./AiBadge";
+import AnswerMark from "./AnswerMark";
+import QuestionImage from "./QuestionImage";
+import ScoreCounters from "./ScoreCounters";
 
+function ReviewAnswers({
+  question,
+  answerIds,
+}: {
+  question: Question;
+  answerIds: number[];
+}) {
+  if (question.type === "cloze") {
+    return (
+      <CardContent>
+        <ClozeText question={question} values={answerIds} disabled showResult />
+      </CardContent>
+    );
+  }
+
+  const options = question.answers.map((answer, index) => {
+    const id = `review-${question.id}-answer-${index}`;
+    return (
+      <div className="flex items-center gap-3" key={answer.id}>
+        {question.multipleAnswers ? (
+          <Checkbox checked={answerIds.includes(answer.id)} disabled id={id} />
+        ) : (
+          <RadioGroupItem value={answer.id.toString()} id={id} />
+        )}
+        <Label
+          className="peer-disabled:cursor-default peer-disabled:opacity-100"
+          htmlFor={id}
+        >
+          {answer.answerText}
+        </Label>
+        <AnswerMark
+          isCorrect={answer.isCorrect}
+          isSelected={answerIds.includes(answer.id)}
+        />
+      </div>
+    );
+  });
+
+  return (
+    <>
+      <CardHeader>{question.content}</CardHeader>
+      <CardContent>
+        {question.image && <QuestionImage src={question.image} />}
+        {question.multipleAnswers ? (
+          <div className="flex flex-col gap-2">{options}</div>
+        ) : (
+          <RadioGroup disabled defaultValue={answerIds[0]?.toString()}>
+            {options}
+          </RadioGroup>
+        )}
+      </CardContent>
+    </>
+  );
+}
+
+/** Every question with the user's answers and the solutions. */
 export default function ReviewQuiz({
   questions,
   userAnswers,
@@ -22,151 +81,46 @@ export default function ReviewQuiz({
   userAnswers: UserAnswer[];
   handleReset: () => void;
 }) {
-  const correctUserAnswers = userAnswers.filter(
-    (answer) => answer.isCorrect
-  ).length;
+  const correct = userAnswers.filter((a) => a.isCorrect).length;
   // Answers left empty (allowed in the exam simulation) are not wrong.
-  const wrongUserAnswers = userAnswers.filter(
-    (answer) => !answer.isCorrect && answer.answerIds.some((id) => id !== undefined)
-  ).length;
+  const wrong = userAnswers.filter((a) => !a.isCorrect && isAnswered(a)).length;
+  const answerIdsOf = (question: Question) =>
+    userAnswers.find((a) => a.questionId === question.id)?.answerIds ?? [];
+
   const handleClose = () => {
     handleReset();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-  const renderQuestion = (
-    question: Question,
-    userAnswer: UserAnswer
-  ): ReactNode => {
-    if (!question || !userAnswer) return;
-
-    if (question.type === "cloze") {
-      return (
-        <CardContent>
-          <ClozeText
-            question={question}
-            values={userAnswer.answerIds}
-            disabled
-            showResult
-          />
-        </CardContent>
-      );
-    }
-
-    return (
-      <>
-        <CardHeader>{question.content}</CardHeader>
-        <CardContent>
-          {question.image && (
-            <div className="flex justify-center mb-4">
-              <Image
-                src={question.image}
-                alt="Question Image"
-                width={500}
-                height={300}
-                className="rounded-lg"
-              />
-            </div>
-          )}
-          <div>
-            {question.multipleAnswers ? (
-              <div className="flex flex-col gap-2">
-                {question.answers.map((answer, index) => {
-                  const isCorrect = answer.isCorrect;
-                  const isSelected = userAnswer.answerIds.includes(answer.id);
-                  return (
-                    <div className="flex items-center gap-3" key={index}>
-                      <Checkbox
-                        checked={isSelected}
-                        disabled
-                        id={`review-${question.id}-answer-${index}`}
-                      />
-                      <Label
-                        className="peer-disabled:cursor-default peer-disabled:opacity-100"
-                        htmlFor={`review-${question.id}-answer-${index}`}
-                      >
-                        {answer.answerText}
-                      </Label>
-                      {isCorrect && <IconCheck className="text-green-600" />}
-                      {isSelected && !isCorrect && <IconX className="text-red-600" />}
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <RadioGroup disabled defaultValue={userAnswer.answerIds[0]?.toString()}>
-                {question.answers.map((answer, index) => {
-                  const isCorrect = answer.isCorrect;
-                  const isSelected = userAnswer.answerIds.includes(answer.id);
-                  return (
-                    <div className="flex items-center gap-3" key={index}>
-                      <RadioGroupItem
-                        value={answer.id.toString()}
-                        id={`review-${question.id}-answer-${index}`}
-                      />
-                      <Label htmlFor={`review-${question.id}-answer-${index}`}>
-                        {answer.answerText}
-                      </Label>
-                      {isCorrect && <IconCheck className="text-green-600" />}
-                      {isSelected && !isCorrect && <IconX className="text-red-600" />}
-                    </div>
-                  );
-                })}
-              </RadioGroup>
-            )}
-          </div>
-        </CardContent>
-        {question.followUpQuestion && (
-          <>
-            {renderQuestion(
-              question.followUpQuestion,
-              userAnswers.find(
-                (userAnswer) =>
-                  userAnswer.questionId == question.followUpQuestion!.id
-              )!
-            )}
-          </>
-        )}
-      </>
-    );
+    scrollToTop();
   };
 
   return (
     <>
       <div className="flex items-center justify-between gap-4 mb-2">
         <h2 className="text-xl font-semibold mb-2">Revisione del Quiz</h2>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 text-green-600">
-            <IconCheck />
-            <span className="font-semibold">{correctUserAnswers}</span>
-          </div>
-          <div className="flex items-center gap-2 text-red-600">
-            <IconX />
-            <span className="font-semibold">{wrongUserAnswers}</span>
-          </div>
-        </div>
+        <ScoreCounters correct={correct} wrong={wrong} />
       </div>
       <hr className="my-4 ml-4 mr-4" />
       {questions.map((question, index) => (
-        <div key={index} className="mb-2">
+        <div key={question.id} className="mb-2">
           <h3 className="text-md font-medium mb-4">
             Domanda {index + 1} di {questions.length} - {question.topic}
             {question.aiGenerated && <AiBadge />}
           </h3>
           <Card className="mb-4">
-            {renderQuestion(
-              question,
-              userAnswers.find(
-                (userAnswer) => userAnswer.questionId == question.id
-              )!
-            )}
+            {getChain(question).map((node) => (
+              <ReviewAnswers
+                key={node.id}
+                question={node}
+                answerIds={answerIdsOf(node)}
+              />
+            ))}
           </Card>
         </div>
       ))}
       <div className="mb-4 flex justify-center">
         <Button
-          variant={"outline"}
+          variant="outline"
           onClick={handleClose}
-          className="w-full sm:w-auto flex items-center justify-center"
+          className="w-full sm:w-auto"
         >
           <IconX />
           Chiudi

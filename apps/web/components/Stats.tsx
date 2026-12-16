@@ -1,6 +1,6 @@
+import { ReactNode } from "react";
+import { IconCheck, IconX } from "@tabler/icons-react";
 import { Card, CardContent, CardHeader } from "@workspace/ui/components/card";
-import { statsByTopicStorage } from "@/app/actions/stats";
-import { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
@@ -10,9 +10,39 @@ import {
   TableHeader,
   TableRow,
 } from "@workspace/ui/components/table";
-import { IconCheck, IconX } from "@tabler/icons-react";
 import { Button } from "@workspace/ui/components/button";
-import { Question } from "@/app/actions/questions";
+import { cn } from "@workspace/ui/lib/utils";
+import type { Question } from "@/lib/types";
+import { formatCount, formatSuccessRate, TopicStats } from "@/lib/stats";
+import { useTopicStats } from "@/hooks/useTopicStats";
+
+function StatCard({
+  header,
+  value,
+  icon,
+  className,
+}: {
+  header: string;
+  value: string;
+  icon?: ReactNode;
+  className: string;
+}) {
+  return (
+    <Card className="flex-1">
+      <div className="flex items-center h-full font-semibold">
+        <div>
+          <CardHeader>{header}</CardHeader>
+          <CardContent>
+            <div className={cn("flex items-center gap-2", className)}>
+              {icon}
+              {value}
+            </div>
+          </CardContent>
+        </div>
+      </div>
+    </Card>
+  );
+}
 
 export default function Stats({
   handleClose,
@@ -21,85 +51,44 @@ export default function Stats({
   handleClose: () => void;
   questions: Question[];
 }) {
-  const [stats, setStats] = useState(statsByTopicStorage.array());
-  const [totalAnswers, setTotalAnswers] = useState(0);
-  const [totalCorrectAnswers, setTotalCorrectAnswers] = useState(0);
-
-  const cards = [
-    {
-      header: "Risposte totali",
-      content: totalAnswers > 0 ? totalAnswers : "-",
-      icon: null,
-      color: "text-blue-600",
-    },
-    {
-      header: "Risposte corrette",
-      content: totalAnswers > 0 ? totalCorrectAnswers : "-",
-      icon: <IconCheck />,
-      color: "text-green-600",
-    },
-    {
-      header: "Risposte errate",
-      content: totalAnswers > 0 ? totalAnswers - totalCorrectAnswers : "-",
-      icon: <IconX />,
-      color: "text-red-600",
-    },
-    {
-      header: "Percentuale successo",
-      content:
-        totalAnswers > 0
-          ? ((totalCorrectAnswers / totalAnswers) * 100).toFixed(2) + " %"
-          : "- %",
-      icon: null,
-      color: "text-blue-600",
-    },
-  ];
-
-  useEffect(() => {
-    questions.forEach((question) => {
-      if (!statsByTopicStorage.has(question.topic)) {
-        const stat = {
-          topic: question.topic,
-          totalCorrectAnswers: 0,
-          totalAnswers: 0,
-        };
-        statsByTopicStorage.add(stat);
-        setStats((prev) => [...prev, stat]);
-      }
-    });
-
-    setTotalAnswers(
-      statsByTopicStorage
-        .array()
-        .reduce((sum, stat) => sum + stat.totalAnswers, 0)
-    );
-    setTotalCorrectAnswers(
-      statsByTopicStorage
-        .array()
-        .reduce((sum, stat) => sum + stat.totalCorrectAnswers, 0)
-    );
-  }, [questions]);
+  const stats = useTopicStats(questions);
+  const totals: TopicStats = {
+    topic: "",
+    totalAnswers: stats.reduce((sum, stat) => sum + stat.totalAnswers, 0),
+    totalCorrectAnswers: stats.reduce(
+      (sum, stat) => sum + stat.totalCorrectAnswers,
+      0,
+    ),
+  };
+  const wrongOf = (stat: TopicStats) =>
+    stat.totalAnswers - stat.totalCorrectAnswers;
 
   return (
     <>
       <h2 className="text-xl font-semibold">Statistiche Quiz</h2>
       <div className="my-8 flex flex-col sm:flex-row gap-4">
-        {cards &&
-          cards.map((card, index) => (
-            <Card key={index} className="flex-1">
-              <div className="flex items-center h-full font-semibold">
-                <div>
-                  <CardHeader>{card.header}</CardHeader>
-                  <CardContent>
-                    <div className={`${card.color} flex items-center gap-2`}>
-                      {card.icon}
-                      {card.content}
-                    </div>
-                  </CardContent>
-                </div>
-              </div>
-            </Card>
-          ))}
+        <StatCard
+          header="Risposte totali"
+          value={formatCount(totals, totals.totalAnswers)}
+          className="text-blue-600"
+        />
+        <StatCard
+          header="Risposte corrette"
+          value={formatCount(totals, totals.totalCorrectAnswers)}
+          icon={<IconCheck />}
+          className="text-green-600"
+        />
+        <StatCard
+          header="Risposte errate"
+          value={formatCount(totals, wrongOf(totals))}
+          icon={<IconX />}
+          className="text-red-600"
+        />
+        <StatCard
+          header="Percentuale successo"
+          value={formatSuccessRate(totals)}
+          className="text-blue-600"
+        />
       </div>
 
       <Table>
@@ -114,40 +103,26 @@ export default function Stats({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {stats &&
-            stats.map((stat, index) => (
-              <TableRow key={index}>
-                <TableCell className="font-medium whitespace-pre-line break-words max-w-xs">
-                  {stat.topic}
-                </TableCell>
-                <TableCell>
-                  {stat.totalAnswers > 0 ? stat.totalAnswers : "-"}
-                </TableCell>
-                <TableCell>
-                  {stat.totalAnswers > 0 ? stat.totalCorrectAnswers : "-"}
-                </TableCell>
-                <TableCell>
-                  {stat.totalAnswers > 0
-                    ? stat.totalAnswers - stat.totalCorrectAnswers
-                    : "-"}
-                </TableCell>
-                <TableCell>
-                  {stat.totalAnswers > 0
-                    ? (
-                        (stat.totalCorrectAnswers / stat.totalAnswers) *
-                        100
-                      ).toFixed(2) + " %"
-                    : "- %"}
-                </TableCell>
-              </TableRow>
-            ))}
+          {stats.map((stat) => (
+            <TableRow key={stat.topic}>
+              <TableCell className="font-medium whitespace-pre-line break-words max-w-xs">
+                {stat.topic}
+              </TableCell>
+              <TableCell>{formatCount(stat, stat.totalAnswers)}</TableCell>
+              <TableCell>
+                {formatCount(stat, stat.totalCorrectAnswers)}
+              </TableCell>
+              <TableCell>{formatCount(stat, wrongOf(stat))}</TableCell>
+              <TableCell>{formatSuccessRate(stat)}</TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
       <div className="my-4 flex justify-center">
         <Button
-          variant={"outline"}
+          variant="outline"
           onClick={handleClose}
-          className="w-full sm:w-auto flex items-center justify-center"
+          className="w-full sm:w-auto"
         >
           <IconX />
           Chiudi

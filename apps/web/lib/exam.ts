@@ -1,5 +1,6 @@
-import type { Question, UserAnswer } from "@/app/actions/questions";
+import type { Question, UserAnswer } from "@/lib/types";
 import { getClozeSolution } from "@/lib/cloze";
+import { getChain } from "@/lib/quiz";
 import { shuffleArray } from "@/lib/shuffleArray";
 
 export type ExamPartId = "pt1" | "pt2";
@@ -32,15 +33,9 @@ export function buildExam(questions: Question[], partIds: ExamPartId[]) {
     (part) =>
       shuffleArray(getPartQuestions(questions, part)).slice(
         0,
-        part.questionCount
-      )
+        part.questionCount,
+      ),
   );
-}
-
-function getChain(question: Question): Question[] {
-  return question.followUpQuestion
-    ? [question, ...getChain(question.followUpQuestion)]
-    : [question];
 }
 
 /**
@@ -53,7 +48,7 @@ function getChain(question: Question): Question[] {
 export function scoreQuestion(
   question: Question,
   userAnswers: UserAnswer[],
-  points: number
+  points: number,
 ): number {
   const chain = getChain(question);
   const share = points / chain.length;
@@ -84,7 +79,7 @@ export interface ExamPartResult {
 
 export function computeExamResult(
   questions: Question[],
-  userAnswers: UserAnswer[]
+  userAnswers: UserAnswer[],
 ) {
   const parts: ExamPartResult[] = EXAM_PARTS.flatMap((part) => {
     const partQuestions = getPartQuestions(questions, part);
@@ -92,7 +87,7 @@ export function computeExamResult(
     const score = partQuestions.reduce(
       (total, question) =>
         total + scoreQuestion(question, userAnswers, part.questionPoints),
-      0
+      0,
     );
     return [{ part, score, maxScore: getPartMaxScore(part) }];
   });

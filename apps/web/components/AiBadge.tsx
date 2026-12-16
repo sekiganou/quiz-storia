@@ -1,5 +1,5 @@
 import { IconSparkles } from "@tabler/icons-react";
-import { Badge } from "@workspace/ui/components/badge"
+import { Badge } from "@workspace/ui/components/badge";
 
 export default function AiBadge() {
   return (

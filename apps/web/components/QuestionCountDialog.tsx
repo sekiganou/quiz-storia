@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Question } from "@/app/actions/questions";
+import type { Question } from "@/lib/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
@@ -30,7 +30,7 @@ import {
   RadioGroupItem,
 } from "@workspace/ui/components/radio-group";
 
-import { filterQuestions } from "@/lib/filterQuestions";
+import { filterQuestions } from "@/lib/quiz";
 import { AiQuestionsSwitch } from "./AiQuestionsSwitch";
 
 const DEFAULT_COUNT = 10;
@@ -97,7 +97,7 @@ export function QuestionCountDialog({
   const onSubmit = (data: z.infer<typeof FormSchema>) => {
     onConfirm(
       filterQuestions(questions, data.includeAi),
-      data.mode === "all" ? undefined : Number(data.count)
+      data.mode === "all" ? undefined : Number(data.count),
     );
   };
 

@@ -1,4 +1,4 @@
-import { Question } from "@/app/actions/questions";
+import type { Question } from "@/lib/types";
 import { getClozeSolution, splitClozeContent } from "@/lib/cloze";
 import {
   Select,
@@ -38,7 +38,7 @@ export default function ClozeText({
         const correctId = solution[blankIndex];
         const isCorrect = selectedId === correctId;
         const correctText = question.answers.find(
-          (answer) => answer.id === correctId
+          (answer) => answer.id === correctId,
         )?.answerText;
         return (
           <span

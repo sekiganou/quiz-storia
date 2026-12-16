@@ -1,15 +1,6 @@
 "use client";
 
-import Quiz from "@/components/Quiz";
-import Stats from "@/components/Stats";
-import { Button } from "@workspace/ui/components/button";
 import { useEffect, useState } from "react";
-import { statsByTopicStorage } from "./actions/stats";
-import { ChooseTopics } from "@/components/ChooseTopics";
-import { QuestionCountDialog } from "@/components/QuestionCountDialog";
-import { ExamDialog } from "@/components/ExamDialog";
-import ExamQuiz from "@/components/ExamQuiz";
-import { buildExam, ExamPartId } from "@/lib/exam";
 import {
   IconArrowsShuffle,
   IconChartDots2,
@@ -18,7 +9,7 @@ import {
   IconTrashFilled,
   IconX,
 } from "@tabler/icons-react";
-import { Question } from "./actions/questions";
+import { Button } from "@workspace/ui/components/button";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,84 +21,54 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@workspace/ui/components/alert-dialog";
+import type { Question } from "@/lib/types";
+import { statsStorage } from "@/lib/stats";
+import { buildExam, ExamPartId } from "@/lib/exam";
+import Quiz from "@/components/Quiz";
+import Stats from "@/components/Stats";
+import ExamQuiz from "@/components/ExamQuiz";
+import { ChooseTopics } from "@/components/ChooseTopics";
+import { QuestionCountDialog } from "@/components/QuestionCountDialog";
+import { ExamDialog } from "@/components/ExamDialog";
+
+// What is shown under the buttons. Quizzes lock the buttons until closed.
+type View =
+  | { kind: "none" }
+  | { kind: "stats" }
+  | { kind: "topics" }
+  | { kind: "random"; questions: Question[]; count?: number }
+  | { kind: "exam"; questions: Question[] };
 
 export default function Page() {
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [openRandomQuiz, setOpenRandomQuiz] = useState(false);
-  const [openExam, setOpenExam] = useState(false);
+  const [view, setView] = useState<View>({ kind: "none" });
+  const [openRandomDialog, setOpenRandomDialog] = useState(false);
   const [openExamDialog, setOpenExamDialog] = useState(false);
-  const [examQuestions, setExamQuestions] = useState<Question[]>([]);
-  const [openStats, setOpenStats] = useState(false);
-  const [openChooseTopicQuiz, setOpenChooseTopicQuiz] = useState(false);
-  const [locked, setLocked] = useState(false);
-  const [openRandomCountDialog, setOpenRandomCountDialog] = useState(false);
-  const [randomQuizCount, setRandomQuizCount] = useState<number>();
-  const [randomQuizQuestions, setRandomQuizQuestions] = useState<Question[]>(
-    []
-  );
-
-  const handleResetStats = () => {
-    statsByTopicStorage.clear();
-    setOpenStats(false);
-  };
-
-  const handleOpenChooseTopicQuiz = () => {
-    setOpenChooseTopicQuiz(true);
-    setOpenRandomQuiz(false);
-    setOpenExam(false);
-    setOpenStats(false);
-    setLocked(true);
-  };
-
-  const handleOpenRandomQuiz = (quizQuestions: Question[], count?: number) => {
-    setRandomQuizQuestions(quizQuestions);
-    setRandomQuizCount(count);
-    setOpenRandomCountDialog(false);
-    setOpenRandomQuiz(true);
-    setOpenStats(false);
-    setOpenChooseTopicQuiz(false);
-    setLocked(true);
-  };
-
-  const handleOpenStats = () => {
-    setOpenStats(true);
-    setOpenExam(false);
-    setOpenRandomQuiz(false);
-    setOpenChooseTopicQuiz(false);
-    setLocked(false);
-  };
-
-  const handleOpenExam = (
-    availableQuestions: Question[],
-    parts: ExamPartId[]
-  ) => {
-    setExamQuestions(buildExam(availableQuestions, parts));
-    setOpenExamDialog(false);
-    setOpenExam(true);
-    setOpenStats(false);
-    setOpenRandomQuiz(false);
-    setOpenChooseTopicQuiz(false);
-    setLocked(true);
-  };
-
-  const handleResetQuestions = () => {
-    setOpenRandomQuiz(false);
-    setOpenExam(false);
-    setOpenStats(false);
-    setOpenChooseTopicQuiz(false);
-    setLocked(false);
-    setQuestions([]);
-  };
+  const locked = view.kind !== "none" && view.kind !== "stats";
 
   useEffect(() => {
-    async function fetchQuestions() {
-      const res = await fetch("/api/questions");
-      const questions = (await res.json()) as Question[];
-      setQuestions(questions);
-    }
+    fetch("/api/questions")
+      .then((res) => res.json() as Promise<Question[]>)
+      .then(setQuestions);
+  }, []);
 
-    fetchQuestions();
-  }, [locked]);
+  const closeView = () => setView({ kind: "none" });
+
+  const handleResetStats = () => {
+    statsStorage.clear();
+    closeView();
+  };
+
+  const handleStartRandom = (quizQuestions: Question[], count?: number) => {
+    setOpenRandomDialog(false);
+    setView({ kind: "random", questions: quizQuestions, count });
+  };
+
+  const handleStartExam = (available: Question[], parts: ExamPartId[]) => {
+    setOpenExamDialog(false);
+    setView({ kind: "exam", questions: buildExam(available, parts) });
+  };
+
   return (
     <>
       <header className="flex items-center justify-between p-4 border-b gap-2">
@@ -116,7 +77,7 @@ export default function Page() {
           <h1 className="text-2xl font-bold">Quiz Storia</h1>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={handleOpenStats}>
+          <Button variant="outline" onClick={() => setView({ kind: "stats" })}>
             <IconChartDots2 />
             <span className="hidden sm:inline">Statistiche</span>
           </Button>
@@ -150,17 +111,15 @@ export default function Page() {
       </header>
       <main className="flex flex-col items-center w-full mt-8">
         <p className="mb-6 text-lg text-center max-w-xl">
-          Metti alla prova le tue conoscenze con tutte le domande reali d'esame!
+          Metti alla prova le tue conoscenze con tutte le domande reali
+          d&apos;esame!
         </p>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <Button
-            onClick={() => setOpenRandomCountDialog(true)}
-            disabled={locked}
-          >
+          <Button onClick={() => setOpenRandomDialog(true)} disabled={locked}>
             <IconArrowsShuffle />
             Domande Casuali
           </Button>
-          <Button disabled={locked} onClick={handleOpenChooseTopicQuiz}>
+          <Button onClick={() => setView({ kind: "topics" })} disabled={locked}>
             <IconList />
             Scegli Argomento
           </Button>
@@ -170,59 +129,48 @@ export default function Page() {
           </Button>
         </div>
         <QuestionCountDialog
-          open={openRandomCountDialog}
-          onOpenChange={setOpenRandomCountDialog}
+          open={openRandomDialog}
+          onOpenChange={setOpenRandomDialog}
           questions={questions}
-          onConfirm={handleOpenRandomQuiz}
+          onConfirm={handleStartRandom}
         />
         <ExamDialog
           open={openExamDialog}
           onOpenChange={setOpenExamDialog}
           questions={questions}
-          onConfirm={handleOpenExam}
+          onConfirm={handleStartExam}
         />
         <div className="mt-6 w-full max-w-2xl px-2 sm:px-0">
-          {openRandomQuiz && (
+          {view.kind === "random" && (
             <Quiz
-              questions={randomQuizQuestions}
-              quizQuestions={randomQuizCount}
-              handleReset={handleResetQuestions}
+              questions={view.questions}
+              quizQuestions={view.count}
+              handleReset={closeView}
             />
           )}
-          {openExam && (
-            <ExamQuiz
-              questions={examQuestions}
-              handleReset={handleResetQuestions}
-            />
+          {view.kind === "exam" && (
+            <ExamQuiz questions={view.questions} handleReset={closeView} />
           )}
-          {openChooseTopicQuiz && (
-            <ChooseTopics
-              questions={questions}
-              handleReset={handleResetQuestions}
-            />
+          {view.kind === "topics" && (
+            <ChooseTopics questions={questions} handleReset={closeView} />
           )}
-          {openStats && (
-            <Stats
-              questions={questions}
-              handleClose={() => setOpenStats(false)}
-            />
+          {view.kind === "stats" && (
+            <Stats questions={questions} handleClose={closeView} />
           )}
         </div>
         <footer className="my-8 w-full flex flex-col items-center gap-2 text-sm text-gray-500">
-          <div className="flex items-center gap-2">
-            <span>
-              <span className="font-semibold text-gray-700">Quiz Storia</span>{" "}
-              &mdash; Made by{" "}
-              <a
-                href="https://github.com/sekiganou"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white"
-              >
-                sekiganou
-              </a>
-            </span>
-          </div>
+          <span>
+            <span className="font-semibold text-gray-700">Quiz Storia</span>{" "}
+            &mdash; Made by{" "}
+            <a
+              href="https://github.com/sekiganou"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-white"
+            >
+              sekiganou
+            </a>
+          </span>
         </footer>
       </main>
     </>

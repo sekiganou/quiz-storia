@@ -1,12 +1,11 @@
 "use client";
 
-import { Question } from "@/app/actions/questions";
-import { useEffect, useState } from "react";
-import Quiz from "./Quiz";
-import { Button } from "@workspace/ui/components/button";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { IconCheck, IconPlayerPlayFilled, IconX } from "@tabler/icons-react";
+import { Button } from "@workspace/ui/components/button";
 import {
   Form,
   FormControl,
@@ -16,9 +15,41 @@ import {
   FormMessage,
 } from "@workspace/ui/components/form";
 import { Checkbox } from "@workspace/ui/components/checkbox";
-import { IconCheck, IconPlayerPlayFilled, IconX } from "@tabler/icons-react";
-import { statsByTopicStorage } from "@/app/actions/stats";
+import type { Question } from "@/lib/types";
+import { formatCount, TopicStats } from "@/lib/stats";
+import { useTopicStats } from "@/hooks/useTopicStats";
 import { QuestionCountDialog } from "./QuestionCountDialog";
+import Quiz from "./Quiz";
+
+const FormSchema = z.object({
+  topics: z.array(z.string()).min(1, {
+    message: "Seleziona almeno un argomento.",
+  }),
+});
+
+type FormValues = z.infer<typeof FormSchema>;
+
+function TopicCounters({ stat }: { stat?: TopicStats }) {
+  const cell = "w-4 flex justify-center text-gray-500";
+  return (
+    <>
+      <span className={cell}>
+        <IconCheck size={16} />
+      </span>
+      <span className={cell}>
+        {stat ? formatCount(stat, stat.totalCorrectAnswers) : "-"}
+      </span>
+      <span className={cell}>
+        <IconX size={16} />
+      </span>
+      <span className={cell}>
+        {stat
+          ? formatCount(stat, stat.totalAnswers - stat.totalCorrectAnswers)
+          : "-"}
+      </span>
+    </>
+  );
+}
 
 export const ChooseTopics = ({
   questions,
@@ -27,201 +58,126 @@ export const ChooseTopics = ({
   questions: Question[];
   handleReset: () => void;
 }) => {
-  const [stats, setStats] = useState(statsByTopicStorage.array());
-  const topics = questions.map((q) => q.topic);
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-  const [openChooseTopics, setOpenChooseTopics] = useState(true);
-  const [openQuiz, setOpenQuiz] = useState(false);
-  const [openCountDialog, setOpenCountDialog] = useState(false);
-  const [quizCount, setQuizCount] = useState<number>();
-  const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
-  const selectedQuestions = questions.filter((q) =>
-    selectedTopics.includes(q.topic)
+  const stats = useTopicStats(questions);
+  const topics = [...new Set(questions.map((q) => q.topic))].sort((a, b) =>
+    a.localeCompare(b),
   );
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const [openCountDialog, setOpenCountDialog] = useState(false);
+  const [quiz, setQuiz] = useState<{ questions: Question[]; count?: number }>();
 
-  const FormSchema = z.object({
-    topics: z
-      .array(z.string())
-      .refine((value) => value.some((topic) => topic), {
-        message: "Seleziona almeno un argomento.",
-      }),
+  const form = useForm<FormValues>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: { topics },
   });
 
-  const onSubmit = (data: z.infer<typeof FormSchema>) => {
+  const onSubmit = (data: FormValues) => {
     setSelectedTopics(data.topics);
     setOpenCountDialog(true);
   };
 
-  const handleStartQuiz = (filteredQuestions: Question[], count?: number) => {
-    setQuizQuestions(filteredQuestions);
-    setQuizCount(count);
+  const handleStartQuiz = (quizQuestions: Question[], count?: number) => {
     setOpenCountDialog(false);
-    setOpenChooseTopics(false);
-    setOpenQuiz(true);
+    setQuiz({ questions: quizQuestions, count });
   };
 
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: {
-      topics: topics,
-    },
-  });
-
-  useEffect(() => {
-    questions.forEach((question) => {
-      if (!statsByTopicStorage.has(question.topic)) {
-        const stat = {
-          topic: question.topic,
-          totalCorrectAnswers: 0,
-          totalAnswers: 0,
-        };
-        statsByTopicStorage.add(stat);
-        setStats((prev) => [...prev, stat]);
-      }
-    });
-  }, [questions]);
+  if (quiz) {
+    return (
+      <Quiz
+        questions={quiz.questions}
+        quizQuestions={quiz.count}
+        handleReset={handleReset}
+      />
+    );
+  }
 
   return (
     <div>
-      {openChooseTopics && (
-        <>
-          <h2 className="text-xl font-semibold mb-4">
-            Scegli gli argomenti del quiz
-          </h2>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
-              <FormField
-                control={form.control}
-                name="topics"
-                render={({ field }) => {
-                  const allSelected = topics.every((topic) =>
-                    field.value?.includes(topic)
-                  );
-                  const isIndeterminate =
-                    field.value?.length > 0 && !allSelected;
+      <h2 className="text-xl font-semibold mb-4">
+        Scegli gli argomenti del quiz
+      </h2>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FormField
+            control={form.control}
+            name="topics"
+            render={({ field }) => {
+              const selected = field.value ?? [];
+              const allSelected = topics.every((t) => selected.includes(t));
+              const toggle = (topic: string, checked: boolean) =>
+                field.onChange(
+                  checked
+                    ? [...selected, topic]
+                    : selected.filter((value) => value !== topic),
+                );
 
-                  const handleSelectAll = (checked: boolean) => {
-                    if (checked) {
-                      field.onChange(topics);
-                    } else {
-                      field.onChange([]);
-                    }
-                  };
-
-                  return (
-                    <FormItem>
-                      <FormItem className="flex flex-row items-center gap-2">
-                        <FormControl>
-                          <Checkbox
-                            className="ml-4"
-                            checked={allSelected}
-                            onCheckedChange={handleSelectAll}
-                            ref={(el) => {
-                              if (el && "indeterminate" in el) {
-                                (el as unknown as HTMLInputElement).indeterminate =
-                                  isIndeterminate;
-                              }
-                            }}
-                          />
-                        </FormControl>
-                        <FormLabel className="text-sm font-semibold">
-                          Seleziona tutti
-                        </FormLabel>
-                      </FormItem>
-                      {stats &&
-                        stats.map((stat, index) => (
-                          <FormField
-                            key={index}
-                            name="topics"
-                            control={form.control}
-                            render={({ field }) => {
-                              return (
-                                <FormItem
-                                  key={index}
-                                  className="flex flex-row items-center gap-2"
-                                >
-                                  <FormControl>
-                                    <Checkbox
-                                      className="ml-4"
-                                      checked={field.value?.includes(
-                                        stat.topic
-                                      )}
-                                      onCheckedChange={(checked: boolean) => {
-                                        return checked
-                                          ? field.onChange([
-                                            ...field.value,
-                                            stat.topic,
-                                          ])
-                                          : field.onChange(
-                                            field.value?.filter(
-                                              (value) => value !== stat.topic
-                                            )
-                                          );
-                                      }}
-                                    />
-                                  </FormControl>
-                                  <FormLabel className="text-sm font-normal flex items-center gap-2 w-full mr-2">
-                                    <span className="flex-1">{stat.topic}</span>
-                                    <span className="w-4 flex justify-center text-gray-500">
-                                      <IconCheck size={16} />
-                                    </span>
-                                    <span className="w-4 flex justify-center text-gray-500">
-                                      {stat.totalAnswers > 0
-                                        ? stat.totalCorrectAnswers
-                                        : "-"}
-                                    </span>
-                                    <span className="w-4 flex justify-center text-gray-500">
-                                      <IconX size={16} />
-                                    </span>
-                                    <span className="w-4 flex justify-center text-gray-500">
-                                      {stat.totalAnswers > 0
-                                        ? stat.totalAnswers -
-                                        stat.totalCorrectAnswers
-                                        : "-"}
-                                    </span>
-                                  </FormLabel>
-                                </FormItem>
-                              );
-                            }}
-                          />
-                        ))}
-                      <FormMessage />
+              return (
+                <FormItem>
+                  <FormItem className="flex flex-row items-center gap-2">
+                    <FormControl>
+                      <Checkbox
+                        className="ml-4"
+                        checked={allSelected}
+                        onCheckedChange={(checked) =>
+                          field.onChange(checked === true ? topics : [])
+                        }
+                      />
+                    </FormControl>
+                    <FormLabel className="text-sm font-semibold">
+                      Seleziona tutti
+                    </FormLabel>
+                  </FormItem>
+                  {topics.map((topic) => (
+                    <FormItem
+                      key={topic}
+                      className="flex flex-row items-center gap-2"
+                    >
+                      <FormControl>
+                        <Checkbox
+                          className="ml-4"
+                          checked={selected.includes(topic)}
+                          onCheckedChange={(checked) =>
+                            toggle(topic, checked === true)
+                          }
+                        />
+                      </FormControl>
+                      <FormLabel className="text-sm font-normal flex items-center gap-2 w-full mr-2">
+                        <span className="flex-1">{topic}</span>
+                        <TopicCounters
+                          stat={stats.find((stat) => stat.topic === topic)}
+                        />
+                      </FormLabel>
                     </FormItem>
-                  );
-                }}
-              />
-              <hr className="my-4" />
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
-                <Button type="submit" className="w-full sm:w-auto">
-                  <IconPlayerPlayFilled />
-                  Inizia il quiz
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={handleReset}
-                  className="w-full sm:w-auto"
-                >
-                  <IconX />
-                  Chiudi
-                </Button>
-              </div>
-            </form>
-          </Form>
-        </>
-      )}
+                  ))}
+                  <FormMessage />
+                </FormItem>
+              );
+            }}
+          />
+          <hr className="my-4" />
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
+            <Button type="submit" className="w-full sm:w-auto">
+              <IconPlayerPlayFilled />
+              Inizia il quiz
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleReset}
+              className="w-full sm:w-auto"
+            >
+              <IconX />
+              Chiudi
+            </Button>
+          </div>
+        </form>
+      </Form>
       <QuestionCountDialog
         open={openCountDialog}
         onOpenChange={setOpenCountDialog}
-        questions={selectedQuestions}
+        questions={questions.filter((q) => selectedTopics.includes(q.topic))}
         onConfirm={handleStartQuiz}
       />
-      {openQuiz && (
-        <Quiz
-          questions={quizQuestions}
-          quizQuestions={quizCount}
-          handleReset={handleReset}
-        />
-      )}
     </div>
   );
 };

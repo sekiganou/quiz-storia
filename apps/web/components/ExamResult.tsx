@@ -1,4 +1,5 @@
-import { Question, UserAnswer } from "@/app/actions/questions";
+import type { Question, UserAnswer } from "@/lib/types";
+import { isAnswered } from "@/lib/quiz";
 import {
   Card,
   CardContent,
@@ -25,9 +26,7 @@ export default function ExamResult({
 }) {
   const { parts, finalScore } = computeExamResult(questions, userAnswers);
   const correct = userAnswers.filter((answer) => answer.isCorrect).length;
-  const unanswered = userAnswers.filter(
-    (answer) => !answer.answerIds.some((id) => id !== undefined)
-  ).length;
+  const unanswered = userAnswers.filter((answer) => !isAnswered(answer)).length;
   const wrong = userAnswers.length - correct - unanswered;
   const maxScore = parts[0]?.maxScore ?? 0;
 
@@ -68,13 +67,16 @@ export default function ExamResult({
         <Separator />
         <div className="flex items-center justify-between">
           <span className="text-lg font-semibold">
-            Voto finale{parts.length === 1 ? ` (${parts[0]!.part.label.toLowerCase()})` : ""}
+            Voto finale
+            {parts.length === 1
+              ? ` (${parts[0]!.part.label.toLowerCase()})`
+              : ""}
           </span>
           <div className="flex flex-col items-end">
             <span
               className={cn(
                 "text-2xl font-bold",
-                roundGrade(finalScore) < 18 && "text-red-600"
+                roundGrade(finalScore) < 18 && "text-red-600",
               )}
             >
               {getGradeLabel(finalScore)}
