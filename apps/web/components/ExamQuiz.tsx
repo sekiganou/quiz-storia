@@ -99,6 +99,8 @@ export default function ExamQuiz({
           questions={examQuestions}
           userAnswers={userAnswers}
           handleReset={handleReset}
+          showUnanswered
+          defaultOpen={false}
         />
       </div>
     );

@@ -129,3 +129,17 @@ export function buildRequiredSchema(
   });
   return z.object(shape);
 }
+
+export type QuestionStatus = "correct" | "wrong" | "unanswered";
+
+/** Outcome of a question with its follow-ups: right only if all are right. */
+export function getQuestionStatus(
+  question: Question,
+  userAnswers: UserAnswer[],
+): QuestionStatus {
+  const answers = getChain(question).map((node) =>
+    userAnswers.find((a) => a.questionId === node.id),
+  );
+  if (!answers.some((a) => a && isAnswered(a))) return "unanswered";
+  return answers.every((a) => a?.isCorrect) ? "correct" : "wrong";
+}
