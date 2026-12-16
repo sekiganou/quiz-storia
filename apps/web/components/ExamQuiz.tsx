@@ -30,7 +30,7 @@ import ReviewQuiz from "./ReviewQuiz";
 import ExamResult from "./ExamResult";
 import ExamNavigator from "./ExamNavigator";
 import ExamSubmitDialog from "./ExamSubmitDialog";
-import AiBadge from "./AiBadge";
+import QuestionHeading from "./QuestionHeading";
 
 /**
  * Simulazione d'esame: si può navigare liberamente tra le domande, lasciarle
@@ -123,12 +123,12 @@ export default function ExamQuiz({
         onSelect={goTo}
       />
 
-      <h3 className="text-md font-medium mb-4">
-        Domanda {currentIndex + 1} di {total}
-        {currentPart && ` (${currentPart.label.toLowerCase()})`} -{" "}
-        {currentQuestion.topic}
-        {currentQuestion.aiGenerated && <AiBadge />}
-      </h3>
+      <QuestionHeading
+        question={currentQuestion}
+        index={currentIndex}
+        total={total}
+        detail={currentPart?.label.toLowerCase()}
+      />
 
       <Form {...form}>
         <form onSubmit={(event) => event.preventDefault()}>

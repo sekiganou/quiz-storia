@@ -19,7 +19,7 @@ import { statsStorage } from "@/lib/stats";
 import { scrollToTop } from "@/lib/scrollToTop";
 import QuestionFields from "./QuestionFields";
 import ReviewQuiz from "./ReviewQuiz";
-import AiBadge from "./AiBadge";
+import QuestionHeading from "./QuestionHeading";
 import ScoreCounters from "./ScoreCounters";
 
 /** Quiz one question at a time, with the solution shown after each answer. */
@@ -104,10 +104,11 @@ export default function Quiz({
           wrong={userAnswers.length - correctCount}
         />
       </div>
-      <h3 className="text-md font-medium mb-4">
-        Domanda {currentIndex + 1} di {total} - {currentQuestion.topic}
-        {currentQuestion.aiGenerated && <AiBadge />}
-      </h3>
+      <QuestionHeading
+        question={currentQuestion}
+        index={currentIndex}
+        total={total}
+      />
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>

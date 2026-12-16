@@ -11,7 +11,7 @@ import type { Question, UserAnswer } from "@/lib/types";
 import { getChain, isAnswered } from "@/lib/quiz";
 import { scrollToTop } from "@/lib/scrollToTop";
 import ClozeText from "./ClozeText";
-import AiBadge from "./AiBadge";
+import QuestionHeading from "./QuestionHeading";
 import AnswerMark from "./AnswerMark";
 import QuestionImage from "./QuestionImage";
 import ScoreCounters from "./ScoreCounters";
@@ -101,10 +101,11 @@ export default function ReviewQuiz({
       <hr className="my-4 ml-4 mr-4" />
       {questions.map((question, index) => (
         <div key={question.id} className="mb-2">
-          <h3 className="text-md font-medium mb-4">
-            Domanda {index + 1} di {questions.length} - {question.topic}
-            {question.aiGenerated && <AiBadge />}
-          </h3>
+          <QuestionHeading
+            question={question}
+            index={index}
+            total={questions.length}
+          />
           <Card className="mb-4">
             {getChain(question).map((node) => (
               <ReviewAnswers
