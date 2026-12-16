@@ -219,7 +219,7 @@ F: per tutti i suoi modelli di computer ha sempre usato un sistema operativo Uni
 T: usava come sistema operativo dei suoi primi modelli di computer un semplice DOS, e trasse ispirazione per l’idea di un sistema operativo con interfaccia grafica dai progetti della Xerox
 F: Negli anni ’80 ha sempre avuto la fetta principale del mercato nel campo dei personal computer, grazie alle tastierine azionate meccanicamente che riducevano gli errori di digitazione
 
-C: Il primo linguaggio fondamentale nella storia dell'informatica è sicuramente (1) __________, ed era un linguaggio di programmazione (2) __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: (3) __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito (4) __________.
+C: Il primo linguaggio fondamentale Nella storia dell'informatica è sicuramente (1) __________, ed era un linguaggio di programmazione (2) __________. Negli anni '60 rimase il linguaggio più usato per sviluppare applicazioni, anche se per la descrizione formale degli algoritmi ne veniva preferito un altro: (3) __________. Inoltre, per lo sviluppo di applicazioni commerciali e amministrative gli veniva preferito (4) __________.
 N: pt1 - Storia dei linguaggi di programmazione
 1: il Fortran
 2: non strutturato
@@ -307,7 +307,7 @@ F: l’assenza di puntatori, pur rimanendo però più efficiente nell’esecuzio
 F: il passaggio di parametri attraverso l’uso del call by value, del call by name e del call by reference
 F: la facile adattabilità a piattaforme diverse attraverso un interprete bytecode
 
-Q: Lungo la pt1 - Storia dei linguaggi di programmazione, alcuni linguaggi sono stati capaci più di altri di diffondersi in modo capillare in diversi ambiti, anche non strettamente informatici: lavorativi, didattici, o per uso personale. Essi sono:
+Q: Lungo la storia dei linguaggi di programmazione, alcuni linguaggi sono stati capaci più di altri di diffondersi in modo capillare in diversi ambiti, anche non strettamente informatici: lavorativi, didattici, o per uso personale. Essi sono:
 N: pt1 - Storia dei linguaggi di programmazione
 F: il Simula 67, prima applicazione per la simulazione di processi e per modellare la concorrenza in ambiti non informatici; e lo Smalltalk, portato da Alan Kay addirittura come interfaccia del Dynabook, il precursore dei moderni tablet PC
 F: il LISP, pensato apposta per applicazioni non informatiche: la manipolazione di espressioni simboliche e stringhe, e per decenni il linguaggio di riferimento nel campo dell’intelligenza artificiale; e il Prolog, che per la prima volta introdusse i vincoli di tipo logico, rendendosi ideale per applicazioni didattiche nei suoi aspetti descrittivi e scientifici
@@ -410,7 +410,7 @@ F: le interfacce grafiche furono utilizzate per la prima volta dalla Apple nel s
 T: le interfacce grafiche hanno costituito un miglioramento fondamentale in tutti i sistemi operativi in cui sono state implementate per la prima volta, dal sistema Alto al Macintosh 128k a Windows95
 F: le interfacce grafiche furono introdotte per la prima volta in un sistema operativo della Microsoft con il sistema Windows 95, che ebbe un enorme successo commerciale grazie al fatto che fu scelto dalla IBM per entrare nel mercato dei personal computer
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: il Linux è ormai diventato un sistema operativo commerciale e costoso, le cui principali varianti sono Ubuntu, Fedora e RedHat
 F: il Linux fu concepito da Linus Torvalds come evoluzione del MINIX, e implementato da Richard Stallman e la supervisione di Andrew Tanenbaum
@@ -429,14 +429,14 @@ O: illimitata
 O: MIPS
 O: complesse
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 T: i sistemi timesharing sono stati ideati da John McCarthy tra la fine degli anni '50 e l'inizio degli anni '60
 F: Edger Dijkstra sviluppò il concetto di sistema multiprogrammato quasi contemporaneamente a quello di sistema timesharing
 F: Linus Torvalds si dedicò allo sviluppo del Linux con l'obiettivo di scavalcare il monopolio ormai instaurato dai sistemi Unix
 F: Gary Kildall collaborò allo sviluppo dell'MS-DOS grazie al contratto firmato con la IBM, che voleva usarlo nei suoi PC
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: L'esperienza sviluppata con sistemi come Unix, Multics o OS/360 ha permesso di capire che la funzione fondamentale che doveva svolgere un sistema operativo per personal computer era quella di implementare un file system grafico sull'hard disk di cui erano dotati
 F: L'esperienza sviluppata con sistemi come Unix, Multics o OS/360 ha permesso di capire come il timesharing, o anche solo il multitasking, potessero essere implementati nei sistemi operativi dei primi personal computer, che incominciavano a venire prodotti a partire dagli anni '70
@@ -450,14 +450,14 @@ F: ha dato il nome ad un modello architetturale in cui era possibile pilotare il
 T: ha dato il nome ad un modello architetturale per computer in cui dati e programmi condividono la memoria principale del computer
 F: ha dato il nome ad un modello architetturale ormai soppiantato dalle più moderne architetture basate su un instruction set fatto di istruzioni semplici e a lunghezza regolare
 
-Q: Nella Storia dei linguaggi di programmazione:
+Q: Nella storia dei linguaggi di programmazione:
 N: pt1 - Storia dei linguaggi di programmazione
 F: Il Prolog fu alla base di un programma di ricerca giapponese per costruire supercomputer pesantemente basati sul parallelismo, intrinseco nel Prolog stesso, attraverso l’uso di processori RISC multi-core
 F: Il Prolog fu alla base di un costoso progetto di ricerca lanciato dal governo giapponese, che però si rivelò un fallimento a causa dell’avvento del nuovo modello architetturale CISC, molto più adatto alla diffusione delle applicazioni
 T: Il Prolog fu alla base di un progetto che aveva come obiettivo lo sviluppo di supercomputer che dovevano usarlo come linguaggio per eseguire calcoli e deduzioni logiche sfruttandone pesantemente il parallelismo intrinseco
 F: Il Prolog fu sviluppato all’interno del progetto “5th Generation Computer Systems” finanziato dal governo giapponese per sviluppare supercomputer pesantemente orientati al parallelismo e all’inferenza logica
 
-Q: Nella Storia dei linguaggi di programmazione:
+Q: Nella storia dei linguaggi di programmazione:
 N: pt1 - Storia dei linguaggi di programmazione
 T: Il BASIC fu pensato per studenti non informatici e fu fondamentale per la diffusione di una cultura informatica tra il grande pubblico
 F: Il COBOL, pur pensato esplicitamente per applicazioni commerciali e rivolto a utenti che non erano programmatori esperti, per un periodo fu il linguaggio più diffuso
@@ -506,14 +506,14 @@ F: Java, seguito da Object-C e Alan Kay.
 F: Smalltalk, seguito da Simula67, che fu progettato da Alan Kay. Il linguaggio Object Oriented più usato è C++.
 F: il linguaggio C, seguito da Alan Kay e Simula67. Il linguaggio più moderno è Smalltalk.
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: il MULTICS permise per la prima volta di implementare il concetto di file system in senso moderno
 F: il MULTICS fu sviluppato in un linguaggio ad alto livello, il C, che fu la causa principale della sua inefficienza
 T: il MULTICS fu sviluppato, sotto la guida di Robert Fano, a partire dall’esperienza del CTSS
 F: il MULTICS fu negli anni ’80 il più diffuso sistema operativo insieme all’OS/360, e il suo uso cominciò a declinare solo con la comparsa dello UNIX
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: il multitasking rese i nastri magnetici molto più veloci, tanto da poter competere con i dispositivi di memorizzazione ad accesso diretto
 F: il multitasking fu la grande innovazione proposta per la prima volta da Fernando Corbató e implementata nel CTSS
@@ -555,7 +555,7 @@ F: viene ormai usato in modo esteso al posto del C anche per scrivere software d
 T: è estremamente portabile grazie alla Java Virtual Machine, che interpreta il codice intermedio in cui viene tradotto un programma Java
 F: è stato il linguaggio i cui nascita ha ispirato Tim Berners Lee a sviluppare il World Wide Web, all’inizio degli anni ’90
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: l’idea alla base dei sistemi batch era di ricorrere ad un programma speciale che amministrava la vita degli altri programmi, in particolare sovrapponendo le operazioni di input/output dei programmi in modo da risparmiare tempo: mentre un programma stampa i suoi risultati un altro programma viene letto per poter essere eseguito
 F: l’idea alla base dei sistemi batch era di usare una sorta di supervisor che fosse in grado di accorgersi quando il programma in esecuzione doveva compiere una operazione di I/O in modo da togliergli temporaneamente la CPU per darla ad un altro programma pronto per iniziare o proseguire la propria computazione
@@ -583,7 +583,7 @@ F: era molto popolare negli anni '80, ma dovette poi cedere il passo a linguaggi
 F: non era certo apprezzato per la sua scarsa portabilità su piattaforme diverse, ma molto per la sua efficienza
 T: introdusse tra le altre cose l’idea di un codice oggetto virtuale che favoriva l’uso del linguaggio su piattaforme diverse
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 T: nel constesto del progetto MULTICS emerse il concetto di File System in senso moderno, anche se non fu implementato in quel sistema operativo
 F: il MULTICS si può a ragione considerare il predecessore dello Unix, al quale ispirò molte delle caratteristiche fondamentali
@@ -622,7 +622,7 @@ O: Lisa
 O: 5150
 O: Apple II
 
-Q: Nella Storia dei linguaggi di programmazione:
+Q: Nella storia dei linguaggi di programmazione:
 N: pt1 - Storia dei linguaggi di programmazione
 F: Il Fortran non era strutturato ed efficiente, e in più non aveva un sistema di tipi. L'Algol, per quanto efficiente e portabile, portava a scrivere programmi di difficile comprensione
 F: lo Smalltalk cercò di migliorare i difetti del BASIC ma alla fine aveva un sistema di tipi troppo rigido e inadatto per semplici applicazioni. Il Simula 67 riformulò l'Algol sulla base del paradigma Object Oriented, col risultato di essere difficile da usare per scrivere semplici programmi
@@ -690,14 +690,14 @@ T: in nessun modo, perché i primi personal computer erano macchine semplicissim
 F: permisero di capire che la funzione fondamentale che doveva svolgere un sistema operativo per personal computer era quella di implementare un file system gerarchico sull'hard disk di cui erano dotati. (DOS significa infatti "Disk Operating System")
 F: l'esperienza con i sistemi timesharing permise di implementare i servizi che fornivano anche sui personal computer che incominciavano a venire prodotti negli anni '70
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 T: il concetto di "multitasking" fu formulato già negli anni ’50 come tecnica per limitare (e se possibile evitare) le attese dovute all'uso delle periferiche di input/output
 F: l'implementazione del multitasking permise di usare i nastri magnetici come dispositivi di I/O ad accesso diretto, benché più lenti degli hard disk
 F: il multitasking incominciò ad essere implementato quando i progettisti dell'hardware furono in grado di inserire un timer hardware nei processori
 F: il multitasking fu probabilmente la più importante idea originale introdotta dai sistemi operativi OS/360 della IBM
 
-Q: Nella Storia dei linguaggi di programmazione:
+Q: Nella storia dei linguaggi di programmazione:
 N: pt1 - Storia dei linguaggi di programmazione
 F: lo Smalltalk fu pensato da Alan Kay come interfaccia del Dynabook, il precursore dei moderni tablet PC. il Simula 67 era pensato esplicitamente la concorrenza, e quindi non permetteva di implementare qualsiasi tipo di algoritmo
 T: Il BASIC fu pensato per studenti non informatici e fu fondamentale per la diffusione di una cultura informatica tra il grande pubblico. Il COBOL, fu pensato esplicitamente per applicazioni commerciali e rivolto a utenti che non erano programmatori esperti, e per un periodo fu il linguaggio più diffuso
@@ -711,14 +711,14 @@ F: fu progettato e costruito copiando ed estendendo il progetto dell'SSEM
 T: è il computer a partire dal cui progetto furono sviluppati l'SSEM e il Whirlwind
 F: è il computer da cui è nata l'espressione "architettura Harvard"
 
-Q: Un importante evento nella storia dell'Informatica nel XIX secolo fu:
+Q: Un importante evento Nella storia dell'Informatica nel XIX secolo fu:
 N: pt1 - Storia dei sistemi di calcolo
 T: l'elaborazione automatica di dati che fino al quel momento erano stati gestiti manualmente, grazie al sistema di tabulazione di Herman Hollerit
 F: l'invenzione e la produzione dei primi computer analogici a valvole termoioniche, grazie alle intuizioni di Vannevar Bush
 F: la produzione e la commercializzazione della prima macchina elettromeccanica costruita dalla IBM, appena fondata sulle ceneri della Tabulating Machine Corporation
 F: la costruzione dell'Analytical Engine sulla base del progetto di Charles Babbage, programmato mediante schede perforate
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: l'idea di multitasking fu implementata per la prima volta nel sistema CTSS, grazie ad una intuizione di Fernando Corbatò
 F: il multitasking permise di trasformare i nastri magnetici in dispositivi di memorizzazione molto più veloci, e così in grado di competere con dispositivi di I/O ad accesso diretto
@@ -765,11 +765,11 @@ F: l'ALGOL si afferma come linguaggio di riferimento per la descrizione degli al
 T: viene messo a punto il BASIC per permettere a studenti non informatici di imparare a programmare, e vengono gettate le basi della programmazione object oriented con lo sviluppo del Simula67
 F: Vengono sviluppati due linguaggi molto simili fra loro: l'ALGOL, dalla sintassi elegante e precisa, e il BASIC orientato alle applicazioni matematiche
 
-Q: Nella Storia dei sistemi operativi:
+Q: Nella storia dei sistemi operativi:
 N: pt1 - Storia dei sistemi operativi
 F: il MULTICS fu sicuramente un progetto controverso, a partire dalla scelta per lo meno discutibile di sviluppare l'intero sistema in un linguaggio ad alto livello, il C, rendendolo così più facile da comprendere e modificare, ma anche estremanente inefficiente
 T: Il sistema MULTICS non potè usufruire di una piattaforma hardware sufficientemente performante per supportarne la complessità e la pesantezza computazionale, e questa fu una delle cause del suo insuccesso
-F: Il sistema MULTICS fu sviluppato sotto la guida di Fernando Corbatò, e rappresentò una pietra miliare nella storia dell'Informatica negli anni '60. Dal MULTICS in poi, tutti i grandi sistemi operativi sono stati basati sul timesharing
+F: Il sistema MULTICS fu sviluppato sotto la guida di Fernando Corbatò, e rappresentò una pietra miliare Nella storia dell'Informatica negli anni '60. Dal MULTICS in poi, tutti i grandi sistemi operativi sono stati basati sul timesharing
 F: Il sistema MULTICS non fu certo un successo, ma ebbe il merito di mostrare la praticabilità, ma anche la necessità della strada del timesharing, che sarebbe poi stata percorsa dai suoi successori, ad esempio l'OS/360 e lo Unix.
 
 C: Il (1) __________ era descritto come un potente congegno portatile della dimensione di un blocco degli appunti e destinato a diventare altrettanto ubiquo. La sua concezione fu influenzata dagli scritti di (2) __________ che aveva descritto il profondo impatto culturale dell'invenzione di Gutenberg. Chiamandolo così, (3) __________ voleva suggerire che esso avrebbe avuto un impatto culturale simile. I computer hanno la possibilità di (4) __________ qualsiasi altro modello descrittivo, cioè qualsiasi altro (5) __________, diventando così un (6) __________ che è (7) __________ perché può rispondere alle richieste e agli esperimenti dell'utente, coinvolgendolo in una (8) __________ bidirezionale che si può collegare con il fenomeno del (9) __________ nella cibernetica e nella teoria dei sistemi.

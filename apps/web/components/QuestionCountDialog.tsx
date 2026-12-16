@@ -24,24 +24,16 @@ import {
   FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  FieldTitle,
-} from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
-import { Switch } from "@workspace/ui/components/switch";
 import {
   RadioGroup,
   RadioGroupItem,
 } from "@workspace/ui/components/radio-group";
 
-const DEFAULT_COUNT = 10;
+import { filterQuestions } from "@/lib/filterQuestions";
+import { AiQuestionsSwitch } from "./AiQuestionsSwitch";
 
-const filterQuestions = (questions: Question[], includeAi: boolean) =>
-  includeAi ? questions : questions.filter((q) => !q.aiGenerated);
+const DEFAULT_COUNT = 10;
 
 /**
  * Popup mostrato prima dell'inizio di un quiz per scegliere quante domande fare
@@ -127,25 +119,14 @@ export function QuestionCountDialog({
                 control={form.control}
                 name="includeAi"
                 render={({ field }) => (
-                  <FieldLabel htmlFor="include-ai">
-                    <Field orientation="horizontal">
-                      <FieldContent>
-                        <FieldTitle>Domande generate con IA</FieldTitle>
-                        <FieldDescription>
-                          Includi anche le domande non prese dagli esami reali.
-                        </FieldDescription>
-                      </FieldContent>
-                      <Switch
-                        id="include-ai"
-                        checked={field.value}
-                        onCheckedChange={(checked) => {
-                          field.onChange(checked);
-                          // Riconvalida il numero con il nuovo massimo.
-                          if (form.formState.isSubmitted) form.trigger("count");
-                        }}
-                      />
-                    </Field>
-                  </FieldLabel>
+                  <AiQuestionsSwitch
+                    checked={field.value}
+                    onCheckedChange={(checked) => {
+                      field.onChange(checked);
+                      // Riconvalida il numero con il nuovo massimo.
+                      if (form.formState.isSubmitted) form.trigger("count");
+                    }}
+                  />
                 )}
               />
             )}

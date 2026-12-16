@@ -119,7 +119,7 @@ export const renderQuestion = (
                 ) : (
                   <FormControl>
                     <RadioGroup
-                      value={field.value}
+                      value={field.value ?? ""}
                       onValueChange={field.onChange}
                       disabled={disabled}
                     >

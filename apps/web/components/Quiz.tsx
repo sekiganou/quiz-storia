@@ -22,7 +22,7 @@ function shuffleQuestions(questions: Question[]): Question[] {
   return shuffledQuestions;
 }
 
-function shuffleAnswers({ question }: { question: Question }): Question {
+export function shuffleAnswers({ question }: { question: Question }): Question {
   if (!question || !question.answers || question.answers.length === 0) {
     return { ...question };
   }
@@ -36,7 +36,7 @@ function shuffleAnswers({ question }: { question: Question }): Question {
   };
 }
 
-function mapCorrectAnswers(questions: Question[]): Map<number, number[]> {
+export function mapCorrectAnswers(questions: Question[]): Map<number, number[]> {
   const correctAnswerMapping = new Map<number, number[]>();
   questions.forEach((question) => {
     mapCorrectAnswersHelper(question, correctAnswerMapping);
@@ -59,7 +59,7 @@ function mapCorrectAnswersHelper(
   }
 }
 
-function findQuestion(question: Question, id: number): Question | null {
+export function findQuestion(question: Question, id: number): Question | null {
   if (question.id === id) return question;
   return question.followUpQuestion ? findQuestion(question.followUpQuestion, id) : null;
 }

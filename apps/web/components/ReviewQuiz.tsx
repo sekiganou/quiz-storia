@@ -25,7 +25,10 @@ export default function ReviewQuiz({
   const correctUserAnswers = userAnswers.filter(
     (answer) => answer.isCorrect
   ).length;
-  const wrongUserAnswers = userAnswers.length - correctUserAnswers;
+  // Answers left empty (allowed in the exam simulation) are not wrong.
+  const wrongUserAnswers = userAnswers.filter(
+    (answer) => !answer.isCorrect && answer.answerIds.some((id) => id !== undefined)
+  ).length;
   const handleClose = () => {
     handleReset();
     window.scrollTo({ top: 0, behavior: "smooth" });

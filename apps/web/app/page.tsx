@@ -7,11 +7,14 @@ import { useEffect, useState } from "react";
 import { statsByTopicStorage } from "./actions/stats";
 import { ChooseTopics } from "@/components/ChooseTopics";
 import { QuestionCountDialog } from "@/components/QuestionCountDialog";
+import { ExamDialog } from "@/components/ExamDialog";
+import ExamQuiz from "@/components/ExamQuiz";
+import { buildExam, ExamPartId } from "@/lib/exam";
 import {
   IconArrowsShuffle,
   IconChartDots2,
-  IconInfinity,
   IconList,
+  IconSchool,
   IconTrashFilled,
   IconX,
 } from "@tabler/icons-react";
@@ -31,7 +34,9 @@ import {
 export default function Page() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [openRandomQuiz, setOpenRandomQuiz] = useState(false);
-  const [openAllQuiz, setOpenAllQuiz] = useState(false);
+  const [openExam, setOpenExam] = useState(false);
+  const [openExamDialog, setOpenExamDialog] = useState(false);
+  const [examQuestions, setExamQuestions] = useState<Question[]>([]);
   const [openStats, setOpenStats] = useState(false);
   const [openChooseTopicQuiz, setOpenChooseTopicQuiz] = useState(false);
   const [locked, setLocked] = useState(false);
@@ -49,7 +54,7 @@ export default function Page() {
   const handleOpenChooseTopicQuiz = () => {
     setOpenChooseTopicQuiz(true);
     setOpenRandomQuiz(false);
-    setOpenAllQuiz(false);
+    setOpenExam(false);
     setOpenStats(false);
     setLocked(true);
   };
@@ -66,14 +71,19 @@ export default function Page() {
 
   const handleOpenStats = () => {
     setOpenStats(true);
-    setOpenAllQuiz(false);
+    setOpenExam(false);
     setOpenRandomQuiz(false);
     setOpenChooseTopicQuiz(false);
     setLocked(false);
   };
 
-  const handleOpenAllQuiz = () => {
-    setOpenAllQuiz(true);
+  const handleOpenExam = (
+    availableQuestions: Question[],
+    parts: ExamPartId[]
+  ) => {
+    setExamQuestions(buildExam(availableQuestions, parts));
+    setOpenExamDialog(false);
+    setOpenExam(true);
     setOpenStats(false);
     setOpenRandomQuiz(false);
     setOpenChooseTopicQuiz(false);
@@ -82,7 +92,7 @@ export default function Page() {
 
   const handleResetQuestions = () => {
     setOpenRandomQuiz(false);
-    setOpenAllQuiz(false);
+    setOpenExam(false);
     setOpenStats(false);
     setOpenChooseTopicQuiz(false);
     setLocked(false);
@@ -154,9 +164,9 @@ export default function Page() {
             <IconList />
             Scegli Argomento
           </Button>
-          <Button onClick={handleOpenAllQuiz} disabled={locked}>
-            <IconInfinity />
-            Tutti i Quiz
+          <Button onClick={() => setOpenExamDialog(true)} disabled={locked}>
+            <IconSchool />
+            Simulazione d&apos;esame
           </Button>
         </div>
         <QuestionCountDialog
@@ -164,6 +174,12 @@ export default function Page() {
           onOpenChange={setOpenRandomCountDialog}
           questions={questions}
           onConfirm={handleOpenRandomQuiz}
+        />
+        <ExamDialog
+          open={openExamDialog}
+          onOpenChange={setOpenExamDialog}
+          questions={questions}
+          onConfirm={handleOpenExam}
         />
         <div className="mt-6 w-full max-w-2xl px-2 sm:px-0">
           {openRandomQuiz && (
@@ -173,8 +189,11 @@ export default function Page() {
               handleReset={handleResetQuestions}
             />
           )}
-          {openAllQuiz && (
-            <Quiz questions={questions} handleReset={handleResetQuestions} />
+          {openExam && (
+            <ExamQuiz
+              questions={examQuestions}
+              handleReset={handleResetQuestions}
+            />
           )}
           {openChooseTopicQuiz && (
             <ChooseTopics
