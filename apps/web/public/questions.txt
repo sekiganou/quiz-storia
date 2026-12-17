@@ -821,6 +821,69 @@ F: fu sviluppato da Dennis Ritchie e Brian Kernighan che avevano già lavorato a
 F: non fu un successo commerciale a causa della eccessiva concorrenza dei sistemi Microsoft e Apple
 T: si diffuse inizialmente in università e centri di ricerca grazie al fatto che veniva distribuito gratuitamente (a parte i costi di spedizione e del nastro su cui era memorizzato)
 
+Q: Con l'espressione "spaghetti code" si intende:
+N: pt1 - Storia dei linguaggi di programmazione
+F: un modo di scrivere i programmi che fa uso solo di istruzioni di assegnazione e salti incondizionati (GOTO)
+F: un modo di scrivere programmi non strutturati ma estremamente veloci e facili da modificare
+T: un modo di scrivere i programmi che il teorema di Böhm-Jacopini dimostra poter essere evitato
+F: un modo di scrivere programmi strutturati usando anche il GOTO, come dimostrato dal teorema di Böhm-Jacopini
+
+Q: In Informatica, il nome di John von Neumann è ricordato:
+N: pt1 - Storia dei sistemi di calcolo
+F: perché guidò il gruppo di ricerca di cui facevano parte anche H. Goldstine, J. Mauchly e J. Eckert e che lavorò allo sviluppo dell'ENIAC
+T: perché dà il nome al modello architetturale tutt'ora in uso nei computer moderni
+F: perché negli anni '50 contribuì a sviluppare un modello architetturale molto efficiente ma ormai superato
+F: perché adattò il progetto dell'EDVAC ai bisogni dell'industria bellica durante la seconda guerra mondiale
+
+Q: Nei processori moderni:
+N: pt1 - Storia dei sistemi di calcolo
+F: il modello di architettura von Neumann è stato abbandonato a favore delle architetture multicore
+F: si sfrutta il modello architetturale che prevede instruction set dotati di molte istruzioni macchina complesse
+T: si usano varie tecniche per sfruttare il parallelismo insito nelle istruzioni dei programmi da eseguire (ILP)
+F: sono basati sul modello RISC: Running Instructions for Set of Cores
+
+Q: Tra le caratteristiche delle memorie per computer sviluppate fino agli anni '60 troviamo che:
+N: pt1 - Storia dei sistemi di calcolo
+F: le Magnetic Core Memory erano memorie volatili lente ma molto economiche
+F: le memorie a tamburo rotante furono rimpiazzate solo con l'invenzione degli hard disk negli anni '70
+F: le Mercury Delay Lines erano memorie statiche permanenti a lettura sequenziale dei bit memorizzati
+T: i Williams-Kilburn tubes erano memorie dinamiche volatili a lettura diretta di ogni singolo bit
+
+Q: L'acronimo DOS indica:
+N: pt1 - Storia dei sistemi operativi
+F: il sistema operativo sviluppato dalla Microsoft e antenato dei moderni sistemi Windows
+F: il Disk Operating System, ossia la parte che, nei sistemi operativi moderni, si occupa di gestire l'hard disk e implementare il file system
+T: un sistema operativo molto semplice, progettato apposta per i primi personal computer, che erano macchine quasi sempre dotate di risorse hardware molto limitate
+F: il sistema operativo ideato da Gary Kildall
+
+Q: I primi sistemi timesharing:
+N: pt1 - Storia dei sistemi operativi
+T: diedero origine alla formulazione delle caratteristiche fondamentali dei moderni File System
+F: furono teorizzati per la prima volta da Robert Fano
+F: furono il CTSS, il MULTICS e l'OS/360
+F: erano monoutente, a causa del limitato potere di calcolo delle CPU di quegli anni
+
+Q: Nella storia della Intel:
+N: pt1 - Storia dei sistemi di calcolo
+F: la produzione dell'8008 fu una scelta dovuta all'enorme successo ottenuto dal suo successore, il 4004
+F: Federico Faggin viene ricordato per aver guidato la produzione del processore 8008, il capostipite della più famosa famiglia di processori della storia
+F: l'esperienza con la produzione dei microprocessori 4004 e 8008 convinse i suoi dirigenti ad intraprendere anche la produzione di memorie a semiconduttore
+T: la produzione del primo microprocessore, il 4004, fu commissionata da una ditta esterna, la Busicom
+
+Q: L'ALGOL:
+N: pt1 - Storia dei linguaggi di programmazione
+F: negli anni '60 sostituì FORTRAN e COBOL
+T: grazie alla sua eleganza, negli anni '60 fu il linguaggio di riferimento per descrivere gli algoritmi
+F: fu il primo linguaggio ad eliminare completamente l'uso del GOTO nei programmi
+F: poiché era interpretato risultava lento, ma permetteva una prototipizzazione veloce dei problemi
+
+Q: La Apple:
+N: pt1 - Storia dei sistemi di calcolo
+T: aveva già prodotto e venduto alcuni modelli di personal computer prima dell'enorme successo del Macintosh 128k
+F: all'inizio degli anni '80 lanciò sul mercato il rivoluzionario Macintosh 128k, surclassando così sul mercato la Microsoft, fino a quel momento la principale azienda produttrice di PC
+F: negli anni '80 lanciò sul mercato il primo modello di personal computer dotato di interfaccia grafica: il Macintosh 128k
+F: fu fondata per produrre e commercializzare un computer per quei tempi rivoluzionario, il Macintosh 128k
+
 C: Il (1) __________ era descritto come un potente congegno portatile della dimensione di un blocco degli appunti e destinato a diventare altrettanto ubiquo. La sua concezione fu influenzata dagli scritti di (2) __________ che aveva descritto il profondo impatto culturale dell'invenzione di Gutenberg. Chiamandolo così, (3) __________ voleva suggerire che esso avrebbe avuto un impatto culturale simile. I computer hanno la possibilità di (4) __________ qualsiasi altro modello descrittivo, cioè qualsiasi altro (5) __________, diventando così un (6) __________ che è (7) __________ perché può rispondere alle richieste e agli esperimenti dell'utente, coinvolgendolo in una (8) __________ bidirezionale che si può collegare con il fenomeno del (9) __________ nella cibernetica e nella teoria dei sistemi.
 N: pt2 - Medium universale e Alan Kay
 1: Dynabook
