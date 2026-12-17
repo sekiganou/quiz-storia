@@ -21,7 +21,7 @@ export function AiQuestionsSwitch({
         <FieldContent>
           <FieldTitle>Domande generate con IA</FieldTitle>
           <FieldDescription>
-            Includi anche le domande non prese dagli esami reali.
+            Includi anche delle domande generate con l'IA.
           </FieldDescription>
         </FieldContent>
         <Switch
