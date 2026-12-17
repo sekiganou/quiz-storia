@@ -179,6 +179,13 @@ T: tradusse e commentò l'articolo di Federico Menabrea sull'Analytical Engine
 F: lavorò alla costruzione di quello che si può considerare il primo computer in senso moderno
 F: lavorò con Charles Babbage e Federico Menabrea alla stesura del progetto dell'Analytical Engine
 
+Q: Ada Lovelace:
+N: pt1 - Storia dei sistemi di calcolo
+F: fu la prima programmatrice dell'Analytical Engine
+F: scrisse il primo articolo che descriveva l'Analytical Engine di Charles Babbage
+T: contribuì a migliorare il progetto dell'Analytical Engine, che avrebbe dovuto essere programmato a schede perforate
+F: lavorò insieme a Luigi Federico Menabrea al miglioramento del progetto dell'Analytical Engine
+
 Q: Nei sistemi batch:
 N: pt1 - Storia dei sistemi operativi
 T: l’addetto alla sala macchine poteva immettere nella memoria del computer il contenuto di pacchetti di schede perforate corrispondenti ad un gruppo di programmi da eseguire. Il resident monitor avrebbe poi gestito in maniera autonoma l’esecuzione di tutti i programmi, uno dopo l’altro.
@@ -990,6 +997,13 @@ T: La preparazione di un risotto
 F: La rottura accidentale di un uovo
 F: La preparazione di un uovo sodo
 
+Q: Qual è l'importanza della nozione cibernetica di feedback per il personal computing?
+N: pt2 - Cibernetica e teoria dell'informazione
+T: Un personal computer permette un'interazione tra computer ed un suo utilizzatore che è descritta adeguatamente da un flusso di messaggi tra i due in entrambe le direzioni, come nel caso del feedback
+F: L'interazione tra un computer ed il suo utilizzatore è un esempio di causalità circolare in vista del raggiungimento di uno scopo, come per il feedback in cibernetica
+F: Con i primi personal computer, i circuiti che realizzano la CPU e la memoria utilizzano esempi di feedback
+F: L'esistenza di esempi di feedback nell'interazione tra utilizzatore e computer distingue i personal computer dai sistemi di calcolo con time-sharing
+
 C: Mettere in corrispondenza le seguenti frasi con chi le ha pronunciate. «What Pitts and I had shown was that neurons that could be excited or inhibited, given a proper net, could extract any configuration of signals in its input. Because the form of the entire argument was strictly logical, and because Gödel had arithmetized logic, we had proved, in substance, the equivalence of all general Turing machines, man-made or begotten.» → (1) __________; «Ordinary text, called by Mcluhan and others "linear," is a continuing sequence in a fixed order. There are many departures from this: the footnote is the most obvious, but the sunmary, illustration, headline and other features also break away. But from the standpoints of both subject matter and presentation, it is rarely ideal to have a single fixed sequence of materials or ideas. there are ways now to present useful text structures of every conceivable kind.» → (2) __________; «The "computable" numbers may be described briefly as the real numbers whose expression as a decimal are calculable by finite means» → (3) __________; «Society can only be understood through a study of the messages and the communication facilities which belong to it; and in the future [...] messages between man and machines, between machines and man, and between machine and machine, are destined to play an ever-increasing part.» → (4) __________; «In a few years, men will be able to communicate more effectively through a machine than face to face.» → (5) __________; «It seems to me that [the great importance of the concept of general recursiveness (or Turing's computability)] is largely due to the fact that with this concept one has for the first time succeeded in giving an absolute definition of an interesting epistemological notion» → (6) __________; «The word communication will be used here in a very broad sense to include all of the procedures by which one mind may affect another. This, of course, involves not only written and oral speech, but also music, the pictorial arts, the theatre, the ballet, and in fact all human behavior» → (7) __________; «if we could see how our means of externally manipulating symbols influence both our language and our way of thinking then we would have a valuable instrument for studying human augmentation possibilities» → (8) __________.
 N: pt2 - Cibernetica e teoria dell'informazione
 1: McCulloch
@@ -1168,6 +1182,15 @@ T: Massa delle pubblicazioni estesa ben oltre la nostra attuale capacità di uti
 F: Inesistenza di una rete globale di condivisione dei documenti
 F: Specializzazione
 
+Q: Quali delle seguenti non sono considerate tra le operazioni di organizzazione della conoscenza in "As we may think", §7, in termini di creazione di piste [trails], compiute dall'utilizzatore del memex?
+N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
+M: true
+T: Cambiamento di posizione di elementi all'interno di un percorso
+T: Formazione di un percorso che consiste degli elementi comuni a due percorsi (intersezione di percorsi)
+F: Creazione di un percorso principale
+F: Inserimento di un commento
+F: Creazione di un percorso laterale
+
 C: Mettere in corrispondenza le seguenti frasi con chi le ha pronunciate. «associative indexing, the basic idea of which is a provision whereby any item may be caused at will to select immediately and automatically another. This is the essential feature of the memex. The process of tying two items together is the important thing.» → (1) __________; «If in your office, you as an intellectual worker were supplied with a computer display, backed up by a computer that was alive for you all day and was instantly responsive to every action you had, how much value could you derive from that?» → (2) __________; «First, complex file structures (like the ELF) make possible the creation of complex and significant new medium, the hypertext and hyperfilm.» → (3) __________.
 N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
 1: Bush
@@ -1220,6 +1243,13 @@ N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
 1: Struttura dei documenti utilizzati nella comunicazione tra progettisti
 2: Rete di computer
 3: Procedure di coordinamento tra progettisti
+
+C: Mettere in corrispondenza le seguenti componenti di un sistema H-LAM/T con le relative esemplificazioni concrete, nel caso di un musicista aumentato. Artefatti: (1) __________; Metodologie: (2) __________; Linguaggio: (3) __________; Addestramento: (4) __________.
+N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
+1: Controller MIDI, computer
+2: Definizione delle fasi di produzione del brano
+3: Codifica MIDI, notazioni musicali
+4: Conoscenza delle impostazioni del controller
 
 Q: Indicare quali dei seguenti sviluppi sono stati ospitati nel laboratorio dell'ARC di Engelbart:
 N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
