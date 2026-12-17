@@ -772,6 +772,55 @@ T: Il sistema MULTICS non potè usufruire di una piattaforma hardware sufficient
 F: Il sistema MULTICS fu sviluppato sotto la guida di Fernando Corbatò, e rappresentò una pietra miliare Nella storia dell'Informatica negli anni '60. Dal MULTICS in poi, tutti i grandi sistemi operativi sono stati basati sul timesharing
 F: Il sistema MULTICS non fu certo un successo, ma ebbe il merito di mostrare la praticabilità, ma anche la necessità della strada del timesharing, che sarebbe poi stata percorsa dai suoi successori, ad esempio l'OS/360 e lo Unix.
 
+Q: I linguaggi di scripting general purpose:
+N: pt1 - Storia dei linguaggi di programmazione
+T: sviluppati principalmente negli anni '90, sintetizzano caratteristiche diverse: permettono infatti una prototipizzazione rapida, sono strutturati, in alcuni casi orientati agli oggetti, e sono spesso interpretati
+F: comprendono, tra gli altri, Ruby, Python, Java, PHP e Perl
+F: hanno ormai soppiantato linguaggi più classici come C e Java
+F: permettono la prototipizzazione rapida tipica dei classici linguaggi di programmazione, ma anche una forte strutturazione e un sistema di tipi molto ricco, caratteristico dei linguaggi di scripting
+
+Q: Lo Smalltalk:
+N: pt1 - Storia dei linguaggi di programmazione
+F: Alan Kay lo concepì inizialmente come il sistema operativo del sistema Alto
+F: aveva un sistema di tipi molto rigido, che limitava gli errori ma anche la riusabilità del software
+F: fu sviluppato nei laboratori Bell
+T: è stato, insieme al Simula, il padre dei linguaggi di programmazione Object Oriented
+
+Q: Il "sistema elettrico di tabulazione" di Herman Hollerit:
+N: pt1 - Storia dei sistemi di calcolo
+T: ebbe un enorme successo nel meccanizzare l'elaborazione di dati che fino a quel momento erano stati gestiti completamente a mano
+F: fu costruito sulla base del progetto dell'Analytical Engine di Charles Babbage, e tra l'altro usava anch'esso le schede perforate
+F: era sostanzialmente un semplice calcolatore elettromeccanico programmato a schede perforate in grado di eseguire le quattro operazioni
+F: fu la prima macchina elettromeccanica costruita dalla IBM
+
+Q: Tra gli eventi importanti per la storia delle architetture negli anni '40 ricordiamo:
+N: pt1 - Storia dei sistemi di calcolo
+F: Alan Turing collabora con i servizi segreti inglesi per decifrare i messaggi criptati dell'esercito tedesco; John von Neumann si dedica alla progettazione di un nuovo modello di computer, che verrà poi ricordato con il suo nome
+F: vengono progettati e costruiti i primi computer moderni, come l'ENIAC e l'EDVAC, e alcuni dispositivi di memorizzazione, come le memorie a tamburo rotante e gli hard disk
+F: Howard Harvard completa la costruzione del Mark I, da cui deriva l'espressione "architettura Harvard"; pochi anni dopo John von Neumann formula il modello di architettura che verrà poi chiamata "architettura von Neumann"
+T: Goldstine, Mauchly ed Eckert progettano e costruiscono l'ENIAC; pochi anni dopo entra in funzione il primo computer a programma memorizzato, il Manchester Small Scale Experimental Machine (SSEM)
+
+Q: Tra i linguaggi sviluppati negli anni '70 e '80:
+N: pt1 - Storia dei linguaggi di programmazione
+F: ADA fu quello di maggior successo in quegli anni
+F: troviamo i primi linguaggi object oriented: Smalltalk e C++
+F: il Pascal, dopo un iniziale successo, incominciò a scomparire a causa della comparsa, a inizio anni '80, dell'ADA
+T: solo il C è sopravvissuto come linguaggio ancora oggi straordinariamente diffuso e usato
+
+Q: Le Memorie a Nucleo Magnetico:
+N: pt1 - Storia dei sistemi di calcolo
+F: furono sostituite negli anni '80 dalle memorie a semiconduttore
+F: potevano memorizzare anche molti megabyte di dati in pochissimo spazio, ma erano estremamente costose
+F: costituirono la principale fonte di guadagno della Intel prima che questa incominciasse a produrre microprocessori su un'unica fettina di silicio
+T: hanno costituito il tipo di memoria primaria più usato nei computer degli anni '60
+
+Q: Il sistema Unix:
+N: pt1 - Storia dei sistemi operativi
+F: ereditò molte idee originali, tra cui il file system gerarchico, la fork e la shell, dal sistema OS/360
+F: fu sviluppato da Dennis Ritchie e Brian Kernighan che avevano già lavorato allo sviluppo del C
+F: non fu un successo commerciale a causa della eccessiva concorrenza dei sistemi Microsoft e Apple
+T: si diffuse inizialmente in università e centri di ricerca grazie al fatto che veniva distribuito gratuitamente (a parte i costi di spedizione e del nastro su cui era memorizzato)
+
 C: Il (1) __________ era descritto come un potente congegno portatile della dimensione di un blocco degli appunti e destinato a diventare altrettanto ubiquo. La sua concezione fu influenzata dagli scritti di (2) __________ che aveva descritto il profondo impatto culturale dell'invenzione di Gutenberg. Chiamandolo così, (3) __________ voleva suggerire che esso avrebbe avuto un impatto culturale simile. I computer hanno la possibilità di (4) __________ qualsiasi altro modello descrittivo, cioè qualsiasi altro (5) __________, diventando così un (6) __________ che è (7) __________ perché può rispondere alle richieste e agli esperimenti dell'utente, coinvolgendolo in una (8) __________ bidirezionale che si può collegare con il fenomeno del (9) __________ nella cibernetica e nella teoria dei sistemi.
 N: pt2 - Medium universale e Alan Kay
 1: Dynabook
@@ -844,6 +893,12 @@ N: pt2 - Medium universale e Alan Kay
 1: Programmazione in Smalltalk
 2: Display grafico a finestre
 3: Mouse
+
+C: Mettere in corrispondenza le caratteristiche del Dynabook di Kay con le idee e le realizzazioni che le hanno influenzate. Computer come medium: (1) __________; Programmazione orientata agli oggetti: (2) __________; Utilizzo didattico del computer: (3) __________.
+N: pt2 - Medium universale e Alan Kay
+1: Le idee di Marshall McLuhan
+2: Simula, Sketchpad
+3: Il linguaggio Logo di Seymour Papert
 
 C: Le relazioni tra i fondatori della cibernetica, della teoria matematica della calcolabilità e della teoria dell'informazione sono state frequenti. Da un lato, Shannon e Turing si incontrano ai (1) __________ nel 1943 e discutono quotidianamente durante la visita di Turing. Wiener, von Neumann e McCulloch e Pitts partecipano tutti alle (2) __________, che sono l'atto di nascita della cibernetica, la cui nozione centrale è quella di messaggio, inteso come nella (3) __________. D'altra parte, (4) __________ e McCulloch e Pitts sono tutti membri del (5) __________ del MIT. (6) __________ visita von Neumann allo Institute for (7) __________ nel 1937 e nel 1939, e riceve l'offerta di un posto come suo assistente. Infine, sia (8) __________ che Wiener sviluppano una teoria matematica della comunicazione basata sulla concezione dell'informazione/entropia di un insieme di messaggi.
 N: pt2 - Cibernetica e teoria dell'informazione
@@ -1063,6 +1118,12 @@ F: Grafica
 F: Audio
 T: Navigazione sul web
 F: Video
+
+Q: Quale dei seguenti sistemi permette di implementare ipertesti?
+N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
+F: Una macchina di Turing
+T: NoteCards
+F: Sketchpad
 
 C: Completare il seguente paragrafo che descrive idee di Vannevar Bush. Il problema nell'accesso agli archivi è dato dagli attuali sistemi di (1) __________. Quando dati di qualsiasi tipo vengono archiviati, vengono sottoposti a (2) __________ alfabetica o numerica e l'informazione viene inserita in una (3) __________. Essa può trovarsi in un unico posto, a meno che non esistano duplicati; bisogna avere delle regole che specifichino il percorso per localizzarla, ma le regole sono complicate.
 N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
