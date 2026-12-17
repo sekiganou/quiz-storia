@@ -958,6 +958,26 @@ F: Valgono le proprietà di località e limitatezza
 T: È impossibile eseguire supertask
 F: Il problema della fermata per le macchine di Turing non è algoritmicamente risolubile
 
+C: Per ciascuno dei seguenti personaggi che hanno contribuito alla teoria del calcolo automatico, stabilire una corrispondenza con le nozioni che hanno sviluppato. Indecidibilità del problema della terminazione per le macchine calcolatrici astratte: (1) __________; Identificazione delle funzioni ricorsive con le funzioni calcolabili in modo meccanico: (2) __________; L'idea della caratteristica universale: (3) __________; Termodinamica del calcolo: (4) __________; Entscheidungsproblem: (5) __________.
+N: pt2 - Calcolabilità e logica
+1: Turing
+2: Church, Turing
+3: Lullo, Leibniz
+4: von Neumann, Landauer
+5: Hilbert, Ackermann
+
+Q: Nel Gioco della vita di Conway, indicare quale configurazione segue immediatamente la configurazione "oooo", formata da 4 celle vive orizzontali contigue (le righe sono separate da " / ", "·" indica una cella vuota):
+N: pt2 - Calcolabilità e logica
+F: ·oo· / o··o / ·oo·
+T: oo / oo / oo
+F: o / o / o / o
+F: o··· / ·o·· / ··o· / ···o
+
+Q: Vero o falso: il procedimento diagonale di Cantor permette di stabilire che l'insieme dei sottoinsiemi di un insieme A non può essere posto in corrispondenza biiettiva con A.
+N: pt2 - Calcolabilità e logica
+T: Vero
+F: Falso
+
 C: (1) __________ scrisse eloquentemente a proposito della necessità di un (2) __________ di trattamento dell'informazione che comprendesse tutto ciò che andava dalla creazione di una (3) __________ di catalogo a nuove forme di pubblicazione, dalla gestione delle (4) __________ allo sviluppo di una (5) __________ simile a quella che aveva in mente Leibniz. Centrale in questa impresa erano la (6) __________, che costituiva un linguaggio universale di classificazione, una nuova agenzia per la gestione dell'informazione detta (7) __________ e una metodologia per la suddivisione dell'informazione da memorizzare basata sul (8) __________.
 N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
 1: Otlet
@@ -1044,6 +1064,21 @@ F: Audio
 T: Navigazione sul web
 F: Video
 
+C: Completare il seguente paragrafo che descrive idee di Vannevar Bush. Il problema nell'accesso agli archivi è dato dagli attuali sistemi di (1) __________. Quando dati di qualsiasi tipo vengono archiviati, vengono sottoposti a (2) __________ alfabetica o numerica e l'informazione viene inserita in una (3) __________. Essa può trovarsi in un unico posto, a meno che non esistano duplicati; bisogna avere delle regole che specifichino il percorso per localizzarla, ma le regole sono complicate.
+N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
+1: indicizzazione
+2: classificazione
+3: gerarchia ad albero
+O: selezione
+
+C: Quali dei seguenti autori potrebbero avere formulato le seguenti frasi? Stabilire le corrispondenze. «Appariranno tipi totalmente nuovi di enciclopedie, già munite di una rete di tracce associative che le attraversano» → (1) __________; «Il problema fondamentale della comunicazione è quello di riprodurre in un punto, esattamente o con qualche approssimazione, un messaggio scelto in un altro punto» → (2) __________; «La notazione della UDC permette di trovare un posto per ogni idea, per ogni cosa e di conseguenza per ogni libro, articolo o documento e addirittura ogni parte di libro o di documento» → (3) __________; «Il sistema che vogliamo migliorare può quindi essere visualizzato come un essere umano addestrato con il suo linguaggio, artefatti e metodologia» → (4) __________; «Sembra ragionevole considerare un "centro di pensiero" che incorporerà le funzioni delle attuali biblioteche con possibilità estese di memorizzazione e di ricerca e funzioni simbiotiche» → (5) __________.
+N: pt2 - Biblioteche, ipertesto e organizzazione dell'informazione
+1: Vannevar Bush
+2: Claude Shannon
+3: Paul Otlet
+4: Doug Engelbart
+5: J.C.R. Licklider
+
 C: Al centro si trovava una tastiera standard da terminale, ai lati c'erano due piccole piattaforme. Su quella a sinistra si trovava un dispositivo (1) __________ che (2) __________ utilizzava per immettere istruzioni. Sulla piattaforma a destra c'era il famoso (3) __________. Di fronte a lui c'era lo (4) __________ che poteva essere suddiviso in (5) __________, ciascuna delle quali poteva visualizzare testo o immagini. Il territorio che si poteva esplorare attraverso questo nuovo tipo di veicolo non era fatto di alberi e oceani, ma di parole, numeri, grafi, immagini, concetti, paragrafi, argomentazioni, relazioni, formule, diagrammi e dimostrazioni. Inoltre, come avevano anticipato (6) __________ nel loro articolo del 1968, i nuovi sistemi interattivi esemplificati dal sistema (7) __________ rendevano possibile la (8) __________ tra individui mediante teleconferenza e (9) __________.
 N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
 1: a cinque tasti
@@ -1107,6 +1142,35 @@ N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
 7: Engelbart
 8: Nelson
 O: Buckminster Fuller
+
+C: Completare il seguente testo che descrive alcune idee di Doug Engelbart sull'aumentazione. Così, la mia mente sviluppa insiemi nuovi di (1) __________ e dirige l'organizzazione di una (2) __________ in cui possano essere raffigurati quei (3) __________ che non riesco a ricordare (in modo affidabile), o la cui (4) __________ non riesco a visualizzare. Il prezzo da pagare per questa (5) __________ si manifesta nel tempo e nell'energia destinati a manipolare artefatti per la (6) __________ di simboli per darmi questa memoria artificiale e (7) __________ di concetti, e la loro manipolazione.
+N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
+1: concetti
+2: struttura simbolica esterna
+3: concetti
+4: manipolazione
+5: aumentazione
+6: manipolazione
+7: visualizzazione
+
+Q: Quali dei seguenti autori hanno contribuito allo sviluppo del time-sharing?
+N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
+M: true
+T: John McCarthy
+F: Alan Kay
+F: Ted Nelson
+F: Ivan Sutherland
+T: Fernando Corbatò
+T: Robert Fano
+
+C: Mettere in corrispondenza ciascuno dei seguenti autori con l'argomento dei loro principali contributi scientifici. Alan Turing: (1) __________; Norbert Wiener: (2) __________; Alan Kay: (3) __________; Ted Nelson: (4) __________; Paul Otlet: (5) __________; Doug Engelbart: (6) __________.
+N: pt2 - Computer interattivo (Engelbart, Licklider, Brand)
+1: teoria matematica della calcolabilità
+2: cibernetica
+3: personal computing
+4: ipertesti
+5: classificazione e bibliografia
+6: NLS
 
 Q: Tra le prime macchine calcolatrici meccaniche:
 A: true
