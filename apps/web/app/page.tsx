@@ -111,17 +111,16 @@ export default function Page() {
       </header>
       <main className="flex flex-col items-center w-full mt-8">
         <p className="mb-6 text-lg text-center max-w-xl">
-          Metti alla prova le tue conoscenze con tutte le domande reali
-          d&apos;esame!
+          Metti alla prova le tue conoscenze!
         </p>
         <div className="flex flex-col gap-4 sm:flex-row">
           <Button onClick={() => setOpenRandomDialog(true)} disabled={locked}>
             <IconArrowsShuffle />
-            Domande Casuali
+            Domande casuali
           </Button>
           <Button onClick={() => setView({ kind: "topics" })} disabled={locked}>
             <IconList />
-            Scegli Argomento
+            Scegli argomento
           </Button>
           <Button onClick={() => setOpenExamDialog(true)} disabled={locked}>
             <IconSchool />
